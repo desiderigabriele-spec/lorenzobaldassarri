@@ -7,11 +7,10 @@ export const contatti = {
   piva: '01773960479',
   email: 'lorenzo.balda@gmail.com',
   pec: 'lorenzo.baldassarri.858@psypec.it',
-  telefono: '+39 346 856 4025',
+  // Contatti scelti: WhatsApp, chat, modulo ed email. Niente chiamate: il numero non compare mai
+  // come telefono e non ci sono link per chiamare. Con `false` spariscono anche WhatsApp e chat.
   whatsapp: '393468564025',
-  // Lorenzo è indeciso se pubblicare il numero. Con `false` spariscono telefono, WhatsApp e chat:
-  // restano il modulo e l'email. Vedi DA-CONFERMARE.md
-  mostraTelefono: true,
+  mostraWhatsapp: true,
   volto: '/img/lorenzo-volto.jpg',
   // Ritratto: mettere il file in public/img/ e scrivere qui il percorso, es. '/img/lorenzo.jpg'
   // (verticale 4:5, almeno 1200×1500 px, sguardo rivolto verso sinistra, cioè verso il titolo)

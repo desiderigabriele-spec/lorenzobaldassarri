@@ -1,7 +1,7 @@
 ---
 // Banda di chiusura con una sola azione principale
 interface Props { titolo?: string; testo?: string; tema?: 'carta' | 'cruscotto'; }
-const { titolo = 'Il primo passo è una chiacchierata.', testo = '20 minuti al telefono o in video: mi racconti cosa ti succede, io ti dico se e come posso aiutarti.', tema = 'cruscotto' } = Astro.props;
+const { titolo = 'Il primo passo è una chiacchierata.', testo = '20 minuti in videochiamata: mi racconti cosa ti succede, io ti dico se e come posso aiutarti.', tema = 'cruscotto' } = Astro.props;
 ---
 <section class="sezione banda" data-theme={tema}>
   <div class="wrap banda-grid">

@@ -420,10 +420,10 @@ const iniziali = (nome) => nome.replace(/^Dr\.ssa\s+|^Dott\.\s+/, '').split(/\s+
       <div class="chiusura-ancora" data-ancora aria-hidden="true"></div>
       <div class="chiusura-testo">
         <h2 id="chiusura-titolo" data-reveal>Il primo passo è una chiacchierata.</h2>
-        <p class="lead" data-reveal>20 minuti al telefono o in video: mi racconti cosa ti succede, io ti dico se e come posso aiutarti.</p>
+        <p class="lead" data-reveal>20 minuti in videochiamata: mi racconti cosa ti succede, io ti dico se e come posso aiutarti.</p>
         <div class="chiusura-azioni" data-reveal>
           <a class="btn btn-primario" href="/contatti" data-cta>Prenota il primo colloquio</a>
-          {contatti.mostraTelefono
+          {contatti.mostraWhatsapp
             ? <a class="btn btn-secondario" href={`https://wa.me/${contatti.whatsapp}`} target="_blank" rel="noopener">Scrivimi su WhatsApp</a>
             : <a class="btn btn-secondario" href={`mailto:${contatti.email}`}>Scrivimi una email</a>}
         </div>

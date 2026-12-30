@@ -146,8 +146,7 @@ const isCurrent = (href: string) => (current === href ? 'page' : undefined);
             <h2>Studio</h2>
             <ul role="list">
               <li><a href={`mailto:${contatti.email}`}>{contatti.email}</a></li>
-              {contatti.mostraTelefono && <li><a href={`tel:${contatti.telefono.replace(/\s/g, '')}`}>{contatti.telefono}</a></li>}
-              {contatti.mostraTelefono && <li><a href={`https://wa.me/${contatti.whatsapp}`} target="_blank" rel="noopener">WhatsApp</a></li>}
+              {contatti.mostraWhatsapp && <li><a href={`https://wa.me/${contatti.whatsapp}`} target="_blank" rel="noopener">WhatsApp</a></li>}
               <li>{contatti.indirizzo}</li>
               <li>{contatti.citta}</li>
               <li>In studio e online</li>
@@ -165,7 +164,7 @@ const isCurrent = (href: string) => (current === href ? 'page' : undefined);
       </div>
     </footer>
 
-    {contatti.mostraTelefono && <Chat />}
+    {contatti.mostraWhatsapp && <Chat />}
 
     <script>
       import '../scripts/site.js';

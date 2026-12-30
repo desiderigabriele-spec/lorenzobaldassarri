@@ -8,7 +8,7 @@ Fatto: home in quattro capitoli (chi sono, cosa faccio, come funziona il metodo,
 (`/psicoterapia`, `/antistress`, `/psicologo-dello-sport`, `/emdr`), pagina Metodo sul Diagramma Funzionale, équipe Eljos, contatti con modulo ed email.
 
 Da chiedere a Lorenzo:
-- [ ] **Telefono e WhatsApp**: Lorenzo è indeciso se pubblicare il 346 856 4025. Oggi sono visibili (footer, Contatti, chat). Per toglierli basta `mostraTelefono: false` in `src/data/sito.js`: restano modulo ed email
+- [x] **Contatti**: deciso. WhatsApp, chat, modulo ed email; niente chiamate (nessun numero mostrato come telefono, nessun link per chiamare). Interruttore `mostraWhatsapp` in `src/data/sito.js`.
 - [ ] **Logo Eljos**: non ho il file. Oggi c'è il nome scritto in caratteri. Mettere il logo in `public/logo/` e scrivere il percorso in `eljos.logo` (`src/data/sito.js`)
 - [ ] **Colleghi**: una riga di presentazione e una foto per dr.ssa Erika Betti, dr.ssa Elena Sgherri e dr. Thomas Torre (oggi iniziali e ruolo generico "Équipe Eljos"). Confermare che Andrea Giammaria è il terzo collega dell'articolo su *Scienza & Sport*
 - [ ] **Antistress, numero di incontri**: nei documenti ci sono tre versioni (8–12, 10–12, 13–15). Ho pubblicato l'ultima: prima visita di 60 minuti, poi in media 13–15 incontri da 60–90 minuti. Confermare
@@ -44,7 +44,7 @@ Da chiedere a Lorenzo:
 
 ## Tecnica
 - [ ] Chat: oggi la richiesta guidata si invia aprendo WhatsApp con il messaggio pronto. Per ricevere le richieste anche via email serve un endpoint (es. funzione Vercel + servizio email UE)
-- [ ] Confermare il numero +39 346 856 4025 per telefono e WhatsApp, e l'uso della foto del volto nella chat
+- [ ] Confermare il numero +39 346 856 4025 per WhatsApp, e l'uso della foto del volto nella chat
 - [ ] Collegare il modulo contatti a un endpoint reale (oggi mostra un messaggio di anteprima)
 - [ ] Testi definitivi di Privacy, Cookie e Note legali (oggi bozze)
 - [ ] Analytics senza cookie (Plausible o Umami)
@@ -55,7 +55,7 @@ Da chiedere a Lorenzo:
 - [x] **Logo LB**: SVG ufficiali in `public/logo/` (simbolo e completo, bianco / blu notte / nero), usati in header, favicon, footer e schermata d'ingresso.
 
 ## Testi semplificati della Home (revisione "da ragazzino")
-- [ ] **Chiacchierata iniziale**: la Home dice "20 minuti al telefono o in video". Confermare durata e se è gratuita (se sì, si può scrivere "gratuita": convince molto)
+- [ ] **Chiacchierata iniziale**: la Home dice "20 minuti in videochiamata" (tolto "al telefono": niente chiamate). Confermare modalità, durata e se è gratuita (se sì, si può scrivere "gratuita": convince molto)
 - [ ] **Tempi di risposta**: "Risposta entro un giorno lavorativo" compare in hero e in chiusura. Confermare che è sostenibile
 - [ ] **Costi**: la FAQ "Quanto costa?" oggi dice "te lo dico subito, al primo contatto". Se Lorenzo vuole, indicare una cifra o una fascia
 - [ ] **Frequenza**: la FAQ dice "all'inizio una volta a settimana, poi più di rado". Confermare
