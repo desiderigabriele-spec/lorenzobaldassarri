@@ -1,8 +1,7 @@
-// Interazioni della Home. Un solo "segnale di pressione" condiviso tra
-// la linea del battito, la scena 3D e il Cruscotto.
+// Interazioni della Home: scena 3D, respiro guidato, cruscotto, palazzo e recensioni.
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { porte, piani } from '../data/sito.js';
+import { piani } from '../data/sito.js';
 import { guida, giaVista, quandoVisibile } from './coach.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -29,115 +28,19 @@ window.addEventListener('pointermove', (e) => misura(e.clientX, e.clientY, e.tim
 
 
 /* ======================================================================
-   2 · LINEA DEL BATTITO NELL'HERO
+   2 · LA PRESSIONE DECADE: fermarsi riporta la calma (muove la scena 3D)
    ====================================================================== */
-const linea = document.querySelector('.tel-linea');
-const bpmEl = document.querySelector('[data-bpm]');
-const msg = document.querySelector('.tel-msg');
-const mente = document.querySelector('.mente');
-const barraP = document.querySelector('[data-pressione-barra]');
-const valP = document.querySelector('[data-pressione-val]');
-let heroVisibile = false;
-if (mente) new IntersectionObserver(([v]) => { heroVisibile = v.isIntersecting; if (v.intersectionRatio > 0.35) mente.classList.add('vista'); }, { threshold: [0, 0.35] }).observe(mente);
-
-const FRASI = [['Sono concentrato', 'E se sbaglio?'], ['Carico giusto', 'Ho un nodo allo stomaco'], ['Sciolto', 'Spalle rigide'], ['Respiro calmo', 'Cuore a mille']];
-const frasiEl = [...document.querySelectorAll('[data-frase]')];
-const statoMente = document.querySelector('[data-mente-stato]');
-let sottoPressione = false;
-function impostaFrasi(su) {
-  sottoPressione = su;
-  mente?.classList.toggle('sotto-pressione', su);
-  frasiEl.forEach((el) => { el.textContent = FRASI[+el.dataset.frase][su ? 1 : 0]; });
-  if (statoMente) statoMente.textContent = su ? 'Sotto pressione: ogni parte va per conto suo' : 'In equilibrio: le tue parti lavorano insieme';
-}
-let fase = 0;
-let picco = 0;
-let quieteDa = 0;
-let mostrato = false;
 let prec = performance.now();
-const PUNTI = 140;
-
-function battito(x) {
-  // complesso P-QRS-T stilizzato, x in [0,1)
-  const g = (c, w, h) => h * Math.exp(-Math.pow((x - c) / w, 2));
-  return g(0.18, 0.035, 0.12) - g(0.36, 0.012, 0.18) + g(0.4, 0.016, 1) - g(0.44, 0.014, 0.32) + g(0.66, 0.06, 0.22);
-}
-
-/* Pulsante "Tieni premuto": la pressione cresce finché tieni, poi torna la calma */
-const tieni = document.querySelector('[data-tieni]');
-let tenuto = false;
-let dimostra = false; // la guida "preme" al posto tuo
-let caricoTieni = 0;
-let prossimoBattito = 0;
-function premi(e) { if (e) e.preventDefault(); tenuto = true; tieni.classList.add('premuto', 'usato'); }
-function lascia() { if (!tenuto) return; tenuto = false; tieni.classList.remove('premuto'); }
-if (tieni) {
-  tieni.addEventListener('pointerdown', (e) => { tieni.setPointerCapture?.(e.pointerId); premi(e); });
-  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((t) => tieni.addEventListener(t, lascia));
-  tieni.addEventListener('contextmenu', (e) => e.preventDefault());
-  tieni.addEventListener('keydown', (e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) premi(e); });
-  tieni.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') lascia(); });
-}
-
 function tick(ora) {
   const dt = Math.min((ora - prec) / 1000, 0.05);
   prec = ora;
-  // tenere premuto fa salire la pressione in circa 2 secondi; lasciare la fa scendere
-  caricoTieni = (tenuto || dimostra) ? Math.min(1, caricoTieni + dt * 0.55) : Math.max(0, caricoTieni - dt * 2);
-  if (caricoTieni > 0) spinta = Math.max(spinta, caricoTieni);
-  if (tieni) tieni.style.setProperty('--p', caricoTieni.toFixed(3));
-  // vibrazione a ritmo di battito, dove il telefono la supporta
-  if (tenuto && navigator.vibrate && ora > prossimoBattito) {
-    navigator.vibrate(18);
-    prossimoBattito = ora + 60000 / (60 + segnali.pressione * 95);
-  }
-
-  // la spinta decade: fermarsi riporta la calma
   spinta *= Math.pow(0.04, dt);
   const target = segnali.respiro > 0 ? 0 : spinta;
   segnali.pressione += (target - segnali.pressione) * (1 - Math.pow(0.002, dt));
-  const p = segnali.pressione;
-
-  if (heroVisibile && linea) {
-    const bpm = 60 + p * 95;
-    fase += dt * (bpm / 60) * (ridotto ? 0.3 : 1);
-    let d = '';
-    for (let i = 0; i <= PUNTI; i++) {
-      const xs = i / PUNTI;
-      const cicli = 3.2;
-      const u = (xs * cicli + fase) % 1;
-      const rumore = (Math.sin(xs * 90 + ora * 0.02) * 0.5 + Math.sin(xs * 37 - ora * 0.013) * 0.5) * p * 0.35;
-      const y = 60 - (battito(u) * (0.75 + p * 0.6) + rumore) * 46;
-      d += (i ? 'L' : 'M') + (xs * 1000).toFixed(1) + ' ' + y.toFixed(1);
-    }
-    linea.setAttribute('d', d);
-    if (bpmEl) bpmEl.textContent = String(Math.round(bpm));
-    linea.style.stroke = p > 0.45 ? 'var(--terracotta)' : 'var(--inchiostro)';
-    if (barraP) barraP.style.transform = `scaleX(${Math.max(0.02, p).toFixed(3)})`;
-    if (valP) valP.textContent = `${Math.round(p * 100)}%`;
-
-    // le frasi della persona cambiano con la pressione (con un po' di isteresi per non sfarfallare)
-    if (!sottoPressione && p > 0.45) impostaFrasi(true);
-    else if (sottoPressione && p < 0.3) impostaFrasi(false);
-
-    // "Ecco. La calma si allena." quando torni quieto dopo un picco
-    if (p > 0.42) { mente?.classList.add('provato'); picco = ora; quieteDa = 0; if (!mostrato) { msg.classList.remove('calma'); msg.textContent = 'Sotto pressione: ogni parte va per conto suo…'; } }
-    if (picco && p < 0.06) {
-      if (!quieteDa) quieteDa = ora;
-      if (ora - quieteDa > 900 && !mostrato) {
-        mostrato = true;
-        msg.classList.add('calma');
-        msg.textContent = 'Ecco: le tue parti tornano insieme. La calma si allena.';
-        setTimeout(() => { mostrato = false; picco = 0; }, 5000);
-      }
-    }
-  }
   requestAnimationFrame(tick);
 }
 requestAnimationFrame(tick);
 
-/* Guida della sfera: aspetta il tuo gesto; se non arriva, lo mostra lei */
-const touch = window.matchMedia('(pointer: coarse)').matches;
 // osserva una condizione a ogni fotogramma, finché diventa vera
 function osserva(cond, poi) {
   let id = 0;
@@ -149,26 +52,6 @@ function osserva(cond, poi) {
   id = requestAnimationFrame(giro);
   return () => cancelAnimationFrame(id);
 }
-function guidaMente() {
-  const sale = (avanti) => osserva(() => segnali.pressione > 0.55, avanti);
-  const scende = (avanti) => osserva(() => !tenuto && segnali.pressione < 0.12, avanti);
-  const passi = touch ? [
-    { bersaglio: '[data-tieni]', testo: 'Tieni premuto questo pulsante', gesto: 'tieni', attendi: sale, demo: () => { dimostra = true; }, demoDopo: 4500 },
-    { bersaglio: '.mente-ancora', testo: 'Guarda la sfera: sotto pressione ogni parte di te va per conto suo', durata: 2600 },
-    { bersaglio: '[data-tieni]', testo: 'Ora lascia il pulsante: tornano insieme', gesto: 'tocca', entra: () => { dimostra = false; }, attendi: scende },
-    { bersaglio: '.mente-ancora', testo: 'Visto? La calma si allena. Ora prova quando vuoi.', durata: 2600 },
-  ] : [
-    { bersaglio: '.mente-ancora', testo: 'Muovi il mouse veloce sopra la sfera', gesto: 'muovi', attendi: sale, demo: () => { dimostra = true; }, demoDopo: 4500 },
-    { bersaglio: '.mente-ancora', testo: 'Visto? Sotto pressione ogni parte di te va per conto suo', durata: 2400 },
-    { bersaglio: '.mente-ancora', testo: 'Ora fermati: lascia il mouse immobile', entra: () => { dimostra = false; }, attendi: scende },
-    { bersaglio: '.mente-ancora', testo: 'Tornano insieme: la calma si allena.', durata: 2400 },
-  ];
-  guida({ chiave: 'mente', zona: mente, passi, onFine: () => { dimostra = false; } });
-}
-if (mente) {
-  if (!giaVista('mente') && !ridotto) quandoVisibile(mente, () => setTimeout(guidaMente, 700));
-  mente.querySelector('[data-guida="mente"]')?.addEventListener('click', (e) => { e.stopPropagation(); setTimeout(guidaMente, 50); });
-}
 
 /* ======================================================================
    3 · SCENA 3D (caricata dopo il primo disegno, solo se c'è WebGL)
@@ -179,31 +62,6 @@ if (tela) {
   if ('requestIdleCallback' in window) requestIdleCallback(avvia, { timeout: 1200 });
   else setTimeout(avvia, 400);
 }
-
-/* ======================================================================
-   4 · PORTE: la scelta personalizza il sito
-   ====================================================================== */
-const esito = document.querySelector('.porta-esito');
-const bottoniPorta = [...document.querySelectorAll('[data-porta]')];
-function segnaPorta(id, annuncia = true) {
-  const p = porte.find((x) => x.id === id);
-  if (!p || !esito) return;
-  bottoniPorta.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.porta === id)));
-  esito.hidden = false;
-  esito.querySelector('.porta-riga').textContent = p.riga;
-  const link = esito.querySelector('.porta-link');
-  link.href = p.href;
-  link.firstChild.textContent = `Vai a ${p.menu} `;
-  if (annuncia) window.__applicaPorta?.(id);
-  if (!ridotto && annuncia) gsap.fromTo(esito, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' });
-}
-bottoniPorta.forEach((b) => b.addEventListener('click', () => segnaPorta(b.dataset.porta)));
-try { const s = sessionStorage.getItem('lb-porta'); if (s) segnaPorta(s, false); } catch (_) {}
-
-/* ======================================================================
-   5 · NUMERI che contano (una volta sola)
-   ====================================================================== */
-// i numeri restano fermi sul valore vero: niente "0+" prima di scorrere
 
 /* ======================================================================
    6 · RESPIRA CON ME (3 cicli: inspira 4 s, espira 6 s)
@@ -421,105 +279,6 @@ if (slider) {
 }
 
 /* ======================================================================
-   8 · DALLA SCUOLA CALCIO ALLA FORMULA 1 (orizzontale su desktop)
-   ====================================================================== */
-const pista = document.querySelector('.pista');
-const tappe = document.querySelector('.pista-tappe');
-const traccia = document.querySelector('.traccia-viva');
-const numTappa = document.querySelector('[data-tappa]');
-const barra = document.querySelector('.pista-progresso .barra');
-const totTappe = tappe ? tappe.children.length : 0;
-function segnaProgresso(p) {
-  if (traccia) traccia.style.strokeDashoffset = String(1 - p);
-  if (barra) barra.style.setProperty('--p', p.toFixed(3));
-  if (numTappa) numTappa.textContent = String(Math.min(totTappe, 1 + Math.floor(p * totTappe * 0.999))).padStart(2, '0');
-}
-if (pista && tappe) {
-  const mm = gsap.matchMedia();
-  mm.add('(min-width: 821px) and (prefers-reduced-motion: no-preference)', () => {
-    const distanza = () => Math.max(0, tappe.scrollWidth - window.innerWidth);
-    const tween = gsap.to(tappe, {
-      x: () => -distanza(),
-      ease: 'none',
-      scrollTrigger: {
-        trigger: pista, start: 'top top', end: () => '+=' + distanza(),
-        pin: true, scrub: 0.8, invalidateOnRefresh: true,
-        onUpdate: (st) => segnaProgresso(st.progress),
-      },
-    });
-    return () => tween.kill();
-  });
-  mm.add('(max-width: 820px), (prefers-reduced-motion: reduce)', () => {
-    // su mobile le tappe scorrono di lato: il progresso segue lo scorrimento orizzontale
-    const binario = tappe.parentElement;
-    const suScorri = () => {
-      const max = binario.scrollWidth - binario.clientWidth;
-      segnaProgresso(max > 0 ? binario.scrollLeft / max : 1);
-    };
-    binario.addEventListener('scroll', suScorri, { passive: true });
-    suScorri();
-    return () => binario.removeEventListener('scroll', suScorri);
-  });
-}
-
-/* ======================================================================
-   9 · AUTOVALUTAZIONE: cinque tocchi, profilo sui quattro piani
-   ====================================================================== */
-const quiz = document.querySelector('.quiz');
-if (quiz) {
-  const domande = [...quiz.querySelectorAll('[data-domanda]')];
-  const barraQuiz = quiz.querySelector('.quiz-barra span');
-  const esitoQuiz = quiz.querySelector('.quiz-esito');
-  let punti = [0, 0, 0, 0];
-  let i = 0;
-  const mostra = (el) => {
-    el.hidden = false;
-    if (!ridotto) gsap.fromTo(el, { opacity: 0, x: 16 }, { opacity: 1, x: 0, duration: 0.6, ease: 'power2.out' });
-  };
-  quiz.addEventListener('click', (e) => {
-    const scelta = e.target.closest('.quiz-scelta');
-    if (!scelta) return;
-    punti[Number(scelta.dataset.piano)] += 1;
-    domande[i].hidden = true;
-    i += 1;
-    barraQuiz.style.setProperty('--p', String(i / domande.length));
-    if (i < domande.length) {
-      mostra(domande[i]);
-      domande[i].querySelector('.quiz-scelta').focus({ preventScroll: true });
-      return;
-    }
-    const max = Math.max(...punti);
-    const top = punti.indexOf(max);
-    piani.forEach((p, k) => {
-      const bar = esitoQuiz.querySelector(`[data-bar="${p.id}"]`);
-      bar.classList.toggle('top', k === top);
-      bar.style.transform = 'scaleX(0)';
-      requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.transform = `scaleX(${(punti[k] + 0.4) / (domande.length + 0.4)})`; }));
-    });
-    esitoQuiz.querySelector('.quiz-titolo-esito').textContent = `La parte di te più sotto pressione: ${piani[top].nome}.`;
-    const ESERCIZI = [
-      'Un esercizio da provare: scrivi su un foglio i pensieri che girano, poi scegli un solo primo passo concreto.',
-      'Un esercizio da provare: dai un nome a quello che senti ("è paura", "è rabbia"). Dargli un nome aiuta a gestirlo.',
-      'Un esercizio da provare: stringi forte i pugni per 5 secondi, poi lascia andare. Senti la differenza.',
-      'Un esercizio da provare: il respiro 4–6 qui sopra, per 30 secondi.',
-    ];
-    const es = esitoQuiz.querySelector('[data-quiz-esercizio]');
-    if (es) es.textContent = `${ESERCIZI[top]} In un percorso lavoriamo su questa parte, senza trascurare le altre.`;
-    mostra(esitoQuiz);
-    esitoQuiz.querySelector('.quiz-titolo-esito').setAttribute('tabindex', '-1');
-    esitoQuiz.querySelector('.quiz-titolo-esito').focus({ preventScroll: true });
-  });
-  quiz.querySelector('[data-quiz-reset]').addEventListener('click', () => {
-    punti = [0, 0, 0, 0];
-    i = 0;
-    esitoQuiz.hidden = true;
-    barraQuiz.style.setProperty('--p', '0');
-    mostra(domande[0]);
-    domande[0].querySelector('.quiz-scelta').focus({ preventScroll: true });
-  });
-}
-
-/* ======================================================================
    PERCHÉ LA PSICOLOGIA FUNZIONALE: il grattacielo
    Scorrendo: i piani salgono su una base sottile e oscillano;
    poi arrivano le fondamenta sui quattro piani e la torre si ferma.
@@ -590,67 +349,6 @@ if (torreBox) {
     requestAnimationFrame(oscilla);
   }
 }
-
-/* ======================================================================
-   TI RICONOSCI? — le frasi toccate accendono il messaggio e la prenotazione
-   ====================================================================== */
-const situazioni = [...document.querySelectorAll('.situazione')];
-const esitoRiconosci = document.querySelector('[data-riconosci-esito]');
-const $r = (k) => esitoRiconosci?.querySelector(`[data-riconosci-${k}]`);
-let ordineScelte = [];
-let esitoMostrato = false;
-const TITOLI = [
-  'Succede a tantissime persone. Ecco perché.',
-  'Più cose insieme? È normale: le parti di te sono collegate.',
-  'Tante cose insieme: vale la pena parlarne.',
-];
-situazioni.forEach((b) => b.addEventListener('click', () => {
-  const acceso = b.getAttribute('aria-pressed') !== 'true';
-  b.setAttribute('aria-pressed', String(acceso));
-  ordineScelte = ordineScelte.filter((x) => x !== b);
-  if (acceso) ordineScelte.push(b);
-  if (!esitoRiconosci) return;
-  esitoRiconosci.hidden = ordineScelte.length === 0;
-  if (!ordineScelte.length) return;
-  const n = ordineScelte.length;
-  $r('titolo').textContent = TITOLI[n === 1 ? 0 : n <= 3 ? 1 : 2];
-  // la risposta parla dell'ultima frase toccata
-  const ultima = ordineScelte[n - 1];
-  const risposta = $r('risposta');
-  risposta.className = `riconosci-risposta p-${ultima.dataset.parte}`;
-  void risposta.offsetWidth;
-  risposta.classList.add('cambia');
-  $r('quale').textContent = ultima.textContent.trim();
-  $r('spiega').textContent = ultima.dataset.spiega;
-  $r('lavoro').textContent = ultima.dataset.lavoro;
-  // la mappa: quanto pesa ogni parte (2 frasi per parte)
-  const conta = {};
-  ordineScelte.forEach((x) => { conta[x.dataset.parte] = (conta[x.dataset.parte] || 0) + 1; });
-  esitoRiconosci.querySelectorAll('[data-mappa]').forEach((li) => {
-    const c = conta[li.dataset.mappa] || 0;
-    li.classList.toggle('acceso', c > 0);
-    li.querySelector('i').style.setProperty('--n', String(Math.min(1, c / 2)));
-  });
-  // il collegamento porta alla prova più utile: respiro se pesa il corpo, sfera se pesano testa ed emozioni
-  const fisico = (conta.corpo || 0) + (conta.fisiologia || 0);
-  const mentale = (conta.pensiero || 0) + (conta.emozione || 0);
-  const link = $r('link');
-  if (fisico > mentale) { link.href = '#respiro'; $r('link-testo').textContent = 'Prova subito: calmati in 30 secondi'; }
-  else { link.href = '#mente'; $r('link-testo').textContent = 'Prova: cosa ti succede sotto pressione'; }
-  // la prima volta, se la risposta resta fuori dallo schermo, la porta in vista
-  if (!esitoMostrato) {
-    esitoMostrato = true;
-    requestAnimationFrame(() => {
-      const r = esitoRiconosci.getBoundingClientRect();
-      const extra = r.top + Math.min(r.height, window.innerHeight * 0.55) - window.innerHeight;
-      if (extra > 0) {
-        if (window.__lenis) window.__lenis.scrollTo(window.scrollY + extra + 16, { duration: 0.9 });
-        else window.scrollBy({ top: extra + 16, behavior: 'smooth' });
-      }
-    });
-  }
-}));
-
 
 /* ======================================================================
    RECENSIONI — nastro infinito: scorre da solo, si ferma col bottone,

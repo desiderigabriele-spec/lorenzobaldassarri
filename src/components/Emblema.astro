@@ -1,0 +1,144 @@
+---
+// Illustrazione animata in apertura delle pagine dei servizi: un'immagine semplice che dice il senso del servizio.
+// Solo SVG e CSS, nessuno script; con "riduci animazioni" resta ferma.
+interface Props { tipo: 'psicoterapia' | 'antistress' | 'sport' | 'emdr'; }
+const { tipo } = Astro.props;
+const piano = { psicoterapia: 'emozione', antistress: 'fisiologia', sport: 'corpo', emdr: 'pensiero' }[tipo];
+
+// antistress: una linea agitata che, andando verso destra, rallenta e si distende
+let onda = '';
+if (tipo === 'antistress') {
+  const pts = []; let fase = 0;
+  for (let x = 0; x <= 480; x += 4) {
+    const t = x / 480;
+    fase += 0.58 - 0.5 * t;
+    const spigolo = (2 / Math.PI) * Math.asin(Math.sin(fase));
+    const y = 120 - ((1 - t) * spigolo + t * Math.sin(fase)) * (74 - 46 * t);
+    pts.push(`${x} ${y.toFixed(1)}`);
+  }
+  onda = 'M' + pts.join(' L');
+}
+---
+<div class={`emblema emblema-${tipo} p-${piano}`} aria-hidden="true" data-reveal style="--d:.2s">
+  {tipo === 'psicoterapia' && (
+    <svg viewBox="0 0 360 360">
+      <circle class="alone" cx="180" cy="180" r="168" />
+      <g class="giostra">
+        <circle class="parte p1" cx="180" cy="180" r="80" />
+        <circle class="parte p2" cx="180" cy="180" r="80" />
+        <circle class="parte p3" cx="180" cy="180" r="80" />
+        <circle class="parte p4" cx="180" cy="180" r="80" />
+      </g>
+    </svg>
+  )}
+  {tipo === 'antistress' && (
+    <svg viewBox="0 0 480 240">
+      <defs>
+        <linearGradient id="emb-calma" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stop-color="var(--emozione)" /><stop offset=".5" stop-color="var(--corpo-chiaro)" /><stop offset="1" stop-color="var(--fisiologia)" />
+        </linearGradient>
+      </defs>
+      <line class="base" x1="0" y1="120" x2="480" y2="120" />
+      <path class="onda-ombra" d={onda} />
+      <path class="onda" d={onda} pathLength="1" />
+      <text class="scritta" x="0" y="232">In allarme</text>
+      <text class="scritta fine" x="480" y="232" text-anchor="end">A riposo</text>
+    </svg>
+  )}
+  {tipo === 'sport' && (
+    <svg viewBox="0 0 360 360">
+      <circle class="anello a1" cx="180" cy="180" r="166" />
+      <circle class="anello a2" cx="180" cy="180" r="122" />
+      <circle class="anello a3" cx="180" cy="180" r="78" />
+      <circle class="anello a4" cx="180" cy="180" r="34" />
+      <path class="mirino" d="M180 0 V52 M180 308 V360 M0 180 H52 M308 180 H360" />
+      <path id="emb-rotta" class="rotta" d="M318 84 C 372 190, 300 322, 180 316 C 76 310, 44 204, 96 132 C 140 72, 250 96, 250 180 C 250 232, 196 246, 172 214 C 156 192, 166 180, 180 180" />
+      <circle class="centro-onda" cx="180" cy="180" r="34" />
+      <circle class="punto fermo" cx="180" cy="180" r="11" />
+      <circle class="punto mobile" r="11">
+        <animateMotion dur="5.5s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.72;1" calcMode="spline" keySplines=".5 0 .2 1;0 0 1 1"><mpath href="#emb-rotta" /></animateMotion>
+      </circle>
+    </svg>
+  )}
+  {tipo === 'emdr' && (
+    <svg viewBox="0 0 480 240">
+      <line class="base" x1="56" y1="120" x2="424" y2="120" />
+      <path class="tacche" d="M56 96 V144 M424 96 V144" />
+      <g class="va-e-vieni scia s2"><circle cx="56" cy="120" r="20" /></g>
+      <g class="va-e-vieni scia s1"><circle cx="56" cy="120" r="20" /></g>
+      <g class="va-e-vieni"><circle class="palla" cx="56" cy="120" r="20" /></g>
+      <text class="scritta" x="56" y="196" text-anchor="middle">Sinistra</text>
+      <text class="scritta" x="424" y="196" text-anchor="middle">Destra</text>
+    </svg>
+  )}
+</div>
+
+<style is:global>
+  .emblema { width: 100%; max-width: 27rem; justify-self: end; }
+  .emblema svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .emblema .scritta { font-family: var(--f-mono); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; fill: var(--fg-2); }
+  .emblema .base { stroke: var(--line); stroke-width: 2; stroke-dasharray: 3 9; stroke-linecap: round; }
+
+  /* Psicoterapia: quattro parti che tornano insieme */
+  .emblema-psicoterapia .alone { fill: color-mix(in srgb, var(--emozione) 7%, transparent); }
+  .emblema-psicoterapia .giostra { transform-origin: 180px 180px; animation: emb-gira 46s linear infinite; }
+  .emblema-psicoterapia .parte { opacity: .7; animation: emb-insieme 7s var(--respiro) infinite alternate; }
+  .emblema-psicoterapia .p1 { fill: var(--pensiero-chiaro); --dx: -78px; --dy: -78px; }
+  .emblema-psicoterapia .p2 { fill: var(--emozione-chiaro); --dx: 78px; --dy: -78px; }
+  .emblema-psicoterapia .p3 { fill: var(--corpo-chiaro); --dx: 78px; --dy: 78px; }
+  .emblema-psicoterapia .p4 { fill: var(--fisiologia-chiaro); --dx: -78px; --dy: 78px; }
+  @keyframes emb-insieme { 0%, 12% { transform: translate(var(--dx), var(--dy)); } 88%, 100% { transform: translate(calc(var(--dx) * .5), calc(var(--dy) * .5)); } }
+  @keyframes emb-gira { to { transform: rotate(360deg); } }
+
+  /* Antistress: la linea agitata si distende */
+  .emblema-antistress { max-width: 31rem; }
+  .emblema-antistress .onda, .emblema-antistress .onda-ombra { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .emblema-antistress .onda-ombra { stroke: var(--line); stroke-width: 3; }
+  .emblema-antistress .onda { stroke: url(#emb-calma); stroke-width: 5; stroke-dasharray: 1; stroke-dashoffset: 1; animation: emb-disegna 6.5s var(--respiro) infinite; }
+  .emblema-antistress .scritta { fill: var(--emozione); }
+  .emblema-antistress .scritta.fine { fill: var(--fisiologia); }
+  @keyframes emb-disegna { 0% { stroke-dashoffset: 1; opacity: 1; } 62%, 86% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+
+  /* Sport: il gesto che arriva al centro */
+  .emblema-sport { max-width: 24rem; }
+  .emblema-sport .anello { fill: none; stroke: color-mix(in srgb, var(--corpo) 26%, transparent); stroke-width: 1.5; }
+  .emblema-sport .a1 { fill: color-mix(in srgb, var(--corpo-chiaro) 9%, transparent); }
+  .emblema-sport .a2 { fill: color-mix(in srgb, var(--corpo-chiaro) 11%, transparent); }
+  .emblema-sport .a3 { fill: color-mix(in srgb, var(--corpo-chiaro) 15%, transparent); }
+  .emblema-sport .a4 { fill: color-mix(in srgb, var(--corpo-chiaro) 34%, transparent); stroke: var(--corpo); }
+  .emblema-sport .mirino { stroke: color-mix(in srgb, var(--corpo) 45%, transparent); stroke-width: 1.5; stroke-linecap: round; }
+  .emblema-sport .rotta { fill: none; stroke: var(--terracotta); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 2 9; opacity: .55; }
+  .emblema-sport .punto { fill: var(--terracotta); }
+  .emblema-sport .punto.fermo { display: none; }
+  .emblema-sport .centro-onda { fill: none; stroke: var(--terracotta); stroke-width: 2; transform-origin: 180px 180px; opacity: 0; animation: emb-centro 5.5s ease-out infinite; }
+  @keyframes emb-centro { 0%, 70% { transform: scale(.4); opacity: 0; } 74% { opacity: .9; } 100% { transform: scale(3.4); opacity: 0; } }
+
+  /* EMDR: il punto che va da sinistra a destra, come i movimenti degli occhi */
+  .emblema-emdr { max-width: 31rem; }
+  .emblema-emdr .base { stroke: color-mix(in srgb, var(--pensiero) 30%, transparent); stroke-dasharray: none; }
+  .emblema-emdr .tacche { stroke: color-mix(in srgb, var(--pensiero) 55%, transparent); stroke-width: 2; stroke-linecap: round; }
+  .emblema-emdr .va-e-vieni { animation: emb-occhi 1.5s var(--respiro) infinite alternate; }
+  .emblema-emdr .va-e-vieni circle { fill: var(--pensiero); }
+  .emblema-emdr .palla { filter: drop-shadow(0 10px 18px color-mix(in srgb, var(--pensiero) 45%, transparent)); }
+  .emblema-emdr .scia circle { opacity: .16; }
+  .emblema-emdr .scia.s1 { animation-delay: .09s; }
+  .emblema-emdr .scia.s2 { animation-delay: .18s; }
+  .emblema-emdr .scia.s2 circle { opacity: .08; }
+  @keyframes emb-occhi { from { transform: translateX(0); } to { transform: translateX(368px); } }
+
+  /* Testo a sinistra, illustrazione a destra */
+  .srv-hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  @media (max-width: 860px) {
+    .srv-hero-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    .emblema { justify-self: center; max-width: 13rem; }
+    .emblema-antistress, .emblema-emdr { max-width: 20rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .emblema *, .emblema { animation: none !important; }
+    .emblema-antistress .onda { stroke-dashoffset: 0; }
+    .emblema-psicoterapia .parte { transform: translate(calc(var(--dx) * .5), calc(var(--dy) * .5)); }
+    .emblema-emdr .va-e-vieni { transform: translateX(184px); }
+    .emblema-sport .punto.mobile, .emblema-sport .centro-onda { display: none; }
+    .emblema-sport .punto.fermo { display: block; }
+  }
+</style>

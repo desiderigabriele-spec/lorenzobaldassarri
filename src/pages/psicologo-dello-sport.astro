@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Emblema from '../components/Emblema.astro';
 import Banda from '../components/Banda.astro';
 import MindUp from '../components/MindUp.astro';
 import { identita, piani, porte } from '../data/sito.js';
@@ -31,12 +32,17 @@ const prove = [
 <Base title="Psicologia dello Sport e Psicologia del Potenziamento® — Lorenzo Baldassarri" description="Psicologia dello sport per atleti, squadre, piloti e manager. Il Dott. Lorenzo Baldassarri è il creatore della Psicologia del Potenziamento® e co-fondatore di MindUP Enhancement Psychology®." path="/psicologo-dello-sport">
   <section class="sezione page-hero srv-hero" data-theme="carta">
     <div class="wrap">
-      <p class="eyebrow" data-reveal>Psicologia dello Sport</p>
-      <h1 data-reveal style="--d:.08s">La testa è parte del gesto.</h1>
-      <p class="lead" data-reveal style="--d:.16s">Per atleti, squadre, piloti e manager. Lavoro con la Psicologia del Potenziamento®: il metodo che ho creato per allenare mente e corpo insieme.</p>
-      <div class="srv-azioni" data-reveal style="--d:.24s">
-        <a class="btn btn-primario" href="/contatti?per=sport">Prenota il primo colloquio</a>
-        <a class="btn btn-secondario" href="#potenziamento">Il metodo <span class="freccia" aria-hidden="true">↓</span></a>
+      <div class="srv-hero-grid">
+        <div class="srv-hero-testo">
+          <p class="eyebrow" data-reveal>Psicologia dello Sport</p>
+          <h1 data-reveal style="--d:.08s">La testa è parte del gesto.</h1>
+          <p class="lead" data-reveal style="--d:.16s">Per atleti, squadre, piloti e manager. Lavoro con la Psicologia del Potenziamento®: il metodo che ho creato per allenare mente e corpo insieme.</p>
+          <div class="srv-azioni" data-reveal style="--d:.24s">
+            <a class="btn btn-primario" href="/contatti?per=sport">Prenota il primo colloquio</a>
+            <a class="btn btn-secondario" href="#potenziamento">Il metodo <span class="freccia" aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <Emblema tipo="sport" />
       </div>
     </div>
   </section>

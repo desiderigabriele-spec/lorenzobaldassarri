@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Emblema from '../components/Emblema.astro';
 import Faq from '../components/Faq.astro';
 import '../styles/servizio.css';
 
@@ -27,11 +28,16 @@ const faq = [
 <Base title="EMDR a Montecatini Terme: rielaborare ricordi traumatici — Lorenzo Baldassarri" description="EMDR per rielaborare esperienze difficili o traumatiche. Il Dott. Lorenzo Baldassarri, psicologo-psicoterapeuta, è terapeuta EMDR riconosciuto dall'Associazione EMDR Italia. Studio a Montecatini Terme." path="/emdr">
   <section class="sezione page-hero srv-hero" data-theme="carta">
     <div class="wrap">
-      <p class="eyebrow" data-reveal>EMDR</p>
-      <h1 data-reveal style="--d:.08s">Quando un ricordo fa ancora male.</h1>
-      <p class="lead" data-reveal style="--d:.16s">L’EMDR è un metodo di psicoterapia per rielaborare esperienze difficili o traumatiche, perché smettano di pesare sul presente.</p>
-      <div class="srv-azioni" data-reveal style="--d:.24s">
-        <a class="btn btn-primario" href="/contatti?per=emdr">Prenota il primo colloquio</a>
+      <div class="srv-hero-grid">
+        <div class="srv-hero-testo">
+          <p class="eyebrow" data-reveal>EMDR</p>
+          <h1 data-reveal style="--d:.08s">Quando un ricordo fa ancora male.</h1>
+          <p class="lead" data-reveal style="--d:.16s">L’EMDR è un metodo di psicoterapia per rielaborare esperienze difficili o traumatiche, perché smettano di pesare sul presente.</p>
+          <div class="srv-azioni" data-reveal style="--d:.24s">
+            <a class="btn btn-primario" href="/contatti?per=emdr">Prenota il primo colloquio</a>
+          </div>
+        </div>
+        <Emblema tipo="emdr" />
       </div>
       <ul class="srv-fatti" role="list" data-reveal style="--d:.3s">
         <li><b>Terapeuta riconosciuto</b><span>Sono nell’elenco nazionale dei terapeuti dell’Associazione EMDR Italia.</span></li>

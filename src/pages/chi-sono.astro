@@ -24,6 +24,11 @@ const ruoli = [
   { q: '2017 →', t: 'Co-fondatore', e: 'Eljos – Équipe di Psicologia Funzionale' },
   { q: '2021 →', t: 'Co-founder e creatore del metodo', e: 'MindUP Enhancement Psychology® · Psicologia del Potenziamento®' },
 ];
+const media = [
+  { tipo: 'Convegno · 2025', titolo: 'KM2025, Industry Day', testo: 'Invited talk sul metodo, Università di Siena.' },
+  { tipo: 'TV · RTV38', titolo: 'Salute e prestazione', testo: 'Ospite del programma Tada con Riccardo Paterni.' },
+  { tipo: 'Articolo · TagMedicina', titolo: 'Sport, relax, ansia e stress', testo: 'Perché il movimento è anche un allenamento mentale.' },
+];
 ---
 <Base title="Chi sono — Lorenzo Baldassarri, psicologo e psicoterapeuta" description="La storia, la formazione, gli incarichi e l'équipe del Dott. Lorenzo Baldassarri: psicologo-psicoterapeuta Funzionale, psicologo dello sport, terapeuta EMDR a Montecatini Terme." path="/chi-sono">
   <section class="sezione page-hero" data-theme="carta">
@@ -57,6 +62,24 @@ const ruoli = [
           {formazione.map((f, i) => <li data-reveal><span class="mono">0{i + 1}</span><span><strong>{f.t}</strong><br /><span class="muted">{f.e}</span></span></li>)}
         </ul>
       </div>
+    </div>
+  </section>
+
+  <section class="sezione" data-theme="carta">
+    <div class="wrap">
+      <div class="sezione-head">
+        <p class="eyebrow" data-reveal>Dicono e scrivono</p>
+        <h2 data-reveal>Ne ho parlato in TV, all’università e sui giornali.</h2>
+      </div>
+      <ul class="griglia-3 media-lista" role="list">
+        {media.map((m, i) => (
+          <li class="scheda media-scheda" data-reveal style={`--d:${i * 0.07}s`}>
+            <span class="mono media-tipo">{m.tipo}</span>
+            <h3>{m.titolo}</h3>
+            <p class="muted">{m.testo}</p>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -103,4 +126,7 @@ const ruoli = [
   .legale { font-size: .75rem; letter-spacing: .04em; }
   @media (max-width: 820px) { .hero-chi, .duo { grid-template-columns: 1fr; } .ritratto-box { max-width: 300px; } }
   @media (min-width: 1024px) { .righe li { padding: clamp(.6rem, 1.4vh, 1.1rem) 0; } }
+  .media-lista { margin: 0; padding: 0; list-style: none; }
+  .media-scheda { display: grid; gap: .6rem; align-content: start; }
+  .media-tipo { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--terracotta); }
 </style>

@@ -45,44 +45,6 @@ const jsonLd = {
   ],
 };
 
-// "Ti riconosci?": situazioni comuni, ognuna legata a una delle 4 parti di te
-const situazioni = [
-  { testo: 'Prima di un esame o di una gara mi blocco', parte: 'corpo',
-    spiega: 'Il corpo sente il pericolo e tira il freno: la testa sa cosa fare, ma i muscoli si irrigidiscono.',
-    lavoro: 'Alleniamo il corpo a restare sciolto sotto pressione, con esercizi brevi da usare proprio prima della prova.' },
-  { testo: 'La notte la testa non si spegne', parte: 'pensiero',
-    spiega: 'La testa continua a cercare soluzioni anche quando non serve, e il sonno non arriva.',
-    lavoro: 'Impariamo a spegnere il rumore dei pensieri, con esercizi semplici da fare la sera.' },
-  { testo: 'So cosa fare, ma nel momento giusto non ci riesco', parte: 'pensiero',
-    spiega: 'Sapere non basta: sotto pressione testa, emozioni e corpo devono lavorare insieme, e a volte non lo fanno.',
-    lavoro: 'Ci alleniamo nelle condizioni vere, non solo a parole, finché il gesto ti viene anche quando conta.' },
-  { testo: 'Mi sento sempre in allarme', parte: 'fisiologia',
-    spiega: 'Il tuo allarme interno è rimasto acceso: battito e respiro corrono anche quando non c’è pericolo.',
-    lavoro: 'Insegniamo al corpo ad abbassare il volume, partendo dal respiro. Puoi provarlo qui sotto.' },
-  { testo: 'Dopo un errore non riesco a ripartire', parte: 'emozione',
-    spiega: 'L’errore accende rabbia o paura, e quelle emozioni restano attaccate anche al momento dopo.',
-    lavoro: 'Ti alleni a lasciar andare l’errore in pochi secondi e a tornare su quello che stai facendo.' },
-  { testo: 'Anche quando riposo, non mi ricarico', parte: 'fisiologia',
-    spiega: 'Se il corpo non stacca mai davvero, anche il riposo non basta a ricaricarti.',
-    lavoro: 'Lavoriamo su respiro e recupero, per tornare ad avere energia nella giornata.' },
-  { testo: 'Ho paura di deludere gli altri', parte: 'emozione',
-    spiega: 'Quando il giudizio degli altri pesa più di quello che fai, la paura prende il comando.',
-    lavoro: 'Ritroviamo fiducia e la tua misura: cosa vuoi tu, non cosa si aspettano gli altri.' },
-  { testo: 'Ho spalle e collo sempre contratti', parte: 'corpo',
-    spiega: 'Il corpo trattiene la tensione che accumuli durante il giorno, spesso senza che te ne accorga.',
-    lavoro: 'Esercizi per sciogliere la tensione e per accorgerti prima quando sta salendo.' },
-];
-
-// frasi che la persona dice a sé stessa: in equilibrio / sotto pressione (stesso ordine dei piani)
-const frasiCalme = ['Sono concentrato', 'Carico giusto', 'Sciolto', 'Respiro calmo'];
-
-const icone = {
-  atleti: 'M12 3l2.4 5 5.6.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.6-.8z',
-  squadre: 'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-3.3 2.7-6 6-6s6 2.7 6 6m-2.4-5.6A6 6 0 0 1 22 20',
-  aziende: 'M4 8h16v11H4zM9 8V5h6v3M4 13h16',
-  motorsport: 'M5 21V4m0 1h11l-2 3.5L16 12H5',
-  psicoterapia: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z',
-};
 const autorita = ['Formula Medicine 2013–16', 'Academy toscana F.I.R.', 'Università di Parma', 'KM2025 · Università di Siena', 'Radio Bianconera', 'RTV38', 'Scienza & Sport'];
 
 const numeri = [
@@ -92,67 +54,17 @@ const numeri = [
   { valore: 'Dal 2017', label: "docente all'Università di Parma" },
 ];
 
-// "Chi sono": il percorso, studi e incarichi insieme
-const percorso = [
-  { quando: 'Prima', titolo: 'Il campo', testo: "Vent'anni da calciatore, poi allenatore dei bambini." },
-  { quando: '2010–2014', titolo: 'Gli studi', testo: 'Psicologia clinica, poi la specializzazione in psicoterapia.' },
-  { quando: 'Dal 2011', titolo: 'Lo studio', testo: 'A Montecatini Terme: ansia, stress, momenti difficili.' },
-  { quando: '2013–2016', titolo: 'La Formula 1', testo: 'Preparazione mentale di piloti di F1, calciatori di Serie A, atleti olimpici.' },
-  { quando: 'Dal 2017', titolo: "L'università", testo: "Insegno all'Università di Parma." },
-  { quando: 'Dal 2021', titolo: 'Il mio metodo', testo: 'Ho creato la Psicologia del Potenziamento® e co-fondato MindUP.' },
-];
-
-const giri = [
-  { titolo: 'Ci conosciamo', testo: 'Mi racconti cosa succede. Io ascolto, senza giudicare.' },
-  { titolo: 'Capiamo', testo: 'Guardiamo insieme testa, emozioni, corpo e respiro. Se serve, con strumenti che misurano lo stress.' },
-  { titolo: 'Ci alleniamo', testo: 'Esercizi su misura, in studio, online o sul campo.' },
-  { titolo: 'Controlliamo', testo: 'Vediamo cosa è migliorato e aggiustiamo il percorso.' },
-];
-
-const domande = [
-  {
-    q: 'Quando sale la pressione, cosa cambia per primo?',
-    r: ['I pensieri corrono', 'Sale la paura di sbagliare', 'I muscoli si irrigidiscono', 'Il cuore accelera'],
-  },
-  {
-    q: 'Quando sbagli qualcosa, cosa ti resta addosso?',
-    r: ['Ci ripenso di continuo', 'Rabbia o sconforto', 'Mi blocco', 'Mi manca il fiato'],
-  },
-  {
-    q: 'La notte prima di un momento importante…',
-    r: ['La testa non si spegne', 'Sono agitato', 'Il corpo non si rilassa', 'Dormo male, battito veloce'],
-  },
-  {
-    q: 'Nel momento importante ti capita di…',
-    r: ['Pensare troppo', 'Avere paura di sbagliare', 'Irrigidirti', 'Respirare corto'],
-  },
-  {
-    q: 'Cosa vorresti migliorare?',
-    r: ['Restare concentrato', 'Gestire ansia e paura', 'Sentirmi più sciolto', 'Dormire e recuperare meglio'],
-  },
-];
-
 const faq = [
   { q: 'Devo stare molto male per andare dallo psicologo?', a: 'No. Si va anche per stare meglio, per capire cosa succede o per prepararsi a un momento importante. Come si va dal medico sportivo senza essere infortunati.' },
   { q: 'Quanto costa?', a: 'Dipende dal tipo di percorso. Te lo dico subito, al primo contatto e prima di iniziare: nessuna sorpresa.' },
   { q: 'Quanto dura? Ogni quanto ci vediamo?', a: "All'inizio di solito ci si vede una volta a settimana, poi più di rado. Dopo il primo colloquio ti propongo un piano chiaro, con tempi e verifiche." },
   { q: 'Online funziona come in studio?', a: 'Sì. Per molte persone è anche più comodo. Puoi scegliere tu, e cambiare quando vuoi.' },
   { q: 'Quello che dico resta tra noi?', a: 'Sì. Lo psicologo è tenuto per legge al segreto professionale.' },
-  { q: 'Serve la ricetta del medico?', a: 'No. Puoi scrivermi o chiamarmi direttamente.' },
   { q: 'E se non mi trovo bene?', a: 'Me lo dici, senza problemi. Il primo colloquio serve anche a questo: capire se possiamo lavorare bene insieme.' },
-  { q: 'Psicologo dello sport o mental coach?', a: "Lo psicologo dello sport è un professionista sanitario iscritto all'Albo, con formazione clinica. Il mental coach no: è un titolo non regolamentato." },
-  { q: 'Lavori con i ragazzi?', a: 'Sì, sempre con il consenso dei genitori, che coinvolgo nel percorso. Nessun dato o immagine dei ragazzi viene reso pubblico.' },
-  { q: 'Il trattamento antistress è una psicoterapia?', a: 'No. È un percorso breve e mirato su stress e stanchezza cronici: si lavora sul corpo e sul sistema nervoso, con misure prima e dopo. Se serve altro, te lo dico.' },
-  { q: 'Sport o psicoterapia: che differenza c’è?', a: 'Nello sport alleniamo le tue risorse per un obiettivo. La psicoterapia aiuta quando c’è una sofferenza. Se non sai quale ti serve, lo capiamo insieme al primo colloquio.' },
 ];
 
 const iniziali = (nome) => nome.replace(/^Dr\.ssa\s+|^Dott\.\s+/, '').split(/\s+/).map((p) => p[0]).slice(0, 2).join('');
 
-const media = [
-  { tipo: 'Convegno · 2025', titolo: 'KM2025, Industry Day', testo: 'Invited talk sul metodo, Università di Siena.' },
-  { tipo: 'TV · RTV38', titolo: 'Salute e prestazione', testo: 'Ospite del programma Tada con Riccardo Paterni.' },
-  { tipo: 'Articolo · TagMedicina', titolo: 'Sport, relax, ansia e stress', testo: 'Perché il movimento è anche un allenamento mentale.' },
-];
 ---
 <Base
   title="Dott. Lorenzo Baldassarri – Psicologo, Psicoterapeuta e Psicologo dello sport a Montecatini Terme"
@@ -175,11 +87,9 @@ const media = [
         </nav>
         <div class="hero-cta" data-reveal style="--d:.24s">
           <a class="btn btn-primario" href="/contatti" data-cta>Prenota il primo colloquio</a>
-          <a class="btn btn-secondario solo-desk-flex" href="#perche">Come funziona <span class="freccia" aria-hidden="true">↓</span></a>
         </div>
         <p class="rassicura" data-reveal style="--d:.28s"><span>In studio o online</span><span>Risposta entro un giorno lavorativo</span><span>Segreto professionale</span></p>
         <Credenziali classe="hero-cred" />
-        <p class="fiducia mono" data-reveal style="--d:.32s">Albo Psicologi Toscana n. {contatti.albo} · Docente Università di Parma</p>
       </div>
       <div class="hero-foto" data-reveal style="--d:.12s">
         <div class="aurora" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span></div>
@@ -191,39 +101,20 @@ const media = [
     </div>
   </section>
 
-  <!-- 2 · CHI SONO: il percorso -->
+  <!-- 1 · CHI SONO: presentazione e numeri -->
   <section class="sezione chi-sezione" id="chi" data-theme="carta" aria-labelledby="chi-titolo">
-    <div class="wrap">
+    <div class="wrap chi-grid">
       <div class="sezione-head chi-head">
         <p class="eyebrow" data-reveal>1 · Chi sono</p>
         <h2 id="chi-titolo" data-reveal>Ho giocato, ho studiato, ho lavorato con i campioni. Ora sono qui per te.</h2>
         <p class="lead" data-reveal>Mi chiamo Lorenzo, sono psicologo e psicoterapeuta. Dal 2011 aiuto ragazzi, adulti, atleti e manager a stare meglio e a dare il meglio.</p>
+        <a class="link-freccia chi-link" href="/chi-sono" data-reveal>Studi, incarichi ed équipe <span aria-hidden="true">→</span></a>
       </div>
-      <ol class="percorso" role="list">
-        {percorso.map((t, i) => (
-          <li class="tappa-p" data-reveal style={`--d:${i * 0.07}s`}>
-            <span class="tappa-quando">{t.quando}</span>
-            <h3>{t.titolo}</h3>
-            <p class="muted">{t.testo}</p>
-          </li>
-        ))}
-      </ol>
-      <a class="link-freccia chi-link" href="/chi-sono" data-reveal>Studi, incarichi ed équipe <span aria-hidden="true">→</span></a>
-    </div>
-  </section>
-
-  <!-- ESPERIENZA: numeri, nomi e media -->
-  <section class="sezione autorita-sezione media-sezione" data-theme="carta" aria-labelledby="fiducia-titolo">
-    <div class="wrap">
-      <div class="sezione-head">
-        <p class="eyebrow" data-reveal>Esperienza</p>
-        <h2 id="fiducia-titolo" data-reveal>I numeri del mio lavoro.</h2>
-      </div>
-      <ul class="numeri" role="list">
+      <ul class="chi-numeri" role="list">
         {numeri.map((n, i) => (
-          <li class="numero" data-reveal style={`--d:${i * 0.08}s`}>
-            <span class="numero-val display">{n.valore}</span>
-            <span class="numero-lab">{n.label}</span>
+          <li class={`chi-numero p-${piani[i].id}`} data-reveal style={`--d:${i * 0.08}s`}>
+            <span class="chi-numero-val">{n.valore}</span>
+            <span class="chi-numero-lab">{n.label}</span>
           </li>
         ))}
       </ul>
@@ -234,24 +125,9 @@ const media = [
       </div>
     </div>
     <ul class="sr-only" role="list">{autorita.map((a) => <li>{a}</li>)}</ul>
-    <div class="wrap">
-      <p class="fiducia-media h3" data-reveal>Ne ho parlato in TV, all’università e sui giornali.</p>
-      <p class="scorri mono" aria-hidden="true">Scorri <span>→</span></p>
-      <ul class="griglia-3" role="list">
-        {media.map((m, i) => (
-          <li data-reveal style={`--d:${i * 0.08}s`}>
-            <div class="scheda media-scheda">
-              <span class="mono muted media-tipo">{m.tipo}</span>
-              <span class="h3">{m.titolo}</span>
-              <span class="muted">{m.testo}</span>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </div>
   </section>
 
-  <!-- 3 · COSA FACCIO: i quattro servizi -->
+  <!-- 2 · COSA FACCIO: i quattro servizi -->
   <section class="sezione servizi-sezione" id="servizi" data-theme="carta" aria-labelledby="servizi-titolo">
     <div class="wrap">
       <div class="sezione-head">
@@ -265,12 +141,13 @@ const media = [
             <a class={`servizio p-${s.piano}`} href={s.href}>
               <span class="servizio-testa">
                 <span class="servizio-icona" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={s.icona} /></svg></span>
-                {s.evidenza && <span class="servizio-evidenza">{s.evidenza}</span>}
+                {s.evidenza ? <span class="servizio-evidenza">{s.evidenza}</span> : <span class="servizio-n mono">0{i + 1}</span>}
               </span>
               <span class="servizio-domanda">{s.domanda}</span>
               <span class="servizio-nome">{s.nome}</span>
               <span class="servizio-riga">{s.riga}</span>
-              <span class="servizio-vai">Scopri di più <span aria-hidden="true">→</span></span>
+              <span class="servizio-vai">Scopri di più</span>
+              <span class="servizio-freccia" aria-hidden="true">→</span>
             </a>
           </li>
         ))}
@@ -278,51 +155,7 @@ const media = [
     </div>
   </section>
 
-  <!-- TI RICONOSCI? -->
-  <section class="sezione riconosci-sezione" id="riconosci" data-theme="carta" aria-labelledby="riconosci-titolo">
-    <div class="wrap">
-      <div class="sezione-head">
-        <p class="eyebrow" data-reveal>Non sai da dove partire?</p>
-        <h2 id="riconosci-titolo" data-reveal>Ti riconosci? Tocca le frasi che ti somigliano.</h2>
-        <p class="lead" data-reveal>Per ognuna ti spiego perché succede e cosa possiamo fare insieme.</p>
-      </div>
-      <div class="riconosci-corpo">
-      <div class="situazioni" role="group" aria-label="Situazioni in cui ti riconosci">
-        {situazioni.map((x, i) => (
-          <button type="button" class={`situazione p-${x.parte}`} aria-pressed="false" data-parte={x.parte} data-spiega={x.spiega} data-lavoro={x.lavoro} data-reveal style={`--d:${i * 0.04}s`}>
-            <span class="situazione-punto" aria-hidden="true"></span>{x.testo}
-          </button>
-        ))}
-      </div>
-      <div class="riconosci-esito" data-riconosci-esito aria-live="polite" hidden>
-        <p class="riconosci-frase" data-riconosci-titolo></p>
-        <div class="riconosci-risposta" data-riconosci-risposta>
-          <p class="riconosci-quale">Hai toccato: <q data-riconosci-quale></q></p>
-          <p><b>Perché succede.</b> <span data-riconosci-spiega></span></p>
-          <p><b>Cosa facciamo insieme.</b> <span data-riconosci-lavoro></span></p>
-        </div>
-        <div class="riconosci-mappa">
-          <p class="etichetta">La tua mappa: dove senti la pressione</p>
-          <ul role="list">
-            {piani.map((p) => (
-              <li class={`p-${p.id}`} data-mappa={p.id}><span>{p.nome}</span><span class="mappa-barra"><i></i></span></li>
-            ))}
-          </ul>
-        </div>
-        <div class="riconosci-azioni">
-          <a class="btn btn-primario" href="/contatti" data-cta>Prenota il primo colloquio</a>
-          <a class="link-freccia" href="#mente" data-riconosci-link><span data-riconosci-link-testo>Prova: cosa ti succede sotto pressione</span> <span aria-hidden="true">↓</span></a>
-        </div>
-      </div>
-      <div class="riconosci-vuoto" aria-hidden="true">
-        <span class="riconosci-vuoto-mano">👆</span>
-        <p>Tocca una frase a sinistra.<br />Qui trovi la risposta pensata per te.</p>
-      </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4 · COME FUNZIONA: il palazzo -->
+  <!-- 3 · COME FUNZIONA: il palazzo -->
   <section class="sezione perche" id="perche" data-theme="carta" aria-labelledby="perche-titolo">
     <div class="wrap">
       <div class="sezione-head perche-head">
@@ -399,131 +232,6 @@ const media = [
     </div>
   </section>
 
-  <!-- LA SFERA: cosa succede sotto pressione -->
-  <section class="sezione mente" id="mente" data-theme="carta" data-stato="mente" aria-labelledby="mente-titolo">
-    <div class="wrap mente-grid">
-      <div class="mente-testo">
-        <p class="eyebrow" data-reveal>Prova tu · 10 secondi</p>
-        <h2 id="mente-titolo" data-reveal>Cosa ti succede sotto pressione?</h2>
-        <p class="lead" data-reveal>Questa sfera sei tu. <strong class="hint-fine evidenziatore">Muovi il cursore veloce</strong><strong class="hint-touch evidenziatore">Tieni premuto</strong>: è come quando sei sotto pressione, ogni parte di te va per conto suo. <strong class="hint-fine evidenziatore e2">Fermati</strong><strong class="hint-touch evidenziatore e2">Lascia</strong>: tornano insieme.</p>
-        <button type="button" class="come-si-usa" data-guida="mente"><span aria-hidden="true">?</span> Come si usa</button>
-      </div>
-      <div class="mente-stage">
-        <p class="mente-stato" data-mente-stato aria-live="polite">In equilibrio: le tue parti lavorano insieme</p>
-        <div class="mente-ancora" data-ancora>
-          <div class="gesto" aria-hidden="true">
-            <svg class="gesto-cursore" viewBox="0 0 24 24"><path d="M4 2l16 9.5-7 1.6L9.6 20z" /></svg>
-            <span class="gesto-scia"></span>
-            <span class="gesto-anello"></span>
-            <span class="gesto-label"><span class="l1">Muovi veloce</span><span class="l2">Ora fermati</span></span>
-          </div>
-          {piani.map((p, i) => <span class={`angolo a${i + 1} p-${p.id}`} aria-hidden="true"><b>{p.nome}</b><span data-frase={i}>{frasiCalme[i]}</span></span>)}
-        </div>
-        <button type="button" class="tieni" data-tieni aria-describedby="mente-titolo">
-          <span class="tieni-riempi" aria-hidden="true"></span>
-          <span class="tieni-dito" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-.5V8a1.5 1.5 0 0 1 3 0v2m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.7-2.3L4 15.5a1.6 1.6 0 0 1 2.4-2.1L9 15" /></svg></span>
-          <span class="tieni-testo">Tieni premuto</span>
-        </button>
-        <div class="pressometro" aria-hidden="true">
-          <span class="mono">Quanta pressione senti</span>
-          <span class="pressometro-barra"><span data-pressione-barra></span></span>
-          <span class="mono pressometro-val" data-pressione-val>0%</span>
-        </div>
-        <div class="telemetria">
-          <div class="tel-testa mono">
-            <span class="tel-live"><span class="tel-punto"></span> Battito · esempio</span>
-            <span><span class="tel-bpm" data-bpm>62</span> bpm</span>
-          </div>
-          <svg class="tel-svg" viewBox="0 0 1000 120" preserveAspectRatio="none" role="img" aria-label="Linea del battito illustrativa: si agita quando ti muovi in fretta, si calma quando ti fermi.">
-            <line x1="0" y1="60" x2="1000" y2="60" class="tel-asse" />
-            <path class="tel-linea" d="M0 60 L1000 60" />
-          </svg>
-          <p class="tel-msg mono" aria-live="polite"><span class="hint-fine">Muoviti veloce, poi fermati.</span><span class="hint-touch">Tieni premuto, poi lascia.</span></p>
-        </div>
-      </div>
-      <div class="mente-legenda">
-        <ol class="legenda" role="list">
-          {piani.map((p, i) => (
-            <li class={`p-${p.id}`} data-reveal style={`--d:${i * 0.06}s`}>
-              <span class="legenda-punto"></span>
-              <span><strong>{p.nome}</strong> <span class="muted">{p.esempio}</span></span>
-            </li>
-          ))}
-        </ol>
-        <p class="mente-sintesi" data-reveal>Il mio lavoro è tenerle insieme, <span class="evidenza">anche quando la pressione sale.</span></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- COME LAVORO: i passi -->
-  <section class="sezione giri-sezione" data-theme="carta" aria-labelledby="giri-titolo">
-    <div class="wrap">
-      <div class="sezione-head">
-        <p class="eyebrow" data-reveal>Come lavoro con te</p>
-        <h2 id="giri-titolo" data-reveal>Un percorso chiaro, passo dopo passo.</h2>
-      </div>
-      <ol class="giri" role="list">
-        {giri.map((g, i) => (
-          <li class="giro" data-reveal style={`--d:${i * 0.08}s`}>
-            <span class="giro-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-            <div class="giro-testo">
-              <h3>{g.titolo}</h3>
-              <p class="muted">{g.testo}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-      <aside class="prima-volta" data-reveal aria-labelledby="prima-volta-t">
-        <p id="prima-volta-t" class="etichetta etichetta-ok">La prima volta</p>
-        <p>Il primo colloquio si fa in studio a Montecatini Terme o online. <b>Parli tu, al tuo ritmo.</b> Alla fine sai se e come posso aiutarti. Non devi preparare niente.</p>
-        <a class="btn btn-primario" href="/contatti" data-cta>Prenota il primo colloquio</a>
-      </aside>
-    </div>
-  </section>
-
-  <!-- 5 · PERCHÉ FUNZIONA: le ragioni -->
-  <section class="sezione funziona-sezione" id="funziona" data-theme="carta" aria-labelledby="funziona-titolo">
-    <div class="wrap">
-      <div class="sezione-head">
-        <p class="eyebrow" data-reveal>4 · Perché funziona</p>
-        <h2 id="funziona-titolo" data-reveal>Quattro ragioni, in parole semplici.</h2>
-        <p class="lead" data-reveal>Non ti chiedo di credermi sulla parola. Qui sotto puoi anche provare tu.</p>
-      </div>
-      <PercheFunziona />
-      <a class="link-freccia" href="/metodo" style="margin-top:1.75rem" data-reveal>Il metodo spiegato bene <span aria-hidden="true">→</span></a>
-    </div>
-  </section>
-
-  <!-- PROVA TU: il respiro -->
-  <section class="sezione respiro" id="respiro" data-theme="carta" data-stato="respiro" aria-labelledby="respiro-titolo">
-    <div class="wrap respiro-grid">
-      <div class="respiro-testo">
-        <p class="eyebrow" data-reveal>Prova tu · 30 secondi</p>
-        <h2 id="respiro-titolo" data-reveal>Calmati in 30 secondi.</h2>
-        <p class="lead" data-reveal>Inspira contando fino a 4, butta fuori l’aria contando fino a 6. Quando espiri più a lungo, il cuore rallenta. È il primo esercizio che insegno.</p>
-        <div class="respiro-azioni" data-reveal>
-          <button class="btn btn-primario" type="button" data-respiro-start>Inizia <span class="mono" style="opacity:.8">30 s</span></button>
-          <button class="btn btn-secondario" type="button" data-respiro-stop hidden>Interrompi</button>
-        </div>
-        <div class="respiro-fine" hidden>
-          <p class="h3">Come ti senti?</p>
-          <p class="muted">Questo era un esercizio. In un percorso ne impari tanti, su misura per te.</p>
-          <a class="btn btn-primario" href="/contatti" data-cta>Prenota il primo colloquio</a>
-        </div>
-      </div>
-      <div class="respiro-stage" data-ancora>
-        <svg class="respiro-anello" viewBox="0 0 200 200" aria-hidden="true">
-          <circle cx="100" cy="100" r="96" class="anello-guida" />
-          <circle cx="100" cy="100" r="96" class="anello-progresso" pathLength="1" />
-        </svg>
-        <div class="respiro-centro">
-          <p class="respiro-fase display" aria-live="assertive">Pronto?</p>
-          <p class="respiro-conto mono" data-respiro-conto>30</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- IL CRUSCOTTO: cosa cambia -->
   <section class="sezione cruscotto" id="cruscotto" data-theme="cruscotto" data-stato="cruscotto" aria-labelledby="cruscotto-titolo">
     <div class="wrap cruscotto-layout">
@@ -572,6 +280,49 @@ const media = [
       <div class="cruscotto-chiusa">
         <p class="h3" data-reveal>Il pensiero positivo muove una lancetta.<br /><span class="accento">Io alleno tutte e quattro.</span></p>
         <a class="link-freccia" href="/metodo">Il metodo in dettaglio <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · PERCHÉ FUNZIONA: le ragioni -->
+  <section class="sezione funziona-sezione" id="funziona" data-theme="carta" aria-labelledby="funziona-titolo">
+    <div class="wrap">
+      <div class="sezione-head">
+        <p class="eyebrow" data-reveal>4 · Perché funziona</p>
+        <h2 id="funziona-titolo" data-reveal>Quattro ragioni, in parole semplici.</h2>
+        <p class="lead" data-reveal>Non ti chiedo di credermi sulla parola. Qui sotto puoi anche provare tu.</p>
+      </div>
+      <PercheFunziona />
+      <a class="link-freccia" href="/metodo" style="margin-top:1.75rem" data-reveal>Il metodo spiegato bene <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <!-- PROVA TU: il respiro -->
+  <section class="sezione respiro" id="respiro" data-theme="carta" data-stato="respiro" aria-labelledby="respiro-titolo">
+    <div class="wrap respiro-grid">
+      <div class="respiro-testo">
+        <p class="eyebrow" data-reveal>Prova tu · 30 secondi</p>
+        <h2 id="respiro-titolo" data-reveal>Calmati in 30 secondi.</h2>
+        <p class="lead" data-reveal>Inspira contando fino a 4, butta fuori l’aria contando fino a 6. Quando espiri più a lungo, il cuore rallenta. È il primo esercizio che insegno.</p>
+        <div class="respiro-azioni" data-reveal>
+          <button class="btn btn-primario" type="button" data-respiro-start>Inizia <span class="mono" style="opacity:.8">30 s</span></button>
+          <button class="btn btn-secondario" type="button" data-respiro-stop hidden>Interrompi</button>
+        </div>
+        <div class="respiro-fine" hidden>
+          <p class="h3">Come ti senti?</p>
+          <p class="muted">Questo era un esercizio. In un percorso ne impari tanti, su misura per te.</p>
+          <a class="btn btn-primario" href="/contatti" data-cta>Prenota il primo colloquio</a>
+        </div>
+      </div>
+      <div class="respiro-stage" data-ancora>
+        <svg class="respiro-anello" viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="96" class="anello-guida" />
+          <circle cx="100" cy="100" r="96" class="anello-progresso" pathLength="1" />
+        </svg>
+        <div class="respiro-centro">
+          <p class="respiro-fase display" aria-live="assertive">Pronto?</p>
+          <p class="respiro-conto mono" data-respiro-conto>30</p>
+        </div>
       </div>
     </div>
   </section>
@@ -644,44 +395,6 @@ const media = [
     </div>
   </section>
 
-  <!-- AUTOVALUTAZIONE -->
-  <section class="sezione quiz-sezione" data-theme="carta" id="autovalutazione" aria-labelledby="quiz-titolo">
-    <div class="wrap quiz-grid">
-      <div class="sezione-head">
-        <p class="eyebrow" data-reveal>Mini test · 1 minuto</p>
-        <h2 id="quiz-titolo" data-reveal>Tu come reagisci sotto pressione?</h2>
-        <p class="lead" data-reveal>5 domande. Nessun dato personale. Non è una diagnosi: è un primo sguardo su di te.</p>
-      </div>
-      <div class="quiz scheda" data-reveal>
-        <div class="quiz-barra" aria-hidden="true"><span></span></div>
-        {domande.map((d, i) => (
-          <fieldset class="quiz-domanda" data-domanda={i} hidden={i !== 0}>
-            <legend class="h3"><span class="mono quiz-n">{i + 1}/5</span> {d.q}</legend>
-            <div class="quiz-scelte">
-              {d.r.map((r, j) => (
-                <button type="button" class="quiz-scelta" data-piano={j}>{r}</button>
-              ))}
-            </div>
-          </fieldset>
-        ))}
-        <div class="quiz-esito" hidden aria-live="polite">
-          <p class="mono quiz-n">Il tuo profilo · indicativo</p>
-          <ul class="quiz-barre" role="list">
-            {piani.map((p) => (
-              <li class={`p-${p.id}`}><span class="mono">{p.nome}</span><span class="quiz-bar"><span data-bar={p.id}></span></span></li>
-            ))}
-          </ul>
-          <p class="h3 quiz-titolo-esito"></p>
-          <p class="muted" data-quiz-esercizio></p>
-          <div class="quiz-azioni">
-            <a class="btn btn-primario" href="/contatti" data-cta>Prenota il primo colloquio</a>
-            <button type="button" class="btn btn-secondario" data-quiz-reset>Rifai</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- DOMANDE -->
   <section class="sezione faq-sezione" data-theme="carta" aria-labelledby="faq-titolo">
     <div class="wrap faq-grid">
@@ -738,15 +451,11 @@ const media = [
   .hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: center; gap: clamp(2rem, 5vw, 4rem); }
   .hero-testo { display: grid; gap: 1.4rem; min-width: 0; }
   .hero h1 { max-width: 11ch; }
-  .hero-chi { display: grid; gap: .3rem; }
+
   .hero-ruolo { font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--terracotta); font-weight: 600; }
   .hero-cred { margin-top: .15rem; }
-  .a-capo { display: block; }
-  .piani-pill { display: flex; flex-wrap: wrap; gap: .5rem; margin: -.4rem 0 0; padding: 0; list-style: none; }
-  .pill { display: inline-flex; align-items: center; gap: .5rem; padding: .45rem .85rem; border-radius: 999px; font-family: var(--f-display); font-weight: 600; font-size: .92rem; color: var(--inchiostro); background: #fff; border: 1px solid var(--linea); }
-  .pill-punto { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+
   .hero-cta { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .25rem; }
-  .fiducia { font-size: .72rem; letter-spacing: .06em; color: var(--fg-2); max-width: 46ch; }
 
   .hero-foto { position: relative; width: min(100%, 440px); justify-self: center; padding: 1.5rem; }
   .hero-foto :global(.foto-hero) { position: relative; z-index: 1; border-radius: 999px 999px 26px 26px; box-shadow: 0 40px 80px -36px rgba(11, 18, 48, .55); }
@@ -757,8 +466,6 @@ const media = [
   .aurora .b3 { background: #DCE3F5; left: 6%; bottom: 0; animation-delay: -9s; }
   .aurora .b4 { background: #A9B8F5; right: 2%; bottom: 6%; animation-delay: -13s; }
   @keyframes deriva { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(6%, -5%) scale(1.08); } 100% { transform: translate(-5%, 6%) scale(.95); } }
-  
-  
 
   @media (max-width: 860px) {
     .hero-grid { grid-template-columns: 1fr; }
@@ -766,99 +473,14 @@ const media = [
     .hero-cta .btn { flex: 1 1 auto; }
   }
 
-  /* ---------- LA SFERA ---------- */
-  .mente { background: var(--bg); }
-  .mente-grid { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); grid-template-areas: 'testo stage' 'legenda stage'; gap: 1.4rem clamp(2rem, 5vw, 4rem); align-items: center; }
-  .mente-testo { grid-area: testo; align-self: end; }
-  .mente-stage { grid-area: stage; }
-  .mente-legenda { grid-area: legenda; align-self: start; display: grid; gap: 1.4rem; }
-  .mente-testo { display: grid; gap: 1.4rem; min-width: 0; }
-  .mente-testo .lead { max-width: 40ch; }
-  .mente-testo strong { color: var(--inchiostro); }
   .hint-touch { display: none; }
   @media (pointer: coarse) { .hint-fine { display: none; } .hint-touch { display: inline; } }
-  .legenda { display: grid; gap: .65rem; margin: 0; padding: 0; list-style: none; }
-  .legenda li { display: grid; grid-template-columns: auto 1fr; gap: .75rem; align-items: baseline; padding: .7rem 0; border-bottom: 1px solid var(--linea); }
-  .legenda strong { color: var(--inchiostro); font-family: var(--f-display); }
-  .legenda-punto { width: 10px; height: 10px; border-radius: 50%; background: var(--c); transform: translateY(1px); }
-  .mente-sintesi { font-family: var(--f-display); font-weight: 600; font-size: clamp(1.2rem, 1rem + .8vw, 1.6rem); letter-spacing: -0.02em; line-height: 1.2; }
-  .mente-stage { display: grid; gap: 1rem; touch-action: pan-y; min-width: 0; }
-  .mente-ancora { position: relative; aspect-ratio: 1; width: min(100%, 520px); justify-self: center; }
-  .angolo { position: absolute; display: inline-flex; align-items: center; gap: .4rem; font-family: var(--f-display); font-weight: 600; font-size: .85rem; color: var(--inchiostro); padding: .3rem .7rem; border-radius: 999px; background: #fff; border: 1px solid var(--linea); }
-  .angolo::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
-  .a1 { left: 0; top: 4%; } .a2 { right: 0; top: 4%; } .a3 { left: 0; bottom: 4%; } .a4 { right: 0; bottom: 4%; }
-  .tieni { position: relative; overflow: hidden; justify-self: center; width: min(100%, 360px); min-height: 4.2rem; padding: .7rem 1.5rem; border: 0; border-radius: 999px; background: var(--inchiostro); color: #fff; display: grid; place-items: center; gap: .1rem; cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: none; -webkit-tap-highlight-color: transparent; transition: transform .4s var(--respiro); }
-  .tieni.premuto { transform: scale(.97); }
-  /* il pulsante serve solo sui dispositivi touch: su PC basta il cursore */
-  @media (hover: hover) and (pointer: fine) { .tieni { display: none; } }
-  .tieni-riempi { position: absolute; inset: 0; background: var(--terracotta); transform-origin: left; transform: scaleX(var(--p, 0)); }
-  .tieni-testo { position: relative; font-family: var(--f-display); font-weight: 600; font-size: 1.1rem; letter-spacing: -0.01em; }
-  .tieni-sotto { position: relative; font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
-  .pressometro { display: grid; grid-template-columns: auto 1fr 4ch; align-items: center; gap: .9rem; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--fg-2); }
-  .pressometro-barra { height: 8px; border-radius: 8px; background: color-mix(in srgb, var(--inchiostro) 8%, transparent); overflow: hidden; }
-  .pressometro-barra span { display: block; height: 100%; width: 100%; border-radius: 8px; background: var(--terracotta); transform-origin: left; transform: scaleX(.02); }
-  .pressometro-val { text-align: right; color: var(--inchiostro); font-weight: 600; }
-  .telemetria { width: 100%; }
-  .tel-testa { display: flex; justify-content: space-between; font-size: .72rem; letter-spacing: .08em; color: var(--fg-2); text-transform: uppercase; }
-  .tel-live { display: inline-flex; align-items: center; gap: .5rem; }
-  .tel-punto { width: 6px; height: 6px; border-radius: 50%; background: var(--terracotta); animation: spia 1s var(--respiro) infinite; }
-  .tel-bpm { color: var(--inchiostro); font-weight: 600; }
-  .tel-svg { width: 100%; height: clamp(50px, 7vw, 80px); overflow: visible; margin-top: .4rem; }
-  .tel-asse { stroke: var(--linea); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-dasharray: 2 6; }
-  .tel-linea { fill: none; stroke: var(--inchiostro); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
-  .tel-msg { min-height: 1.6em; font-size: .78rem; letter-spacing: .04em; color: var(--fg-2); margin-top: .4rem; }
-  .tel-msg.calma { color: var(--terracotta); font-weight: 600; }
-  @media (max-width: 860px) {
-    .mente-grid { grid-template-columns: 1fr; grid-template-areas: 'testo' 'stage' 'legenda'; }
-    .legenda { grid-template-columns: 1fr 1fr; }
-    .legenda li { grid-template-columns: auto 1fr; padding: .6rem .7rem; }
-    .legenda .muted { display: none; }
-    .mente-ancora { width: min(88vw, 400px); }
-  }
 
-  /* ---------- PORTE ---------- */
-  .porte { display: grid; grid-template-columns: repeat(5, 1fr); gap: .75rem; }
-  .porta {
-    position: relative; display: grid; align-content: space-between; gap: 2.5rem; text-align: left;
-    min-height: 13rem; padding: 1.25rem; border-radius: var(--radius);
-    border: 1px solid var(--line); background: color-mix(in srgb, var(--carta) 75%, transparent);
-    transition: border-color .5s var(--respiro), background-color .5s var(--respiro), transform .6s var(--respiro);
-  }
-  .porta:hover { border-color: var(--inchiostro); transform: translateY(-3px); }
-  .porta[aria-pressed="true"] { background: var(--inchiostro); color: #fff; border-color: var(--inchiostro); }
-  .porta[aria-pressed="true"] .porta-sotto { color: rgba(255, 255, 255, .75); }
-  .porta-icona { width: 2.6rem; height: 2.6rem; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--terracotta) 9%, #fff); }
-  .porta-icona svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: var(--terracotta); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-  .porta[aria-pressed="true"] .porta-icona { background: rgba(255, 255, 255, .14); }
-  .porta[aria-pressed="true"] .porta-icona svg { stroke: #fff; }
-  .porta::after { content: ''; position: absolute; left: 1.25rem; right: 1.25rem; top: 0; height: 3px; border-radius: 0 0 3px 3px; background: var(--terracotta); transform: scaleX(0); transition: transform .6s var(--respiro); }
-  .porta:hover::after, .porta[aria-pressed="true"]::after { transform: scaleX(1); }
-  .porta-nome { font-family: var(--f-display); font-weight: 600; font-size: clamp(1.25rem, 1rem + .7vw, 1.55rem); letter-spacing: -0.02em; line-height: 1.1; align-self: end; }
-  .porta-sotto { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--fg-2); }
-  .porta-freccia { position: absolute; right: 1.25rem; top: 1.1rem; transition: transform .6s var(--respiro); }
-  .porta:hover .porta-freccia { transform: translateX(4px); }
-  .porta-esito { margin-top: 1.5rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1.5rem; padding: 1.25rem 1.5rem; border-radius: var(--radius); background: var(--carta-2); }
-  .porta-riga { font-size: 1.05rem; max-width: 60ch; }
-  @media (max-width: 980px) {
-    .porte { grid-template-columns: 1fr; gap: .5rem; }
-    .porta { min-height: 0; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem; padding: 1.05rem 1.1rem; }
-    .porta-nome { align-self: center; }
-    .porta-sotto { display: none; }
-    .porta-freccia { position: static; }
-  }
-
-  /* ---------- AUTORITÀ + NUMERI ---------- */
-  .autorita-sezione { padding-top: clamp(2.5rem, 6vh, 4rem); }
   .nastro { overflow: hidden; border-block: 1px solid var(--linea); padding: 1.1rem 0; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); position: relative; z-index: 2; }
   .nastro-scorre { display: flex; gap: 3.5rem; width: max-content; animation: nastro 48s linear infinite; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--grafite); }
   .nastro-scorre span::before { content: '◆'; margin-right: 3.5rem; color: var(--terracotta); font-size: .55rem; vertical-align: middle; }
   .nastro:hover .nastro-scorre { animation-play-state: paused; }
   @keyframes nastro { to { transform: translateX(-50%); } }
-  .numeri { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: clamp(3rem, 7vw, 5rem); }
-  .numero { display: grid; gap: .75rem; padding-top: 1.25rem; border-top: 1px solid var(--inchiostro); }
-  .numero-val { font-size: clamp(3rem, 2rem + 4vw, 5.5rem); line-height: .9; font-weight: 600; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
-  .numero-lab { color: var(--fg-2); max-width: 18ch; }
-  @media (max-width: 820px) { .numeri { grid-template-columns: 1fr 1fr; gap: 2rem 1rem; } }
 
   /* ---------- RESPIRO ---------- */
   .respiro-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 3rem; }
@@ -911,8 +533,7 @@ const media = [
   .strumento:hover, .strumento[aria-expanded="true"] { border-color: var(--c); }
   .strumento svg { width: 100%; max-width: 180px; overflow: visible; }
   .arco-base { fill: none; stroke: var(--linea-scura); stroke-width: 7; stroke-linecap: round; }
-  .arco-val { fill: none; stroke: var(--c, var(--telemetria)); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke .4s var(--respiro); }
-  .strumento.alto { box-shadow: inset 0 0 0 1px var(--c), 0 0 32px -10px var(--c); }
+
   .strumento-nome::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--c); margin-right: .45rem; transform: translateY(-1px); }
   .lancetta { stroke: var(--testo-scuro); stroke-width: 2; stroke-linecap: round; transform-origin: 60px 62px; }
   .perno { fill: var(--testo-scuro); }
@@ -937,80 +558,6 @@ const media = [
     .pressione { grid-template-columns: 1fr 3ch; }
     .pressione-lab { grid-column: 1 / -1; }
   }
-
-  /* ---------- PISTA ---------- */
-  .pista { padding-block: 0; }
-  .pista-ancora { position: sticky; top: 9svh; height: 34svh; width: 42%; margin-left: auto; margin-right: 5%; margin-bottom: -34svh; z-index: 0; pointer-events: none; }
-  .pista-stage { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; gap: clamp(2rem, 5vw, 3.5rem); padding-block: clamp(5rem, 10vw, 7rem); overflow: hidden; }
-  .pista-head { display: grid; gap: 1rem; }
-  .pista-progresso { display: flex; align-items: center; gap: 1rem; font-size: .8rem; color: var(--testo-scuro-2); letter-spacing: .1em; }
-  .pista-progresso .barra { width: 140px; height: 2px; background: var(--linea-scura); position: relative; }
-  .pista-progresso .barra span { position: absolute; inset: 0; background: var(--segnale); transform-origin: left; transform: scaleX(var(--p, 0)); }
-  .pista-binario { position: relative; min-width: 0; }
-  .pista-tappe { display: flex; gap: clamp(1rem, 3vw, 2rem); padding-inline: max(var(--gutter), calc((100vw - var(--max)) / 2)); width: max-content; }
-  .tappa { width: min(78vw, 360px); display: grid; gap: .9rem; align-content: start; padding: 1.5rem; border-radius: var(--radius); border: 1px solid var(--linea-scura); background: color-mix(in srgb, var(--cruscotto) 88%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
-  .tappa-quando { font-size: .75rem; letter-spacing: .12em; color: var(--segnale); text-transform: uppercase; }
-  .pista-traccia { width: 100%; height: 90px; margin-top: 2rem; overflow: visible; }
-  .traccia-base { fill: none; stroke: var(--linea-scura); stroke-width: 1; vector-effect: non-scaling-stroke; }
-  .traccia-viva { fill: none; stroke: var(--telemetria); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; }
-  @media (max-width: 820px) {
-    .pista-stage { overflow: visible; }
-    .pista-ancora { width: 100%; margin: 0 0 -30svh; top: 12svh; height: 30svh; }
-    .pista-tappe { flex-direction: column; width: auto; padding-inline: var(--gutter); }
-    .tappa { width: auto; }
-    .pista-traccia { display: none; }
-    .pista-progresso { position: sticky; top: 5rem; }
-  }
-
-  /* ---------- GIRI ---------- */
-  .giri { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(1.25rem, 3vw, 2.5rem); margin: 0; padding: 0; list-style: none; }
-  .giro { display: grid; gap: .9rem; align-content: start; padding-top: 1.25rem; border-top: 2px solid var(--linea); }
-  .giro:last-child { border-top-color: var(--terracotta); }
-  .giro-n { font-family: var(--f-display); font-weight: 700; font-size: clamp(2rem, 1.4rem + 1.6vw, 3rem); line-height: 1; letter-spacing: -0.04em; color: var(--terracotta); }
-  .giro-testo { display: grid; gap: .45rem; }
-  @media (max-width: 820px) {
-    .giri { grid-template-columns: 1fr; gap: 0; }
-    .giro { grid-template-columns: 3.2rem 1fr; gap: 1rem; align-items: baseline; padding: .8rem 0; border-top: 1px solid var(--linea); }
-    .giro:last-child { border-bottom: 1px solid var(--linea); border-top-color: var(--linea); }
-    .giro-n { font-size: 1.9rem; }
-  }
-
-  /* ---------- QUIZ ---------- */
-  .quiz-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem; align-items: start; }
-  .quiz { position: relative; overflow: hidden; padding-top: 2rem; min-height: 22rem; }
-  .quiz-barra { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--linea); }
-  .quiz-barra span { display: block; height: 100%; background: var(--terracotta); transform-origin: left; transform: scaleX(var(--p, 0)); transition: transform .6s var(--respiro); }
-  .quiz-domanda { border: 0; padding: 0; margin: 0; }
-  .quiz-domanda legend { padding: 0; margin-bottom: 1.25rem; }
-  .quiz-n { font-size: .72rem; letter-spacing: .12em; color: var(--fg-2); margin-right: .35rem; vertical-align: middle; }
-  .quiz-scelte { display: grid; gap: .5rem; }
-  .quiz-scelta { text-align: left; padding: .95rem 1.1rem; border-radius: 14px; border: 1px solid var(--linea); background: var(--carta); transition: border-color .4s var(--respiro), background-color .4s var(--respiro); min-height: 44px; }
-  .quiz-scelta:hover { border-color: var(--inchiostro); }
-  .quiz-scelta:active { background: var(--carta-2); }
-  .quiz-esito { display: grid; gap: 1rem; }
-  .quiz-barre { display: grid; gap: .65rem; }
-  .quiz-barre li { display: grid; grid-template-columns: 7rem 1fr; align-items: center; gap: 1rem; font-size: .8rem; }
-  .quiz-bar { height: 8px; border-radius: 8px; background: var(--linea); overflow: hidden; }
-  .quiz-bar span { display: block; height: 100%; background: var(--c, var(--inchiostro)); border-radius: 8px; transform-origin: left; transform: scaleX(0); transition: transform 1s var(--respiro); }
-  .quiz-bar span.top { box-shadow: 0 0 0 2px color-mix(in srgb, var(--c) 30%, transparent); }
-  .quiz-barre li span.mono { color: var(--c); font-weight: 600; }
-  .quiz-azioni { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: .5rem; }
-  @media (max-width: 860px) { .quiz-grid { grid-template-columns: 1fr; gap: 0; } }
-
-  /* ---------- SUL CAMPO ---------- */
-  .galleria { display: grid; grid-template-columns: 1fr 1.4fr 1.4fr; grid-template-rows: auto auto; gap: 1rem; }
-  .galleria :global(.g1) { grid-row: span 2; }
-  .galleria :global(.g4) { grid-column: span 2; aspect-ratio: 21 / 9; }
-  @media (max-width: 860px) {
-    .galleria { grid-template-columns: 1fr; }
-    .galleria :global(.g1) { grid-row: auto; }
-    .galleria :global(.g4) { grid-column: auto; aspect-ratio: 3 / 2; }
-  }
-
-  /* ---------- MEDIA ---------- */
-  .media-scheda { display: grid; gap: .75rem; height: 100%; text-decoration: none; position: relative; transition: border-color .5s var(--respiro), transform .6s var(--respiro); }
-  .media-tipo { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; }
-  .media-freccia { position: absolute; right: 1.5rem; top: 1.4rem; }
 
   /* ---------- FAQ ---------- */
   .faq-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 3rem; align-items: start; }
@@ -1041,86 +588,24 @@ const media = [
   @media (min-width: 1024px) {
     .hero { padding-top: max(6rem, 13vh); padding-bottom: 5vh; min-height: 100svh; display: grid; align-content: center; }
     .hero-testo { gap: clamp(.7rem, 1.8vh, 1.2rem); }
-    .fiducia { display: none; }
+
     .hero-foto { width: min(440px, 58vh); }
-    .piani-pill { margin-top: -.2rem; }
-
-    .mente { min-height: 100svh; display: grid; align-content: center; }
-    .mente-ancora { width: min(520px, 45vh); }
-    .mente-legenda { gap: clamp(.6rem, 2vh, 1.4rem); }
-    .legenda { gap: 0; }
-    .legenda li { padding: clamp(.35rem, 1.1vh, .7rem) 0; }
-    .mente-sintesi { font-size: min(clamp(1.2rem, 1rem + .8vw, 1.6rem), 3.2vh); }
-    .tel-svg { height: min(70px, 7vh); }
-    .mente-stage { gap: clamp(1rem, 2.4vh, 1.75rem); }
-    .mente-grid { row-gap: clamp(1.25rem, 3vh, 2.25rem); }
-
-    .porta { min-height: min(13rem, 23vh); gap: 1rem; }
 
     .respiro { min-height: 100svh; display: grid; align-content: center; }
     .respiro-stage { width: min(520px, 60vh); }
 
     .cruscotto { min-height: 100svh; display: grid; align-content: center; }
 
-    .campo-sezione .sezione-head { max-width: none; grid-template-columns: 1fr 1fr; align-items: end; column-gap: 3rem; }
-    .campo-sezione .sezione-head .eyebrow { grid-column: 1 / -1; }
-    .galleria { grid-template-columns: repeat(4, 1fr); grid-template-rows: none; grid-auto-rows: min(440px, 50vh); }
-    .galleria :global(.foto-guida) { aspect-ratio: auto !important; height: 100%; grid-row: auto !important; grid-column: auto !important; }
-
     .chiusura { min-height: auto; }
     .chiusura-ancora { width: min(460px, 52vh); }
   }
 
-  /* ---------- Guide animate: far capire subito cosa fare ---------- */
-  .evidenziatore { background: linear-gradient(transparent 58%, rgba(36, 67, 214, .22) 58%) no-repeat 0 0 / 0% 100%; transition: background-size 1.1s var(--uscita) .3s; }
-  .e2 { transition-delay: 1.1s; }
-  .mente.vista .evidenziatore { background-size: 100% 100%; }
-
-  .gesto { position: absolute; left: 50%; top: 50%; width: 0; height: 0; z-index: 3; pointer-events: none; transition: opacity .6s var(--respiro); }
-  .mente.provato .gesto { opacity: 0; }
-  .gesto-cursore { position: absolute; left: -12px; top: -12px; width: 28px; height: 28px; max-width: none; fill: var(--inchiostro); stroke: #fff; stroke-width: 1.5; filter: drop-shadow(0 4px 8px rgba(11, 18, 48, .3)); animation: gesto-muovi 4.2s var(--respiro) infinite; }
-  .gesto-scia { position: absolute; left: -70px; top: 2px; width: 140px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, transparent, rgba(36, 67, 214, .55), transparent); animation: gesto-scia 4.2s linear infinite; }
-  .gesto-anello { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--terracotta); opacity: 0; animation: gesto-anello 4.2s var(--uscita) infinite; }
-  .gesto-label { position: absolute; left: 50%; top: 34px; transform: translateX(-50%); white-space: nowrap; font-family: var(--f-display); font-weight: 700; font-size: .9rem; }
-  .gesto-label span { position: absolute; left: 50%; transform: translateX(-50%); padding: .35rem .75rem; border-radius: 999px; background: var(--inchiostro); color: #fff; box-shadow: 0 10px 24px -12px rgba(11, 18, 48, .6); }
-  .gesto-label .l1 { animation: gesto-l1 4.2s steps(1) infinite; }
-  .gesto-label .l2 { background: var(--terracotta); animation: gesto-l2 4.2s steps(1) infinite; }
-  @keyframes gesto-muovi {
-    0% { transform: translate(-90px, 0); } 8% { transform: translate(90px, -14px); } 16% { transform: translate(-90px, 10px); }
-    24% { transform: translate(90px, -8px); } 32% { transform: translate(-90px, 6px); } 40% { transform: translate(60px, 0); }
-    50%, 100% { transform: translate(0, 0); }
-  }
-  @keyframes gesto-scia { 0%, 40% { opacity: 1; transform: scaleX(1); } 48%, 100% { opacity: 0; transform: scaleX(.2); } }
-  @keyframes gesto-anello { 0%, 52% { opacity: 0; transform: scale(.6); } 60% { opacity: 1; transform: scale(1); } 85%, 100% { opacity: 0; transform: scale(1.8); } }
-  @keyframes gesto-l1 { 0% { opacity: 1; } 48% { opacity: 0; } }
-  @keyframes gesto-l2 { 0% { opacity: 0; } 48% { opacity: 1; } }
-  @media (pointer: coarse) { .gesto { display: none; } }
-
-  .tieni-dito { position: absolute; left: 1.1rem; top: 50%; width: 1.9rem; height: 1.9rem; margin-top: -.95rem; }
-  .tieni-dito svg { width: 100%; height: 100%; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; animation: dito-preme 1.8s var(--respiro) infinite; transform-origin: 50% 80%; }
-  @keyframes dito-preme { 0%, 100% { transform: translateY(0) scale(1); } 40%, 60% { transform: translateY(3px) scale(.88); } }
-  .tieni::after { content: ''; position: absolute; inset: -4px; border-radius: 999px; border: 2px solid var(--terracotta); animation: tieni-onda 1.8s var(--uscita) infinite; pointer-events: none; }
-  @keyframes tieni-onda { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.12, 1.35); } }
-  .tieni { overflow: visible; isolation: isolate; }
-  .tieni-riempi { border-radius: 999px; overflow: hidden; }
-  .tieni.usato::after, .tieni.premuto::after, .tieni.usato .tieni-dito svg { animation: none; opacity: 0; }
-  .tieni.usato .tieni-dito svg { opacity: 1; }
-  @media (prefers-reduced-motion: reduce) { .gesto-cursore, .gesto-scia, .gesto-anello, .tieni::after, .tieni-dito svg { animation: none; } .gesto-label .l2 { display: none; } }
-  /* ---------- MOBILE: ogni sezione in una schermata ---------- */
-  .scorri { display: none; }
   @media (max-width: 860px) {
-    .scorri { display: inline-flex; align-items: center; gap: .4rem; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--fg-2); }
-    .scorri span { display: inline-block; animation: scorri 1.6s var(--respiro) infinite; }
+
     @keyframes scorri { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
-    .carosello, .galleria, .media-sezione .griglia-3, .pista-binario {
-      display: flex; gap: .75rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
-      margin-inline: calc(-1 * var(--gutter)); padding: .25rem var(--gutter) .5rem; scroll-padding-inline: var(--gutter); scrollbar-width: none;
-    }
-    .galleria::-webkit-scrollbar, .media-sezione .griglia-3::-webkit-scrollbar, .pista-binario::-webkit-scrollbar { display: none; }
 
     /* le sezioni a griglia non devono allargarsi per colpa delle schede che scorrono */
     .sezione { grid-template-columns: minmax(0, 1fr); }
-    .pista-stage { overflow: hidden; }
 
     /* Hero */
     .hero { min-height: 100svh; padding-top: 4.6rem; padding-bottom: 1rem; display: grid; align-content: center; }
@@ -1129,15 +614,11 @@ const media = [
     .hero-foto { width: min(76vw, 44svh); padding: .3rem; }
     .hero h1 { font-size: clamp(2.2rem, 10.5vw, 3rem); max-width: none; }
     .hero .lead { font-size: 1rem; }
-    .pill { font-size: .78rem; padding: .32rem .65rem; }
-    .piani-pill { gap: .35rem; margin-top: -.2rem; }
+
     .hero-cta .btn { min-height: 3rem; padding-inline: 1rem; }
-    .fiducia, .solo-desk, .solo-desk-flex { display: none !important; }
+    .solo-desk { display: none !important; }
     .hero-ruolo { font-size: .66rem; }
-    .hero-chi { gap: .15rem; }
-    .piani-pill { flex-wrap: nowrap; }
-    .pill { font-size: .72rem; padding: .28rem .5rem; gap: .35rem; }
-    .pill-punto { width: 6px; height: 6px; }
+
     :global(.hero-cred) { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .45rem; order: 1; }
     .hero-cta { order: 2; padding-right: 4.6rem; }
     :global(.hero-cred .cred-val) { white-space: nowrap; }
@@ -1147,30 +628,6 @@ const media = [
     :global(.hero-cred .mindup-segnaposto) { font-size: .82rem; }
     :global(.hero-cred .cred-val) { font-size: .76rem; }
     :global(.hero-cred .cred-lab) { font-size: .52rem; }
-
-    /* La sfera */
-    .mente { min-height: 100svh; display: grid; align-content: center; }
-    .mente-grid { gap: 1.6rem; }
-    .mente-testo { gap: .8rem; }
-    .mente-testo .lead { font-size: 1rem; }
-    .mente-legenda { display: none; }
-    .mente-stage { gap: 1.25rem; }
-    .mente-ancora { width: min(88vw, 40svh); }
-    .angolo { font-size: .74rem; padding: .22rem .55rem; }
-    .a1, .a2 { top: -2%; } .a3, .a4 { bottom: -2%; }
-    .a1, .a3 { left: -9%; } .a2, .a4 { right: -9%; }
-    .tieni { min-height: 3.5rem; padding-block: .5rem; }
-    .tieni-testo { font-size: 1rem; }
-    .tel-testa { display: none; }
-    .tel-svg { display: none; }
-    .tel-msg { margin-top: .2rem; font-size: .72rem; }
-
-    /* Porte */
-    .porte-sezione { min-height: 100svh; display: grid; align-content: center; }
-    .porta { padding: .7rem .9rem; gap: .8rem; }
-    .porta-icona { width: 2.2rem; height: 2.2rem; border-radius: 10px; }
-    .porta-nome { font-size: 1.12rem; }
-    .porta-esito { margin-top: .75rem; padding: .9rem 1rem; }
 
     /* Respiro */
     .respiro { min-height: 100svh; display: grid; align-content: center; }
@@ -1197,42 +654,17 @@ const media = [
     .cruscotto-chiusa { margin-top: 0; gap: .4rem; }
     .cruscotto-chiusa .h3 { font-size: 1.1rem; }
 
-    /* Pista: le tappe scorrono di lato */
-    .pista-stage { min-height: 100svh; padding-block: 2.5rem; gap: 1.25rem; align-content: center; }
-    .pista-progresso { position: static; }
-    .pista-binario { padding-bottom: .75rem; }
-    .pista-tappe { flex-direction: row; width: max-content; padding-inline: 0; gap: .75rem; }
-    .tappa { width: 80vw; scroll-snap-align: start; padding: 1.15rem; }
-    .pista-ancora { position: absolute; top: 2rem; right: 0; width: 70%; height: 26svh; margin: 0; }
-
-    /* Come lavoro */
-    .giri-sezione { min-height: 100svh; display: grid; align-content: center; }
-    .giro h3 { font-size: 1.15rem; }
-    .giro .muted { font-size: .92rem; line-height: 1.45; }
-
-    /* Autovalutazione */
-    .quiz-sezione { min-height: 100svh; display: grid; align-content: center; }
-    .quiz { min-height: 0; padding-top: 1.25rem; }
-    .quiz-domanda legend { margin-bottom: .75rem; }
-    .quiz-scelta { padding: .7rem .95rem; }
-
     /* Sul campo e media: schede che scorrono */
-    .campo-sezione, .media-sezione, .faq-sezione { min-height: 100svh; display: grid; align-content: center; }
-    .galleria > :global(*) { flex: 0 0 76vw; height: 44svh; aspect-ratio: auto !important; scroll-snap-align: start; }
-    .media-sezione .griglia-3 > li { flex: 0 0 78vw; scroll-snap-align: start; }
+    .faq-sezione { min-height: 100svh; display: grid; align-content: center; }
+
     .faq-voce summary { padding: 1rem 0; font-size: 1rem; }
   }
-  /* pulsante "Tieni premuto": compatto, a pillola */
-  .tieni { width: auto; min-height: 3.1rem; padding: .55rem 1.5rem .55rem 1.05rem; display: inline-flex; align-items: center; gap: .65rem; place-items: initial; }
-  .tieni-dito { position: relative; left: auto; top: auto; margin: 0; width: 1.45rem; height: 1.45rem; flex: none; }
-  .tieni-testo { font-size: 1rem; }
-  .tieni::after { inset: -5px; }
-  @media (hover: hover) and (pointer: fine) { .tieni { display: none; } }
+
   /* cruscotto: verde al centro, rosso agli estremi */
   .defs-cruscotto { position: absolute; width: 0; height: 0; overflow: hidden; }
   .arco-base { stroke: var(--linea-scura); stroke-width: 9; }
   .arco-zone { fill: none; stroke: url(#zone-equilibrio); stroke-width: 5; stroke-linecap: round; opacity: .9; }
-  .arco-val { display: none; }
+
   .lancetta { stroke: var(--stato, var(--testo-scuro)); stroke-width: 3; transition: transform .35s var(--uscita), stroke .35s; }
   .perno { fill: var(--stato, var(--testo-scuro)); transition: fill .35s; }
   .strumento { --stato: hsl(178 90% 58%); --bagliore: 0; border-color: color-mix(in srgb, var(--stato) 75%, transparent) !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--stato) calc(var(--bagliore) * 100%), transparent), 0 0 calc(10px + var(--bagliore) * 34px) -10px var(--stato); transition: border-color .3s, box-shadow .3s, background-color .35s; }
@@ -1252,27 +684,8 @@ const media = [
   .pressione-reset:hover { color: var(--testo-scuro); }
   .cruscotto-dettaglio.equilibrio { color: var(--telemetria); }
   .cruscotto-dettaglio.allarme { color: #FF8A8E; }
-  /* istruzioni nel testo: le parole "fanno" quello che dicono */
-  .mente .evidenziatore.hint-fine { display: inline-block; }
-  .mente .evidenziatore.hint-touch { display: none; }
-  @media (pointer: coarse) { .mente .evidenziatore.hint-fine { display: none; } .mente .evidenziatore.hint-touch { display: inline-block; } }
-  .mente.vista:not(.provato) .hint-fine.evidenziatore:not(.e2) { animation: parola-veloce 3.6s var(--respiro) 1.4s infinite; }
-  .mente.vista:not(.provato) .hint-fine.e2 { animation: parola-ferma 3.6s var(--respiro) 1.4s infinite; }
-  .mente.vista:not(.provato) .hint-touch.evidenziatore:not(.e2) { animation: parola-preme 3.2s var(--respiro) 1.4s infinite; }
-  .mente.vista:not(.provato) .hint-touch.e2 { animation: parola-lascia 3.2s var(--respiro) 1.4s infinite; }
-  @keyframes parola-veloce {
-    0%, 36%, 100% { transform: none; text-shadow: none; }
-    4% { transform: translateX(-5px) skewX(-8deg); text-shadow: 6px 0 0 rgba(36, 67, 214, .25), 12px 0 0 rgba(36, 67, 214, .12); }
-    8% { transform: translateX(5px) skewX(8deg); text-shadow: -6px 0 0 rgba(36, 67, 214, .25), -12px 0 0 rgba(36, 67, 214, .12); }
-    12% { transform: translateX(-4px) skewX(-6deg); } 16% { transform: translateX(4px) skewX(6deg); }
-    20% { transform: translateX(-2px); } 24% { transform: none; }
-  }
-  @keyframes parola-ferma { 0%, 40%, 100% { transform: none; color: inherit; } 48%, 70% { transform: scale(1.12); color: var(--terracotta); } }
-  @keyframes parola-preme { 0%, 100% { transform: none; color: inherit; } 12%, 45% { transform: scale(.92); color: var(--terracotta); } }
-  @keyframes parola-lascia { 0%, 50%, 100% { transform: none; } 58% { transform: translateY(-4px) scale(1.08); } 66% { transform: none; } }
-  .mente-testo .come-si-usa { margin-top: .2rem; }
+
   .cruscotto-head .come-si-usa { margin-top: .4rem; }
-  @media (prefers-reduced-motion: reduce) { .mente .evidenziatore { animation: none !important; } }
   /* etichette sulla foto */
   .badge { position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: .5rem; padding: .55rem .95rem; border-radius: 999px; background: color-mix(in srgb, #FFFFFF 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 14px 32px -16px rgba(11, 18, 48, .45); font-family: var(--f-display); font-weight: 600; font-size: .86rem; color: var(--inchiostro); white-space: nowrap; animation: galleggia 7s var(--respiro) infinite alternate; }
   .badge .mono { font-size: .68rem; letter-spacing: .06em; color: var(--terracotta); font-weight: 600; text-transform: uppercase; }
@@ -1300,9 +713,7 @@ const media = [
     .faq-voce summary { padding-block: .8rem; font-size: 1.02rem; }
     .hero h1 { font-size: min(clamp(2.6rem, 1.4rem + 6vw, 6.2rem), 9.2vh); }
     .h1-sotto { margin-top: .2em; }
-    .mente-ancora { width: min(520px, 40vh); }
-    .legenda li { padding: .3rem 0; }
-    .mente-legenda { gap: .6rem; }
+
     .cruscotto-ancora { width: min(100%, 30vh) !important; }
     .strumento svg { max-width: min(150px, 12vh) !important; }
     .cruscotto-layout { row-gap: .4rem !important; }
@@ -1390,94 +801,13 @@ const media = [
   .pressione-lab { font-family: var(--f-display) !important; font-weight: 600; letter-spacing: 0 !important; text-transform: none !important; font-size: .9rem !important; color: var(--testo-scuro-2); }
   .pressione-lab span { color: var(--testo-scuro); }
   @media (max-width: 860px) { .allenamento { justify-self: stretch; } .allenamento button { padding: .55rem .5rem; font-size: .82rem; } }
-  /* ---------- CHI SONO: linea del tempo ---------- */
-  .percorso { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(.8rem, 1.6vw, 1.5rem); margin: 0; padding: 0; list-style: none; }
-  .percorso::before { content: ''; position: absolute; left: 0; right: 0; top: .55rem; height: 2px; background: var(--linea); }
-  .tappa-p { position: relative; display: grid; gap: .45rem; align-content: start; padding-top: 1.9rem; }
-  .tappa-p::before { content: ''; position: absolute; left: 0; top: .1rem; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 2.5px solid var(--terracotta); }
-  .tappa-p:last-child::before { background: var(--terracotta); box-shadow: 0 0 0 5px color-mix(in srgb, var(--terracotta) 18%, transparent); }
-  .tappa-quando { font-family: var(--f-mono); font-size: .74rem; font-weight: 600; letter-spacing: .04em; color: var(--terracotta); }
-  .tappa-p h3 { font-size: clamp(1.05rem, .95rem + .4vw, 1.25rem); letter-spacing: -0.02em; }
-  .tappa-p .muted { font-size: .9rem; line-height: 1.45; }
-  .chi-link { margin-top: clamp(1.5rem, 4vh, 2.5rem); display: inline-flex; }
-  @media (min-width: 1024px) { .chi-sezione { min-height: 100svh; display: grid; align-content: center; } }
-  @media (max-width: 980px) {
-    .percorso { grid-template-columns: minmax(0, 1fr); gap: 0; padding-left: 1.6rem; }
-    .percorso::before { left: 6px; right: auto; top: .6rem; bottom: .6rem; width: 2px; height: auto; }
-    .tappa-p { padding: 0 0 1.1rem; gap: .2rem; }
-    .tappa-p::before { left: -1.6rem; top: .15rem; }
-  }
-  /* sfera: le etichette sono frasi che la persona dice a sé stessa */
-  .angolo { display: grid; gap: .05rem; align-items: start; padding: .35rem .7rem .4rem; border-radius: 14px; border: 1.5px solid var(--c); background: #fff; box-shadow: 0 10px 22px -16px rgba(11, 18, 48, .45); max-width: 46%; line-height: 1.2; transition: transform .4s var(--uscita); }
-  .angolo::before { display: none; }
-  .angolo b { font-family: var(--f-mono); font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; color: var(--c); font-weight: 600; }
-  .angolo [data-frase] { font-family: var(--f-display); font-weight: 700; font-size: .92rem; letter-spacing: -0.01em; color: var(--inchiostro); }
-  .a2, .a4 { text-align: right; justify-items: end; }
-  .mente.sotto-pressione .a1 { transform: translate(-6px, -6px); } .mente.sotto-pressione .a2 { transform: translate(6px, -6px); }
-  .mente.sotto-pressione .a3 { transform: translate(-6px, 6px); } .mente.sotto-pressione .a4 { transform: translate(6px, 6px); }
-  .mente.sotto-pressione .angolo [data-frase] { color: var(--c); }
-  .mente-stato { justify-self: center; text-align: center; font-family: var(--f-display); font-weight: 800; font-size: clamp(1rem, .9rem + .4vw, 1.2rem); letter-spacing: -0.02em; color: var(--fisiologia); transition: color .3s; }
-  .mente.sotto-pressione .mente-stato { color: var(--emozione); }
-  @media (max-width: 860px) {
-    .angolo { padding: .28rem .55rem .32rem; max-width: 48%; }
-    .angolo [data-frase] { font-size: .8rem; }
-    .angolo b { font-size: .56rem; }
-    .mente-stato { font-size: .95rem; }
-  }
+
   /* rassicurazioni sotto i bottoni */
   .rassicura { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .82rem; color: var(--fg-2); margin-top: -.2rem; }
   .rassicura span { display: inline-flex; align-items: center; gap: .35rem; }
   .rassicura span::before { content: '✓'; color: var(--fisiologia); font-weight: 800; }
   @media (max-width: 860px) { .rassicura { font-size: .74rem; gap: .2rem .7rem; order: 3; } }
-  /* ---------- TI RICONOSCI? ---------- */
-  .situazioni { display: flex; flex-wrap: wrap; gap: .6rem; max-width: 62rem; }
-  .situazione { display: inline-flex; align-items: center; gap: .55rem; text-align: left; padding: .7rem 1rem; border-radius: 999px; border: 1.5px solid var(--linea); background: #fff; color: var(--inchiostro); font-family: var(--f-display); font-weight: 600; font-size: clamp(.92rem, .86rem + .25vw, 1.05rem); letter-spacing: -0.01em; cursor: pointer; transition: border-color .3s, background-color .3s, color .3s, transform .3s var(--respiro); }
-  .situazione:hover { border-color: var(--c); transform: translateY(-2px); }
-  .situazione-punto { width: 10px; height: 10px; border-radius: 50%; background: var(--c); flex: none; transition: transform .3s; }
-  .situazione[aria-pressed="true"] { background: var(--c); border-color: var(--c); color: #fff; }
-  .situazione[aria-pressed="true"] .situazione-punto { background: #fff; transform: scale(1.2); }
-  .riconosci-esito { margin-top: clamp(1.25rem, 3vh, 2rem); display: grid; gap: .6rem; padding: 1.25rem 1.4rem; border-radius: var(--radius); background: #fff; border: 1px solid var(--linea); box-shadow: 0 18px 40px -30px rgba(11, 18, 48, .5); max-width: 46rem; animation: riconosci-entra .5s var(--uscita); }
-  .riconosci-frase { font-family: var(--f-display); font-weight: 700; font-size: clamp(1.1rem, 1rem + .5vw, 1.35rem); letter-spacing: -0.02em; line-height: 1.25; }
-  .riconosci-azioni { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.4rem; margin-top: .3rem; }
-  .riconosci-risposta { display: grid; gap: .45rem; padding: .9rem 1rem; border-radius: 14px; background: color-mix(in srgb, var(--c, var(--terracotta)) 8%, #fff); border-left: 4px solid var(--c, var(--terracotta)); transition: background-color .3s, border-color .3s; }
-  .riconosci-risposta.cambia { animation: riconosci-entra .4s var(--uscita); }
-  .riconosci-risposta b { font-family: var(--f-display); color: var(--inchiostro); }
-  .riconosci-quale { font-family: var(--f-display); font-weight: 600; font-size: .9rem; color: var(--fg-2); }
-  .riconosci-quale q { color: var(--inchiostro); }
-  .riconosci-mappa { display: grid; gap: .5rem; }
-  .riconosci-mappa ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; margin: 0; padding: 0; list-style: none; }
-  .riconosci-mappa li { display: grid; gap: .3rem; font-family: var(--f-display); font-weight: 600; font-size: .85rem; color: var(--fg-2); transition: color .3s; }
-  .riconosci-mappa li.acceso { color: var(--inchiostro); }
-  .mappa-barra { height: 8px; border-radius: 999px; background: var(--linea); overflow: hidden; }
-  .mappa-barra i { display: block; height: 100%; width: 100%; background: var(--c); border-radius: inherit; transform: scaleX(var(--n, 0)); transform-origin: left; transition: transform .5s var(--uscita); }
-  @media (max-width: 860px) { .riconosci-mappa ul { grid-template-columns: 1fr 1fr; gap: .45rem .9rem; } }
-  @keyframes riconosci-entra { from { opacity: 0; transform: translateY(10px); } }
-  .riconosci-vuoto { display: none; }
-  @media (min-width: 1024px) {
-    .riconosci-sezione { min-height: 100svh; display: grid; align-content: center; }
-    .riconosci-corpo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
-    .riconosci-corpo .situazioni { flex-direction: column; align-items: flex-start; }
-    .riconosci-corpo .riconosci-esito { margin-top: 0; }
-    .riconosci-vuoto { display: grid; place-items: center; align-content: center; gap: .8rem; min-height: 22rem; padding: 2rem; border-radius: var(--radius); border: 2px dashed var(--linea); text-align: center; color: var(--fg-2); font-family: var(--f-display); font-weight: 600; font-size: 1.1rem; background: color-mix(in srgb, #fff 55%, transparent); }
-    .riconosci-vuoto-mano { font-size: 2rem; animation: vuoto-mano 1.6s ease-in-out infinite; }
-    .riconosci-esito:not([hidden]) ~ .riconosci-vuoto { display: none; }
-  }
-  @keyframes vuoto-mano { 50% { transform: translate(-8px, -4px); } }
-  @media (min-width: 1024px) and (max-height: 960px) { .riconosci-corpo .situazione { padding-block: .55rem; } .riconosci-corpo .situazioni { gap: .45rem; } }
-  @media (max-width: 860px) { .situazione { width: 100%; border-radius: 16px; padding: .65rem .9rem; } .riconosci-esito { padding: 1rem; } }
-  /* sfera: una sola barra semplice, niente numeri tecnici */
-  .pressometro { grid-template-columns: auto 1fr; }
-  .pressometro-val, .tel-testa, .tel-svg { display: none !important; }
-  .pressometro-barra span { background: linear-gradient(90deg, var(--fisiologia), #E8B53A 55%, var(--emozione)); }
-  .pressometro .mono { text-transform: none; letter-spacing: 0; font-family: var(--f-display); font-weight: 600; font-size: .85rem; }
-  /* come lavoro: la prima volta */
-  .prima-volta { margin-top: clamp(1.5rem, 4vh, 2.5rem); display: grid; gap: .7rem; justify-items: start; padding: 1.25rem 1.4rem; border-radius: var(--radius); background: #fff; border: 1px solid var(--linea); max-width: 46rem; box-shadow: 0 18px 40px -30px rgba(11, 18, 48, .5); }
-  .prima-volta p:not(.etichetta) { font-size: 1.02rem; }
-  /* fiducia: numeri, nomi, media insieme */
-  .autorita-sezione .nastro { margin-block: clamp(1.5rem, 4vh, 2.5rem); }
-  .autorita-sezione .numeri { margin-top: 0; }
-  .numero-val { font-size: clamp(2.4rem, 1.8rem + 2.6vw, 4.2rem); }
-  .fiducia-media { margin-bottom: 1rem; }
+
   .chiusura-azioni { display: flex; flex-wrap: wrap; gap: .6rem; }
   /* ---------- RECENSIONI ---------- */
   .recensioni-sezione { overflow: hidden; }
@@ -1517,7 +847,7 @@ const media = [
   .rec-ruolo { font-size: .8rem; line-height: 1.35; color: var(--fg-2); }
   .rec-piede { margin-top: .5rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1.5rem; }
   .rec-suggerimento { font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--fg-2); }
-  .rec-fonte { color: #fff; }
+
   /* finestra "Leggi tutta" */
   .rec-dialog { width: min(640px, calc(100vw - 2rem)); max-height: min(86svh, 760px); padding: 0; border: 0; border-radius: calc(var(--radius) + 4px); background: #fff; color: var(--inchiostro); box-shadow: 0 40px 100px -30px rgba(11, 18, 48, .7); overflow: auto; }
   .rec-dialog::backdrop { background: rgba(11, 18, 48, .6); backdrop-filter: blur(6px); }
@@ -1542,37 +872,74 @@ const media = [
   @media (min-width: 1024px) { .recensioni-sezione { min-height: 100svh; display: grid; align-content: center; } }
   @media (min-width: 1024px) and (max-height: 960px) { .rec-testo { -webkit-line-clamp: 2; } .rec-binario { margin-top: 1.25rem; } }
 
-  /* ---------- I quattro servizi ---------- */
+  /* ---------- Chi sono: testo e quattro numeri ---------- */
+  .chi-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  .chi-head { margin-bottom: 0; }
+  .chi-link { margin-top: .5rem; display: inline-flex; justify-self: start; }
+  .chi-numeri { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .chi-numero {
+    position: relative; isolation: isolate; overflow: hidden; display: grid; gap: .55rem; align-content: end; min-height: clamp(9.5rem, 22vh, 13rem);
+    padding: 1.35rem; border-radius: 24px; background: #fff; border: 1px solid color-mix(in srgb, var(--tocco) 16%, transparent);
+    transition: transform .6s var(--respiro), box-shadow .6s var(--respiro);
+  }
+  .chi-numero::before { content: ''; position: absolute; z-index: -1; right: -28%; top: -45%; width: 85%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--tocco) 20%, transparent), transparent 68%); transition: transform .8s var(--respiro); }
+  .chi-numero-val { font-family: var(--f-display); font-weight: 800; font-size: clamp(2.5rem, 1.5rem + 3.2vw, 4.4rem); letter-spacing: -0.055em; line-height: .9; color: var(--tocco); font-variant-numeric: tabular-nums; }
+  .chi-numero-lab { color: var(--grafite); font-size: .98rem; line-height: 1.35; max-width: 20ch; }
+  @media (hover: hover) {
+    .chi-numero:hover { transform: translateY(-4px); box-shadow: 0 26px 50px -32px color-mix(in srgb, var(--tocco) 80%, transparent); }
+    .chi-numero:hover::before { transform: scale(1.35); }
+  }
+  .chi-sezione .nastro { margin-top: clamp(2rem, 5vh, 3.5rem); }
+  @media (min-width: 1024px) { .chi-sezione { min-height: 100svh; display: grid; align-content: center; } }
+  @media (max-width: 860px) {
+    .chi-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    .chi-numeri { gap: .6rem; }
+    .chi-numero { min-height: 7.2rem; padding: 1rem; border-radius: 18px; gap: .35rem; }
+    .chi-numero-val { font-size: clamp(2rem, 9vw, 2.6rem); }
+    .chi-numero-lab { font-size: .84rem; line-height: 1.3; }
+  }
+
+  /* ---------- I quattro servizi: schede che si riempiono di colore ---------- */
   .servizi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 0; padding: 0; list-style: none; }
   .servizi > li { display: grid; }
   .servizio {
-    --c: var(--tocco); position: relative; display: grid; gap: .6rem; align-content: start; grid-template-rows: auto auto auto 1fr auto; padding: 1.35rem; border-radius: var(--radius);
-    border: 1px solid var(--linea); background: #fff; text-decoration: none; overflow: hidden;
-    transition: border-color .4s var(--respiro), transform .5s var(--respiro), box-shadow .5s var(--respiro);
+    --c: var(--tocco); position: relative; isolation: isolate; overflow: hidden; display: grid; gap: .6rem; align-content: start; grid-template-rows: auto auto auto 1fr auto;
+    min-height: clamp(19rem, 44vh, 23rem); padding: 1.45rem 1.45rem 1.3rem; border-radius: 26px; text-decoration: none; color: var(--inchiostro);
+    border: 1px solid color-mix(in srgb, var(--c) 20%, transparent); background: linear-gradient(165deg, #fff 40%, color-mix(in srgb, var(--c) 10%, #fff));
+    transition: transform .6s var(--respiro), box-shadow .6s var(--respiro), color .45s var(--respiro), border-color .45s var(--respiro);
   }
-  .servizio::before { content: ''; position: absolute; inset: 0 0 auto; height: 4px; background: var(--c); transform: scaleX(.18); transform-origin: left; transition: transform .6s var(--respiro); }
-  .servizio:hover { border-color: var(--c); transform: translateY(-4px); box-shadow: 0 24px 50px -30px rgba(11, 18, 48, .5); }
-  .servizio:hover::before { transform: scaleX(1); }
-  .servizio-testa { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .4rem; }
-  .servizio-icona { width: 2.8rem; height: 2.8rem; border-radius: 14px; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 11%, #fff); }
-  .servizio-icona svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: var(--c); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .servizio-evidenza { padding: .3rem .65rem; border-radius: 999px; background: color-mix(in srgb, var(--c) 13%, #fff); color: var(--c); font-family: var(--f-display); font-weight: 700; font-size: .72rem; letter-spacing: -0.005em; }
-  .servizio-domanda { font-family: var(--f-mono); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--c); font-weight: 600; }
-  .servizio-nome { font-family: var(--f-display); font-weight: 700; font-size: clamp(1.2rem, 1rem + .7vw, 1.5rem); letter-spacing: -0.025em; line-height: 1.1; }
-  .servizio-riga { color: var(--grafite); font-size: .95rem; line-height: 1.45; }
-  .servizio-vai { margin-top: .5rem; font-family: var(--f-display); font-weight: 700; font-size: .95rem; color: var(--c); }
-  .servizio-vai span { display: inline-block; transition: transform .5s var(--respiro); }
-  .servizio:hover .servizio-vai span { transform: translateX(4px); }
-  @media (max-width: 1100px) { .servizi { grid-template-columns: 1fr 1fr; } }
+  /* il cerchio nell'angolo porta la freccia; al passaggio riempie tutta la scheda */
+  .servizio::before { content: ''; position: absolute; z-index: -1; right: -3.4rem; bottom: -3.4rem; width: 8.6rem; height: 8.6rem; border-radius: 50%; background: var(--c); transition: transform .75s var(--respiro); }
+  .servizio-freccia { position: absolute; right: 1.05rem; bottom: .85rem; color: #fff; font-family: var(--f-display); font-weight: 700; font-size: 1.35rem; line-height: 1; transition: transform .6s var(--respiro); }
+  .servizio-testa { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .9rem; }
+  .servizio-icona { width: 3.1rem; height: 3.1rem; border-radius: 16px; display: grid; place-items: center; background: var(--c); transition: background-color .45s var(--respiro); }
+  .servizio-icona svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: stroke .45s var(--respiro); }
+  .servizio-n { font-size: .78rem; letter-spacing: .14em; color: color-mix(in srgb, var(--c) 55%, transparent); font-weight: 600; transition: color .45s var(--respiro); }
+  .servizio-evidenza { padding: .32rem .7rem; border-radius: 999px; background: color-mix(in srgb, var(--c) 14%, #fff); color: var(--c); font-family: var(--f-display); font-weight: 700; font-size: .72rem; letter-spacing: -0.005em; }
+  .servizio-domanda { font-family: var(--f-mono); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--c); font-weight: 600; transition: color .45s var(--respiro); }
+  .servizio-nome { font-family: var(--f-display); font-weight: 700; font-size: clamp(1.25rem, 1rem + .8vw, 1.6rem); letter-spacing: -0.03em; line-height: 1.08; }
+  .servizio-riga { color: var(--grafite); font-size: .95rem; line-height: 1.45; transition: color .45s var(--respiro); }
+  .servizio-vai { margin-top: .6rem; padding-right: 3.5rem; font-family: var(--f-display); font-weight: 700; font-size: .95rem; color: var(--c); transition: color .45s var(--respiro); }
+  @media (hover: hover) {
+    .servizio:hover, .servizio:focus-visible { color: #fff; border-color: var(--c); transform: translateY(-6px); box-shadow: 0 34px 60px -34px color-mix(in srgb, var(--c) 85%, transparent); }
+    .servizio:hover::before, .servizio:focus-visible::before { transform: scale(9.5); }
+    .servizio:hover .servizio-freccia, .servizio:focus-visible .servizio-freccia { transform: translateX(4px); }
+    .servizio:hover :is(.servizio-domanda, .servizio-riga, .servizio-vai, .servizio-n), .servizio:focus-visible :is(.servizio-domanda, .servizio-riga, .servizio-vai, .servizio-n) { color: rgba(255, 255, 255, .88); }
+    .servizio:hover .servizio-icona, .servizio:focus-visible .servizio-icona { background: #fff; }
+    .servizio:hover .servizio-icona svg, .servizio:focus-visible .servizio-icona svg { stroke: var(--c); }
+  }
+  @media (max-width: 1100px) { .servizi { grid-template-columns: 1fr 1fr; } .servizio { min-height: 16rem; } }
   @media (max-width: 860px) {
     .servizi { grid-template-columns: 1fr; gap: .6rem; }
-    .servizio { grid-template-columns: auto 1fr; grid-template-rows: none; column-gap: .9rem; row-gap: .2rem; padding: 1rem 1.05rem; align-items: center; }
-    .servizio-testa { grid-row: span 2; margin: 0; flex-direction: column; align-items: flex-start; }
-    .servizio-evidenza { display: none; }
-    .servizio-domanda { font-size: .62rem; }
-    .servizio-nome { font-size: 1.12rem; }
-    .servizio-riga { grid-column: 1 / -1; font-size: .9rem; margin-top: .35rem; }
-    .servizio-vai { grid-column: 1 / -1; margin-top: .25rem; font-size: .9rem; }
+    .servizio { min-height: 0; grid-template-columns: auto 1fr; grid-template-rows: none; column-gap: .9rem; row-gap: .15rem; padding: 1rem 3.2rem 1rem 1rem; align-items: center; border-radius: 20px; }
+    .servizio::before { right: -2.6rem; bottom: -2.6rem; width: 6.2rem; height: 6.2rem; }
+    .servizio-freccia { right: .7rem; bottom: .55rem; font-size: 1.15rem; }
+    .servizio-testa { grid-row: span 2; margin: 0; }
+    .servizio-icona { width: 2.7rem; height: 2.7rem; border-radius: 14px; }
+    .servizio-evidenza, .servizio-n, .servizio-vai { display: none; }
+    .servizio-domanda { font-size: .6rem; align-self: end; }
+    .servizio-nome { font-size: 1.1rem; align-self: start; }
+    .servizio-riga { grid-column: 1 / -1; font-size: .9rem; margin-top: .4rem; }
   }
 
   /* ---------- L'équipe Eljos ---------- */
