@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Icona from '../components/Icona.astro';
 import { servizi, contatti } from '../data/sito.js';
 ---
 <Base title="Contatti — Lorenzo Baldassarri, psicologo e psicoterapeuta" description="Prenota il primo colloquio con il Dott. Lorenzo Baldassarri. Studio a Montecatini Terme e colloqui online." path="/contatti">
@@ -10,10 +11,10 @@ import { servizi, contatti } from '../data/sito.js';
         <h1 data-reveal style="--d:.08s">Parliamone.</h1>
         <p class="lead" data-reveal style="--d:.16s">Scrivimi due righe con il modulo o per email. Ti rispondo io, entro un giorno lavorativo.</p>
         <dl class="dati" data-reveal style="--d:.24s">
-          <div><dt class="mono">Studio</dt><dd>{contatti.indirizzo}<br />{contatti.citta}</dd></div>
-          <div><dt class="mono">Email</dt><dd><a href={`mailto:${contatti.email}`}>{contatti.email}</a></dd></div>
-          {contatti.mostraWhatsapp && <div><dt class="mono">WhatsApp</dt><dd><a href={`https://wa.me/${contatti.whatsapp}`} target="_blank" rel="noopener">Scrivimi su WhatsApp</a></dd></div>}
-          <div><dt class="mono">Modalità</dt><dd>In studio a Montecatini Terme. I colloqui anche online.</dd></div>
+          <div><dt class="mono"><Icona nome="luogo" />Studio</dt><dd>{contatti.indirizzo}<br />{contatti.citta}</dd></div>
+          <div><dt class="mono"><Icona nome="email" />Email</dt><dd><a href={`mailto:${contatti.email}`}>{contatti.email}</a></dd></div>
+          {contatti.mostraWhatsapp && <div><dt class="mono"><Icona nome="whatsapp" />WhatsApp</dt><dd><a href={`https://wa.me/${contatti.whatsapp}`} target="_blank" rel="noopener">Scrivimi su WhatsApp</a></dd></div>}
+          <div><dt class="mono"><Icona nome="psicoterapia" />Modalità</dt><dd>In studio a Montecatini Terme. I colloqui anche online.</dd></div>
         </dl>
       </div>
 
@@ -72,7 +73,8 @@ import { servizi, contatti } from '../data/sito.js';
   .page-hero h1 { margin-top: 1.5rem; }
   .dati { display: grid; margin-top: 2.5rem; border-top: 1px solid var(--line); }
   .dati div { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
-  .dati dt { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--fg-2); padding-top: .2rem; }
+  .dati dt { display: flex; align-items: flex-start; gap: .5rem; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--fg-2); padding-top: .2rem; }
+  .dati dt :global(.ico) { width: 1.15rem; height: 1.15rem; color: var(--terracotta); margin-top: -.1rem; }
   .dati dd { margin: 0; }
   .modulo { display: grid; gap: 1.1rem; }
   .chi { border: 0; padding: 0; margin: 0; }

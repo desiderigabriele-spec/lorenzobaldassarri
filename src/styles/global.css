@@ -67,6 +67,13 @@
   --accent-fg: var(--cruscotto);
 }
 
+/* ---------- Icone su misura: linea sottile e un punto pieno (src/data/icone.js) ---------- */
+.ico { width: 1.2em; height: 1.2em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; vertical-align: -0.22em; overflow: visible; }
+.ico .pt { fill: var(--ico-punto, currentColor); stroke: none; }
+.ico-verso-giu { transform: rotate(90deg); }
+.ico-verso-sinistra { transform: rotate(180deg); }
+.ico-box { display: inline-flex; align-items: center; }
+
 /* ---------- Reset essenziale ---------- */
 [hidden] { display: none !important; }
 *, *::before, *::after { box-sizing: border-box; }
@@ -147,7 +154,7 @@ p { text-wrap: pretty; }
 .etichetta-rischio::before { content: '!'; width: 1.15rem; height: 1.15rem; display: grid; place-items: center; color: #fff; font-size: .72rem; font-weight: 800; }
 .etichetta-metodo { --et: var(--terracotta); }
 .etichetta-ok { --et: var(--fisiologia); }
-.etichetta-ok::before { content: '✓'; width: 1.15rem; height: 1.15rem; display: grid; place-items: center; color: #fff; font-size: .7rem; font-weight: 800; }
+.etichetta-ok::before { content: ''; width: 1.15rem; height: 1.15rem; display: grid; place-items: center; color: #fff; font-size: .7rem; font-weight: 800; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.8l4.4 4.4L19 7.2'/%3E%3C/svg%3E"); background-size: 62%; background-position: center; background-repeat: no-repeat; }
 .eyebrow::before {
   content: ''; width: 7px; height: 7px; border-radius: 50%; flex: none;
   background: var(--et);
@@ -209,6 +216,7 @@ p { text-wrap: pretty; }
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .45)); transition: transform .45s var(--uscita), opacity .3s;
 }
 .guida-mano svg { width: 100%; height: 100%; fill: #fff; stroke: var(--cruscotto); stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+.guida-mano .pt { fill: var(--segnale); }
 .guida-mano::after { content: ''; position: absolute; left: 6px; top: 0; width: 22px; height: 22px; margin: -11px 0 0 -2px; border-radius: 50%; border: 2px solid #fff; opacity: 0; }
 .guida-mano.nascosta { opacity: 0; }
 .gesto-tocca svg { animation: guida-tocca 1.3s var(--respiro) infinite; transform-origin: 30% 20%; }
@@ -251,6 +259,7 @@ p { text-wrap: pretty; }
   transition: border-color .3s, transform .3s var(--respiro);
 }
 .come-si-usa:hover { border-color: var(--accent); transform: translateY(-1px); }
+.come-si-usa span .ico { width: 1rem; height: 1rem; stroke-width: 1.9; --ico-punto: transparent; }
 .come-si-usa span { width: 1.5rem; height: 1.5rem; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--accent-fg); font-family: var(--f-display); font-weight: 800; font-size: .85rem; }
 [data-theme="cruscotto"] .come-si-usa { background: rgba(255, 255, 255, .06); }
 
@@ -345,7 +354,7 @@ main > section.sezione:not(:first-of-type):not(.pista)::before {
 .nav > a[aria-current="page"] { color: var(--terracotta); background: rgba(36, 67, 214, .08); }
 .site-header[data-on="cruscotto"] .nav > a[aria-current="page"] { color: var(--segnale); background: rgba(255, 181, 71, .12); }
 .site-header[data-on="cruscotto"] .nav > a:hover, .site-header[data-on="cruscotto"] .nav-apri:hover { background: rgba(255, 255, 255, .08); }
-.nav-apri span { font-size: .7em; opacity: .6; margin-left: .15rem; }
+.nav-apri span { font-size: .8em; opacity: .7; margin-left: .15rem; }
 .nav-gruppo { position: relative; }
 .nav-menu {
   position: absolute; top: calc(100% + .75rem); left: 50%; width: 22rem; transform: translate(-50%, 6px);
@@ -357,10 +366,11 @@ main > section.sezione:not(:first-of-type):not(.pista)::before {
 .nav-gruppo:hover .nav-menu, .nav-gruppo:focus-within .nav-menu, .nav-gruppo.aperto .nav-menu {
   opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity .35s var(--respiro), transform .35s var(--respiro);
 }
-.nav-menu a { display: grid; gap: .1rem; padding: .7rem .85rem; border-radius: 14px; text-decoration: none; transition: background-color .3s; }
+.nav-menu a { display: grid; grid-template-columns: 2.4rem 1fr; column-gap: .75rem; row-gap: .1rem; align-items: center; padding: .7rem .85rem; border-radius: 14px; text-decoration: none; transition: background-color .3s; }
 .nav-menu a:hover, .nav-menu a[aria-current="page"] { background: rgba(36, 67, 214, .07); }
-.nav-menu strong { font-family: var(--f-display); font-weight: 700; font-size: .95rem; }
-.nav-menu span { font-size: .8rem; line-height: 1.35; color: var(--grafite); }
+.nav-menu .nav-ico { grid-row: span 2; width: 2.4rem; height: 2.4rem; border-radius: 12px; display: grid; place-items: center; background: var(--tocco); color: #fff; font-size: 1.05rem; }
+.nav-menu strong { font-family: var(--f-display); font-weight: 700; font-size: .95rem; align-self: end; }
+.nav-menu a > span:not(.nav-ico) { font-size: .8rem; line-height: 1.35; color: var(--grafite); align-self: start; }
 .header-cta { flex: none; }
 .site-header[data-on="cruscotto"] .header-cta { background: var(--segnale); color: var(--cruscotto); }
 .menu-toggle {

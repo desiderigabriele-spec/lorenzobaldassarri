@@ -1,9 +1,10 @@
+import { svgIcona } from '../data/icone.js';
 // Tutorial interattivo a passi: illumina un comando, mostra una mano che fa
 // il gesto e una nuvoletta con l'istruzione. Ogni passo può aspettare che
 // sia la persona a fare il gesto; se non lo fa, dopo un po' lo mostra da solo.
 
 const ridotto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const MANO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-.5V8a1.5 1.5 0 0 1 3 0v2m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.7-2.3L4 15.5a1.6 1.6 0 0 1 2.4-2.1L9 15" /></svg>';
+const MANO = svgIcona('mano');
 let attiva = null;
 
 const crea = (classe, html = '') => {

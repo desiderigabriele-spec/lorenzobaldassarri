@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Icona from '../components/Icona.astro';
 import Emblema from '../components/Emblema.astro';
 import Faq from '../components/Faq.astro';
 import Persone from '../components/Persone.astro';
@@ -71,7 +72,7 @@ const jsonLd = {
           <p class="lead" data-reveal style="--d:.16s">Lo stress che fa male non è il troppo lavoro. È un corpo che resta acceso anche dopo lo sforzo: di giorno sei in allarme, la sera sei esausto, e non recuperi. Si può misurare. E ci si può lavorare.</p>
           <div class="srv-azioni" data-reveal style="--d:.24s">
             <a class="btn btn-primario" href="/contatti?per=antistress">Prenota la prima visita</a>
-            <a class="btn btn-secondario" href="#come">Come funziona <span class="freccia" aria-hidden="true">↓</span></a>
+            <a class="btn btn-secondario" href="#come">Come funziona <span class="freccia ico-box" aria-hidden="true"><Icona nome="freccia" classe="ico-verso-giu" /></span></a>
           </div>
         </div>
         <Emblema tipo="antistress" />

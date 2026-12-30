@@ -1,0 +1,7 @@
+---
+// Un'icona del set su misura (src/data/icone.js). Sempre decorativa: il testo accanto dice già cosa fa.
+import { icone } from '../data/icone.js';
+interface Props { nome: keyof typeof icone; classe?: string; }
+const { nome, classe = '' } = Astro.props;
+---
+<svg class:list={['ico', `ico-${nome}`, classe]} viewBox="0 0 24 24" aria-hidden="true" focusable="false" set:html={icone[nome]} />

@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Icona from '../components/Icona.astro';
 import Emblema from '../components/Emblema.astro';
 import Banda from '../components/Banda.astro';
 import MindUp from '../components/MindUp.astro';
@@ -39,7 +40,7 @@ const prove = [
           <p class="lead" data-reveal style="--d:.16s">Per atleti, squadre, piloti e manager. Lavoro con la Psicologia del Potenziamento®: il metodo che ho creato per allenare mente e corpo insieme.</p>
           <div class="srv-azioni" data-reveal style="--d:.24s">
             <a class="btn btn-primario" href="/contatti?per=sport">Prenota il primo colloquio</a>
-            <a class="btn btn-secondario" href="#potenziamento">Il metodo <span class="freccia" aria-hidden="true">↓</span></a>
+            <a class="btn btn-secondario" href="#potenziamento">Il metodo <span class="freccia ico-box" aria-hidden="true"><Icona nome="freccia" classe="ico-verso-giu" /></span></a>
           </div>
         </div>
         <Emblema tipo="sport" />
@@ -113,7 +114,7 @@ const prove = [
           {perChi.map((p, i) => (
             <li data-reveal style={`--d:${i * 0.05}s`}>
               {p.href
-                ? <a href={p.href}><strong>{p.nome} <span aria-hidden="true">→</span></strong><span class="muted">{p.riga}</span></a>
+                ? <a href={p.href}><strong>{p.nome} <span class="ico-box" aria-hidden="true"><Icona nome="freccia" /></span></strong><span class="muted">{p.riga}</span></a>
                 : <div><strong>{p.nome}</strong><span class="muted">{p.riga}</span></div>}
             </li>
           ))}

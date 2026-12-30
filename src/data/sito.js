@@ -90,7 +90,7 @@ export const servizi = [
     breve: 'Psicoterapia Funzionale',
     domanda: 'Voglio stare meglio',
     riga: 'Ansia, momenti difficili, un malessere che dura. Un percorso su mente e corpo insieme.',
-    icona: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z',
+    icona: 'psicoterapia',
     piano: 'emozione',
   },
   {
@@ -100,7 +100,7 @@ export const servizi = [
     breve: 'Antistress',
     domanda: 'Sono sempre stanco o in allarme',
     riga: 'Un trattamento breve e mirato, con misure prima e dopo. Non è una psicoterapia.',
-    icona: 'M3 12h4l2-6 4 12 2-6h6',
+    icona: 'antistress',
     piano: 'fisiologia',
     evidenza: 'Percorso breve',
   },
@@ -111,7 +111,7 @@ export const servizi = [
     breve: 'Psicologia dello Sport',
     domanda: 'Voglio dare il meglio',
     riga: 'Atleti, squadre, piloti e manager. Con la Psicologia del Potenziamento®, il metodo che ho creato.',
-    icona: 'M12 3l2.4 5 5.6.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.6-.8z',
+    icona: 'sport',
     piano: 'corpo',
   },
   {
@@ -121,7 +121,7 @@ export const servizi = [
     breve: 'EMDR',
     domanda: 'Un ricordo mi pesa ancora',
     riga: 'Un metodo strutturato per rielaborare esperienze difficili o traumatiche.',
-    icona: 'M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12zm10 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+    icona: 'emdr',
     piano: 'pensiero',
   },
 ];

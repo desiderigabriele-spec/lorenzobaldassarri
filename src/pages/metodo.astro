@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Icona from '../components/Icona.astro';
 import Banda from '../components/Banda.astro';
 import PercheFunziona from '../components/PercheFunziona.astro';
 import { piani } from '../data/sito.js';
@@ -54,7 +55,7 @@ const fonti = [
       <h1 data-reveal style="--d:.08s">Mente e corpo sono una cosa sola.</h1>
       <p class="lead" data-reveal style="--d:.16s">Lavoro con la Psicologia Funzionale: un modello che guarda la persona intera. Da qui nascono la mia psicoterapia, il trattamento antistress e la Psicologia del Potenziamento®.</p>
       <div class="srv-azioni" data-reveal style="--d:.24s">
-        <a class="btn btn-primario" href="#diagramma">Come funziona <span class="freccia" aria-hidden="true">↓</span></a>
+        <a class="btn btn-primario" href="#diagramma">Come funziona <span class="freccia ico-box" aria-hidden="true"><Icona nome="freccia" classe="ico-verso-giu" /></span></a>
         <a class="btn btn-secondario" href="#perche">Perché funziona</a>
       </div>
     </div>

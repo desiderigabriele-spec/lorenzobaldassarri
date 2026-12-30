@@ -7,6 +7,7 @@ import { contatti, servizi, eljos } from '../data/sito.js';
 import logoMono from '../assets/logo/lb-monogramma.svg?raw';
 import logoNome from '../assets/logo/lb-nome.svg?raw';
 import logoIntero from '../assets/logo/lb-logo.svg?raw';
+import Icona from '../components/Icona.astro';
 import Chat from '../components/Chat.astro';
 
 interface Props {
@@ -90,10 +91,11 @@ const isCurrent = (href: string) => (current === href ? 'page' : undefined);
         <nav class="nav" aria-label="Principale">
           <a href="/chi-sono" aria-current={isCurrent('/chi-sono')}>Chi sono</a>
           <div class="nav-gruppo">
-            <button type="button" class="nav-apri" aria-expanded="false" aria-controls="nav-percorsi">Servizi <span aria-hidden="true">▾</span></button>
+            <button type="button" class="nav-apri" aria-expanded="false" aria-controls="nav-percorsi">Servizi <span class="ico-box" aria-hidden="true"><Icona nome="giu" /></span></button>
             <div class="nav-menu" id="nav-percorsi">
               {servizi.map((p) => (
-                <a href={p.href} aria-current={isCurrent(p.href)}>
+                <a href={p.href} aria-current={isCurrent(p.href)} class={`p-${p.piano}`}>
+                  <span class="nav-ico" aria-hidden="true"><Icona nome={p.icona} /></span>
                   <strong>{p.nome}</strong>
                   <span>{p.riga}</span>
                 </a>

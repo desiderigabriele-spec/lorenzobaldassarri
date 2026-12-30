@@ -1,3 +1,4 @@
+import { svgIcona } from '../data/icone.js';
 // Chat di contatto: WhatsApp diretto oppure richiesta guidata per farsi ricontattare.
 // L'invio della richiesta passa da WhatsApp con il messaggio già compilato
 // (finché non c'è un endpoint per l'email: vedi DA-CONFERMARE.md).
@@ -96,7 +97,7 @@ function avvia(radice) {
       campo.autocomplete = autocompl;
       const invia = document.createElement('button');
       invia.type = 'submit'; invia.className = 'invia'; invia.setAttribute('aria-label', 'Invia');
-      invia.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg>';
+      invia.innerHTML = svgIcona('invia');
       form.append(campo, invia);
       const errore = document.createElement('p');
       errore.className = 'chat-errore'; errore.setAttribute('role', 'alert');
@@ -130,13 +131,13 @@ function avvia(radice) {
     pulisci();
     const call = document.createElement('button');
     call.type = 'button'; call.className = 'grande grande-call';
-    call.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg><span>Prenota il primo colloquio<small>Scegli tu quando: meno di un minuto</small></span>';
+    call.innerHTML = svgIcona('calendario') + '<span>Prenota il primo colloquio<small>Scegli tu quando: meno di un minuto</small></span>';
     call.addEventListener('click', () => { pulisci(); tu('Prenota il primo colloquio'); modulo(); });
     const a = document.createElement('a');
     a.className = 'grande grande-wa';
     a.href = wa('Ciao Lorenzo, ti scrivo dal tuo sito.');
     a.target = '_blank'; a.rel = 'noopener';
-    a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg><span>Scrivimi su WhatsApp<small>Si apre la chat con il messaggio iniziato</small></span>';
+    a.innerHTML = svgIcona('whatsapp') + '<span>Scrivimi su WhatsApp<small>Si apre la chat con il messaggio iniziato</small></span>';
     azioni.append(call, a);
     call.focus({ preventScroll: true });
   }
@@ -181,7 +182,7 @@ function avvia(radice) {
     const invia = document.createElement('a');
     invia.className = 'grande grande-wa';
     invia.href = wa(testo); invia.target = '_blank'; invia.rel = 'noopener';
-    invia.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg><span>Invia la prenotazione<small>Si apre WhatsApp con il messaggio pronto</small></span>';
+    invia.innerHTML = svgIcona('invia') + '<span>Invia la prenotazione<small>Si apre WhatsApp con il messaggio pronto</small></span>';
     const errore = document.createElement('p');
     errore.className = 'chat-errore'; errore.setAttribute('role', 'alert');
     const ricomincia = document.createElement('button');

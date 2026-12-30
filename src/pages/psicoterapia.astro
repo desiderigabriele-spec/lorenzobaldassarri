@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Icona from '../components/Icona.astro';
 import Emblema from '../components/Emblema.astro';
 import Faq from '../components/Faq.astro';
 import { contatti, piani } from '../data/sito.js';
@@ -80,13 +81,14 @@ const faq = [
       <ul class="srv-schede" role="list">
         {piani.map((p, i) => (
           <li class={`scheda srv-scheda p-${p.id}`} data-reveal style={`--d:${i * 0.07}s`}>
+            <span class="piano-ico" aria-hidden="true"><Icona nome={{ pensiero: 'testa', emozione: 'emozioni', corpo: 'corpo', fisiologia: 'respiro' }[p.id]} /></span>
             <span class="punto">{p.piano}</span>
             <h3>{p.nome}</h3>
             <p class="muted">{dettagli[p.id]}</p>
           </li>
         ))}
       </ul>
-      <a class="link-freccia" href="/metodo" style="margin-top:1.5rem" data-reveal>Come funziona il metodo <span aria-hidden="true">→</span></a>
+      <a class="link-freccia" href="/metodo" style="margin-top:1.5rem" data-reveal>Come funziona il metodo <span class="ico-box" aria-hidden="true"><Icona nome="freccia" /></span></a>
     </div>
   </section>
 
@@ -147,4 +149,5 @@ const faq = [
 
 <style>
   .chiusa .wrap { display: grid; gap: 2rem; justify-items: start; }
+  .piano-ico { width: 2.9rem; height: 2.9rem; border-radius: 15px; display: grid; place-items: center; background: color-mix(in srgb, var(--tocco) 12%, #fff); color: var(--tocco); font-size: 1.4rem; margin-bottom: .2rem; }
 </style>
