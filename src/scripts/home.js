@@ -187,7 +187,7 @@ const esito = document.querySelector('.porta-esito');
 const bottoniPorta = [...document.querySelectorAll('[data-porta]')];
 function segnaPorta(id, annuncia = true) {
   const p = porte.find((x) => x.id === id);
-  if (!p) return;
+  if (!p || !esito) return;
   bottoniPorta.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.porta === id)));
   esito.hidden = false;
   esito.querySelector('.porta-riga').textContent = p.riga;

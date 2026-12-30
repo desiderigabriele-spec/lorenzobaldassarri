@@ -1,12 +1,17 @@
 // Fonte unica dei contenuti condivisi. I valori tra [ ] vanno confermati: vedi DA-CONFERMARE.md
 
 export const contatti = {
-  indirizzo: 'Via dei Colombi',
+  indirizzo: 'Via dei Colombi 2',
   citta: '51016 Montecatini Terme (PT)',
-  albo: '6292 [da confermare]',
-  piva: '[da inserire]',
+  albo: '6292',
+  piva: '01773960479',
+  email: 'lorenzo.balda@gmail.com',
+  pec: 'lorenzo.baldassarri.858@psypec.it',
   telefono: '+39 346 856 4025',
   whatsapp: '393468564025',
+  // Lorenzo è indeciso se pubblicare il numero. Con `false` spariscono telefono, WhatsApp e chat:
+  // restano il modulo e l'email. Vedi DA-CONFERMARE.md
+  mostraTelefono: true,
   volto: '/img/lorenzo-volto.jpg',
   // Ritratto: mettere il file in public/img/ e scrivere qui il percorso, es. '/img/lorenzo.jpg'
   // (verticale 4:5, almeno 1200×1500 px, sguardo rivolto verso sinistra, cioè verso il titolo)
@@ -77,6 +82,66 @@ export const porte = [
   },
 ];
 
+// I quattro servizi: ognuno ha la sua pagina. Solo l'antistress è pensato per attirare nuovi pazienti.
+export const servizi = [
+  {
+    id: 'psicoterapia',
+    href: '/psicoterapia',
+    nome: 'Psicologia clinica e Psicoterapia Funzionale',
+    breve: 'Psicoterapia Funzionale',
+    domanda: 'Voglio stare meglio',
+    riga: 'Ansia, momenti difficili, un malessere che dura. Un percorso su mente e corpo insieme.',
+    icona: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z',
+    piano: 'emozione',
+  },
+  {
+    id: 'antistress',
+    href: '/antistress',
+    nome: 'Stress cronico e stanchezza cronica',
+    breve: 'Antistress',
+    domanda: 'Sono sempre stanco o in allarme',
+    riga: 'Un trattamento breve e mirato, con misure prima e dopo. Non è una psicoterapia.',
+    icona: 'M3 12h4l2-6 4 12 2-6h6',
+    piano: 'fisiologia',
+    evidenza: 'Percorso breve',
+  },
+  {
+    id: 'sport',
+    href: '/psicologo-dello-sport',
+    nome: 'Psicologia dello Sport',
+    breve: 'Psicologia dello Sport',
+    domanda: 'Voglio dare il meglio',
+    riga: 'Atleti, squadre, piloti e manager. Con la Psicologia del Potenziamento®, il metodo che ho creato.',
+    icona: 'M12 3l2.4 5 5.6.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.6-.8z',
+    piano: 'corpo',
+  },
+  {
+    id: 'emdr',
+    href: '/emdr',
+    nome: 'EMDR',
+    breve: 'EMDR',
+    domanda: 'Un ricordo mi pesa ancora',
+    riga: 'Un metodo strutturato per rielaborare esperienze difficili o traumatiche.',
+    icona: 'M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12zm10 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+    piano: 'pensiero',
+  },
+];
+
+// Eljos: l'équipe di Psicologia Funzionale di cui Lorenzo fa parte
+export const eljos = {
+  nome: 'Eljos',
+  sotto: 'Équipe di Psicologia Funzionale',
+  // Logo ufficiale: mettere il file in public/logo/ e scrivere qui il percorso (es. '/logo/eljos.svg').
+  // Finché è null il sito mostra il nome scritto in caratteri.
+  logo: null,
+  persone: [
+    { nome: 'Dott. Lorenzo Baldassarri', ruolo: 'Psicologo-Psicoterapeuta Funzionale', nota: 'Co-fondatore di Eljos', sigla: 'LB', foto: '/img/lorenzo-volto.jpg' },
+    { nome: 'Dr.ssa Erika Betti', ruolo: 'Équipe Eljos', nota: 'Co-autrice dell’articolo sulla Psicologia del Potenziamento®', sigla: 'EB', foto: null },
+    { nome: 'Dr.ssa Elena Sgherri', ruolo: 'Équipe Eljos', nota: 'Co-autrice dell’articolo sulla Psicologia del Potenziamento®', sigla: 'ES', foto: null },
+    { nome: 'Dr. Thomas Torre', ruolo: 'Psicologo, specializzando in Psicoterapia Funzionale', nota: 'Esperto di biofeedback. Lavora con Lorenzo nel trattamento antistress', sigla: 'TT', foto: null },
+  ],
+};
+
 export const piani = [
   { id: 'pensiero', nome: 'Testa', piano: 'Cognitivo', esempio: 'Pensieri, concentrazione, decisioni.' },
   { id: 'emozione', nome: 'Emozioni', piano: 'Emotivo', esempio: 'Paura, rabbia, fiducia.' },
@@ -86,28 +151,6 @@ export const piani = [
 
 // Contenuti delle pagine-porta di performance
 export const paginePorta = {
-  'psicologo-dello-sport': {
-    id: 'atleti',
-    title: 'Psicologo dello sport per atleti e famiglie — Lorenzo Baldassarri',
-    description: 'Preparazione mentale per atleti di ogni livello e per i genitori che li accompagnano. Lorenzo Baldassarri, psicologo dello sport a Montecatini Terme e online.',
-    eyebrow: 'Psicologo dello sport',
-    h1: 'La testa è parte del gesto.',
-    lead: 'Per atleti di ogni livello e per i genitori che li accompagnano. Dal settore giovanile al professionismo.',
-    alleniamo: [
-      { piano: 'pensiero', titolo: 'Concentrazione', testo: 'Restare sul compito quando tutto spinge a distrarsi.' },
-      { piano: 'emozione', titolo: 'Paura di sbagliare', testo: "Trasformare l'errore in informazione, non in freno." },
-      { piano: 'corpo', titolo: 'Scioltezza', testo: 'Sciogliere la tensione che irrigidisce il gesto.' },
-      { piano: 'fisiologia', titolo: 'Recupero', testo: 'Respiro e battito al servizio della prestazione.' },
-    ],
-    formati: ['Percorso individuale', 'Valutazione di testa, emozioni, corpo e respiro', 'Incontri per genitori'],
-    prove: [
-      { dato: '20+', testo: 'anni nel calcio, da giocatore e allenatore di Scuola Calcio' },
-      { dato: '2013–16', testo: 'responsabile area mental in Formula Medicine' },
-      { dato: 'F.I.R.', testo: "psicologi referenti dell'academy toscana di rugby" },
-    ],
-    nota: 'Con i minorenni lavoro sempre con il consenso dei genitori, e li coinvolgo nel percorso.',
-    tema: 'carta',
-  },
   'squadre-e-societa': {
     id: 'squadre',
     title: 'Psicologo per squadre e società sportive — Lorenzo Baldassarri',
@@ -176,4 +219,8 @@ export const paginePorta = {
   },
 };
 
-export const ctaPerPorta = Object.fromEntries(porte.map((p) => [p.id, p.cta]));
+export const ctaPerPorta = {
+  ...Object.fromEntries(porte.map((p) => [p.id, p.cta])),
+  antistress: { label: 'Prenota la prima visita', href: '/contatti?per=antistress' },
+  emdr: { label: 'Prenota il primo colloquio', href: '/contatti?per=emdr' },
+};

@@ -4,6 +4,9 @@ import Banda from '../components/Banda.astro';
 import { contatti } from '../data/sito.js';
 import FotoGuida from '../components/FotoGuida.astro';
 import Credenziali from '../components/Credenziali.astro';
+import Eljos from '../components/Eljos.astro';
+import Persone from '../components/Persone.astro';
+import '../styles/servizio.css';
 
 const formazione = [
   { t: 'Laurea in Psicologia clinica e di comunità', e: 'Università degli Studi di Firenze' },
@@ -11,22 +14,24 @@ const formazione = [
   { t: 'Specializzazione in psicoterapia funzionale-corporea', e: 'SEF · 2010–2014' },
   { t: 'Master in Psicologia e coaching dello sport', e: 'CISSPAT, Padova' },
   { t: 'Master in Psicologia giuridica e forense', e: 'Centro Formazione MeMe, Firenze' },
+  { t: 'Metodologia Funzionale Antistress®', e: 'Specializzazione nel trattamento dello stress cronico' },
+  { t: 'EMDR', e: 'Terapeuta riconosciuto, Associazione EMDR Italia' },
 ];
 const ruoli = [
   { q: '2011 →', t: 'Psicologo-psicoterapeuta, studio privato', e: 'Montecatini Terme' },
   { q: '2013–2016', t: 'Psicologo dello sport, responsabile area mental', e: 'Formula Medicine, Viareggio' },
   { q: '2017 →', t: 'Docente', e: 'Università degli Studi di Parma' },
-  { q: '2017 →', t: 'Co-fondatore', e: 'Gruppo Eljos – Equipe di Psicologia Funzionale' },
+  { q: '2017 →', t: 'Co-fondatore', e: 'Eljos – Équipe di Psicologia Funzionale' },
   { q: '2021 →', t: 'Co-founder e creatore del metodo', e: 'MindUP Enhancement Psychology® · Psicologia del Potenziamento®' },
 ];
 ---
-<Base title="Chi sono — Lorenzo Baldassarri, psicologo e psicoterapeuta" description="Dalla Scuola Calcio alla Formula 1: la storia, la formazione e gli incarichi del Dott. Lorenzo Baldassarri, psicologo-psicoterapeuta e psicologo dello sport." path="/chi-sono">
+<Base title="Chi sono — Lorenzo Baldassarri, psicologo e psicoterapeuta" description="La storia, la formazione, gli incarichi e l'équipe del Dott. Lorenzo Baldassarri: psicologo-psicoterapeuta Funzionale, psicologo dello sport, terapeuta EMDR a Montecatini Terme." path="/chi-sono">
   <section class="sezione page-hero" data-theme="carta">
     <div class="wrap hero-chi">
       <div>
-        <p class="eyebrow" data-reveal>Dott. Lorenzo Baldassarri · Psicologo esperto di performance</p>
-        <h1 data-reveal style="--d:.08s">Prima il campo. Poi la pista.</h1>
-        <p class="lead" data-reveal style="--d:.16s">Ho giocato a calcio per oltre vent'anni. Poi ho allenato bambini. Poi sono entrato nel paddock della Formula 1. Ho sempre fatto la stessa cosa: aiutare le persone a rendere sotto pressione, senza perdersi.</p>
+        <p class="eyebrow" data-reveal>Dott. Lorenzo Baldassarri · Psicologo e psicoterapeuta</p>
+        <h1 data-reveal style="--d:.08s">Lo studio, il campo, la pista.</h1>
+        <p class="lead" data-reveal style="--d:.16s">Sono psicologo e psicoterapeuta. Dal 2011 ricevo nel mio studio di Montecatini Terme. Ho giocato a calcio per oltre vent’anni, ho allenato bambini, ho lavorato nel paddock della Formula 1. Ho sempre fatto la stessa cosa: aiutare le persone a stare bene e a dare il meglio, senza perdersi.</p>
         <div data-reveal style="--d:.24s;margin-top:1.5rem"><Credenziali /></div>
       </div>
       <div class="ritratto-box" data-reveal>
@@ -55,11 +60,23 @@ const ruoli = [
     </div>
   </section>
 
+  <section class="sezione" id="equipe" data-theme="carta">
+    <div class="wrap">
+      <div class="sezione-head">
+        <p class="eyebrow" data-reveal>L’équipe</p>
+        <h2 data-reveal>Non lavoro da solo.</h2>
+        <p class="lead" data-reveal>Faccio parte di Eljos, un gruppo di psicologi che lavora con la Psicologia Funzionale. Ci confrontiamo sui casi e sui metodi, e alcuni percorsi li seguiamo insieme.</p>
+        <div data-reveal><Eljos /></div>
+      </div>
+      <Persone />
+    </div>
+  </section>
+
   <section class="sezione" data-theme="cruscotto">
     <div class="wrap omonimo">
       <p class="eyebrow" data-reveal>Una precisazione</p>
       <p class="h2" data-reveal>Sì, c'è un pilota con il mio nome. No, non sono io.<br /><span class="accento">Ma con i piloti ci lavoro.</span></p>
-      <p class="mono muted legale" style="margin-top:2.5rem">Ordine degli Psicologi della Toscana n. {contatti.albo} · Psicologi referenti dell'academy toscana della Federazione Italiana Rugby (con CISSPAT LAB)</p>
+      <p class="mono muted legale" style="margin-top:2.5rem">Ordine degli Psicologi della Toscana n. {contatti.albo} · Docente all'Università degli Studi di Parma · Psicologi referenti dell'academy toscana della Federazione Italiana Rugby (con CISSPAT LAB)</p>
     </div>
   </section>
 
@@ -68,7 +85,7 @@ const ruoli = [
 
 <style>
   .hero-chi { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: end; }
-  .page-hero h1 { max-width: 12ch; margin-top: 1.5rem; }
+  .page-hero h1 { max-width: 13ch; margin-top: 1.5rem; }
   .page-hero .lead { max-width: 44ch; }
   .ritratto-box { display: grid; gap: .75rem; max-width: 380px; }
   .didascalia { font-size: .7rem; letter-spacing: .1em; color: var(--fg-2); text-transform: uppercase; }
@@ -78,6 +95,8 @@ const ruoli = [
   .righe li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
   .righe .mono { font-size: .75rem; color: var(--fg-2); padding-top: .2rem; }
   .righe strong { font-family: var(--f-display); font-weight: 600; letter-spacing: -0.01em; }
+  #equipe :global(.srv-persone) { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 820px) { #equipe :global(.srv-persone) { grid-template-columns: 1fr; } }
   .omonimo { display: grid; gap: 1.5rem; }
   .omonimo .h2 { max-width: 20ch; font-family: var(--f-display); font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; }
   .accento { color: var(--segnale); }

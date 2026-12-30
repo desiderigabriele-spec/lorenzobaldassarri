@@ -1,65 +1,154 @@
 ---
 import Base from '../layouts/Base.astro';
 import Banda from '../components/Banda.astro';
-import Battito from '../components/Battito.astro';
-import { piani } from '../data/sito.js';
+import PercheFunziona from '../components/PercheFunziona.astro';
+import { piani, servizi } from '../data/sito.js';
+import '../styles/servizio.css';
+
+// Il Diagramma Funzionale: la persona come un cerchio di funzioni su quattro piani (Psicologia Funzionale).
+// Per ogni funzione: nome e quanto cambia sotto stress (esempio illustrativo: >1 si gonfia, <1 si spegne).
+const diagramma = [
+  { id: 'pensiero', da: 180, tecnico: 'Piano cognitivo-simbolico', frase: 'Quello che pensi, immagini e ricordi.',
+    funzioni: [['Controllo', 1.45], ['Razionalità', 1.3], ['Consapevolezza', 0.7], ['Immaginazione', 0.65], ['Fantasie', 0.7], ['Ricordi', 1.2], ['Simboli', 0.8], ['Senso del tempo', 1.25]] },
+  { id: 'emozione', da: 270, tecnico: 'Piano emotivo', frase: 'Quello che provi.',
+    funzioni: [['Aggressività', 1.1], ['Paura', 1.5], ['Rabbia', 1.35], ['Tenerezza', 0.6], ['Gioia', 0.55], ['Serenità', 0.5], ['Umorismo', 0.6]] },
+  { id: 'corpo', da: 0, tecnico: 'Piano muscolare e posturale', frase: 'Come ti muovi e come stai nel corpo.',
+    funzioni: [['Posture', 1.2], ['Mobilità', 0.6], ['Movimenti', 0.7], ['Atteggiamenti', 1], ['Forza', 0.8], ['Durezza e morbidezza', 1.4], ['Forma del corpo', 1]] },
+  { id: 'fisiologia', da: 90, tecnico: 'Piano fisiologico', frase: 'Quello che il corpo fa da solo.',
+    funzioni: [['Respiro', 0.55], ['Ormoni', 1.3], ['Tono di voce', 0.8], ['Sistema nervoso autonomo', 1.45], ['Tono muscolare', 1.4], ['Sistema immunitario', 0.65], ['Sensazioni', 0.6], ['Soglie percettive', 0.75]] },
+].map((q) => ({ ...q, ...piani.find((p) => p.id === q.id) }));
+
+// posizioni delle "bolle" dentro ogni quadrante: un anello esterno e uno interno
+const C = 170, R = 150;
+const polare = (r, gradi) => [C + r * Math.cos((gradi * Math.PI) / 180), C + r * Math.sin((gradi * Math.PI) / 180)];
+const spicchio = (da) => { const [x1, y1] = polare(R, da); const [x2, y2] = polare(R, da + 90); return `M${C} ${C} L${x1.toFixed(1)} ${y1.toFixed(1)} A${R} ${R} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)} Z`; };
+const bolle = (q) => {
+  const n = q.funzioni.length; const fuori = Math.min(5, n - 3); const dentro = n - fuori;
+  return q.funzioni.map(([nome, stress], i) => {
+    const esterno = i < fuori; const k = esterno ? i : i - fuori; const tot = esterno ? fuori : dentro;
+    const [x, y] = polare(esterno ? 116 : 62, q.da + 9 + ((k + 0.5) * 72) / tot);
+    return { nome, stress, x: x.toFixed(1), y: y.toFixed(1), r: esterno ? 17 : 13.5 };
+  });
+};
+const etichetta = (q) => polare(R + 26, q.da + 45);
+
+const alterazioni = [
+  { t: 'Una parte si stacca dalle altre', es: 'Dici “sto bene” ma hai lo stomaco chiuso.', d: 'La testa va da una parte, il corpo dall’altra. Non lavorano più insieme.' },
+  { t: 'Una parte prende troppo spazio', es: 'Pensi sempre. E non senti più niente.', d: 'Una funzione si gonfia e un’altra si spegne: troppo controllo, poca tenerezza.' },
+  { t: 'Una parte si blocca', es: 'Spalle tese anche in vacanza.', d: 'Resta sempre uguale, anche quando la situazione cambia. Non riesce più a muoversi.' },
+];
+const esperienze = ['Calma', 'Lasciar andare', 'Sentirsi sostenuti', 'Contatto', 'Forza calma', 'Vitalità', 'Allentare il controllo', 'Sentirsi solidi', 'Autonomia'];
 
 const fasi = [
-  { n: '01', t: 'Ascolto', d: 'Obiettivi, contesto, storia sportiva o professionale.' },
-  { n: '02', t: 'Valutazione', d: 'Guardiamo testa, emozioni, corpo e respiro. Dove serve, con strumenti che misurano: biofeedback, neurofeedback, pedane propriocettive.' },
-  { n: '03', t: 'Allenamento', d: 'Esercizi mirati per ogni parte, in seduta e sul campo.' },
-  { n: '04', t: 'Monitoraggio', d: 'Le misure rendono visibili i progressi: il percorso si aggiusta strada facendo.' },
+  { n: '01', t: 'Ascolto', d: 'Mi racconti cosa succede e cosa vorresti cambiare.' },
+  { n: '02', t: 'Valutazione', d: 'Guardiamo testa, emozioni, corpo e respiro. Dove serve, con strumenti che misurano: biofeedback e neurofeedback.' },
+  { n: '03', t: 'Lavoro', d: 'In seduta lavoriamo su ogni parte: con le parole, con il respiro, con il corpo.' },
+  { n: '04', t: 'Verifica', d: 'Ci fermiamo a guardare cosa è cambiato e aggiustiamo il percorso.' },
 ];
 // Le tre qualità di ogni funzione (Psicologia Funzionale, Rispoli): cosa si allena davvero
 const qualita = [
-  { n: '01', t: 'Gamma', d: 'Quanto spazio hai tra i due poli: dalla calma all’attivazione, dalla lentezza alla velocità. Più è ampia, più risorse hai.', piena: 'M0 40 C 25 2, 50 2, 75 40 S 125 78, 150 40 S 200 2, 225 40 S 275 78, 300 40', ridotta: 'M0 40 C 25 30, 50 30, 75 40 S 125 50, 150 40 S 200 30, 225 40 S 275 50, 300 40' },
-  { n: '02', t: 'Modularità', d: 'Saper passare da un polo all’altro, più volte. Senza, si resta bloccati sempre sullo stesso registro.', piena: 'M0 40 C 18 4, 37 4, 50 40 S 82 76, 100 40 S 137 4, 150 40 S 182 76, 200 40 S 237 4, 250 40 S 282 76, 300 40', ridotta: 'M0 40 C 40 8, 120 6, 170 10 S 260 14, 300 40' },
-  { n: '03', t: 'Mobilità', d: 'Quanto in fretta cambi marcia quando la situazione cambia, senza restare invischiato in quella di prima.', piena: 'M0 60 L 90 60 L 100 14 L 200 14 L 210 60 L 300 60', ridotta: 'M0 60 L 60 60 C 120 60, 140 14, 200 14 C 240 14, 260 60, 300 60' },
+  { n: '01', t: 'Gamma', d: 'Quanto spazio hai tra due estremi: dalla calma alla carica, dal piano al forte. Più è ampio, più risorse hai.', piena: 'M0 40 C 25 2, 50 2, 75 40 S 125 78, 150 40 S 200 2, 225 40 S 275 78, 300 40', ridotta: 'M0 40 C 25 30, 50 30, 75 40 S 125 50, 150 40 S 200 30, 225 40 S 275 50, 300 40' },
+  { n: '02', t: 'Modularità', d: 'Saper passare da un estremo all’altro, più volte. Senza, resti bloccato sempre sulla stessa nota.', piena: 'M0 40 C 18 4, 37 4, 50 40 S 82 76, 100 40 S 137 4, 150 40 S 182 76, 200 40 S 237 4, 250 40 S 282 76, 300 40', ridotta: 'M0 40 C 40 8, 120 6, 170 10 S 260 14, 300 40' },
+  { n: '03', t: 'Mobilità', d: 'Quanto in fretta cambi marcia quando la situazione cambia, senza restare attaccato a quella di prima.', piena: 'M0 60 L 90 60 L 100 14 L 200 14 L 210 60 L 300 60', ridotta: 'M0 60 L 60 60 C 120 60, 140 14, 200 14 C 240 14, 260 60, 300 60' },
 ];
 
+
+const applicazioni = {
+  psicoterapia: 'In terapia: per chi vive un malessere e vuole stare meglio.',
+  antistress: 'Sul corpo: un trattamento breve per stress e stanchezza cronici.',
+  sport: 'Nella prestazione: è la Psicologia del Potenziamento®, il metodo che ho creato.',
+  emdr: 'Sui ricordi difficili: uno strumento in più, dentro la psicoterapia.',
+};
 const fonti = [
+  { quando: 'Il modello', cosa: 'Psicologia Funzionale', d: 'Detta anche Neo-Funzionalismo. Sviluppata in Italia da Luciano Rispoli e dalla Scuola Europea di Psicoterapia Funzionale (SEF), dove mi sono specializzato.' },
   { quando: '2021', cosa: 'Scienza & Sport', d: '“La psicologia del potenziamento”: l’articolo che ne presenta i fondamenti. Con Andrea Giammaria, Elena Sgherri ed Erika Betti.' },
-  { quando: '2021', cosa: 'Academy Nazionali F.I.R.', d: 'Webinar “Emozioni nella performance”.' },
   { quando: '2025', cosa: 'KM2025 · Università di Siena', d: 'Invited talk all’Industry Day sul motorsport.' },
 ];
 ---
-<Base title="Il metodo: Psicologia del Potenziamento® — Lorenzo Baldassarri" description="Oltre l'empowerment cognitivo: un metodo che allena insieme testa, emozioni, corpo e respiro, con misure e controlli continui." path="/metodo" headerOn="cruscotto">
-  <section class="sezione page-hero" data-theme="cruscotto">
+<Base title="Il metodo: Psicologia Funzionale — Lorenzo Baldassarri" description="Come funziona e perché funziona il metodo del Dott. Lorenzo Baldassarri: la Psicologia Funzionale lavora su pensieri, emozioni, corpo e respiro insieme. Da qui nascono psicoterapia, trattamento antistress e Psicologia del Potenziamento®." path="/metodo">
+  <section class="sezione page-hero srv-hero" data-theme="carta">
     <div class="wrap">
-      <p class="eyebrow" data-reveal>Psicologia del Potenziamento®</p>
-      <h1 data-reveal style="--d:.08s">Oltre il pensiero positivo.</h1>
-      <p class="lead" data-reveal style="--d:.16s">Un metodo nato nel motorsport: allena insieme testa, emozioni, corpo e respiro. Con misure, non con slogan.</p>
-      <p class="mono firma-metodo" data-reveal style="--d:.2s">Creato dal Dott. Lorenzo Baldassarri · sviluppato con MindUP Enhancement Psychology®</p>
-      <Battito tono="cruscotto" />
+      <p class="eyebrow" data-reveal>Il metodo · Psicologia Funzionale</p>
+      <h1 data-reveal style="--d:.08s">Mente e corpo sono una cosa sola.</h1>
+      <p class="lead" data-reveal style="--d:.16s">Lavoro con la Psicologia Funzionale: un modello che guarda la persona intera. Da qui nascono la mia psicoterapia, il trattamento antistress e la Psicologia del Potenziamento®.</p>
+      <div class="srv-azioni" data-reveal style="--d:.24s">
+        <a class="btn btn-primario" href="#diagramma">Come funziona <span class="freccia" aria-hidden="true">↓</span></a>
+        <a class="btn btn-secondario" href="#perche">Perché funziona</a>
+      </div>
     </div>
   </section>
 
-  <section class="sezione" data-theme="cruscotto">
+  <!-- 1 · Come sei fatto: il Diagramma Funzionale -->
+  <section class="sezione" id="diagramma" data-theme="carta">
     <div class="wrap">
       <div class="sezione-head">
-        <p class="eyebrow" data-reveal>La tesi</p>
-        <h2 data-reveal>Cambiare i pensieri non basta.</h2>
-        <p class="lead" data-reveal>Capire cosa ti succede è importante. Ma sotto pressione si muovono quattro parti di te insieme: se ne alleni una sola, le altre tre ti riportano indietro.</p>
+        <p class="eyebrow" data-reveal>Come sei fatto</p>
+        <h2 data-reveal>Sei un cerchio, non una piramide.</h2>
+        <p class="lead" data-reveal>Dentro di te ci sono quattro parti. Nessuna comanda sulle altre: lavorano insieme, come in un cerchio. Tocca una parte per vedere cosa contiene.</p>
       </div>
-      <ul class="piani" role="list">
-        {piani.map((p, i) => (
-          <li class="piano" data-reveal style={`--d:${i * 0.07}s`}>
-            <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" /><circle cx="50" cy="50" r="44" class="arco" style={`stroke-dashoffset:${0.75 - i * 0.15}`} pathLength="1" /></svg>
-            <span class="mono piano-n">0{i + 1} · {p.piano}</span>
-            <h3>{p.nome}</h3>
-            <p class="muted">{p.esempio}</p>
+      <div class="df" data-df data-stato="bene">
+        <figure class="df-figura" data-reveal>
+          <svg class="df-svg" viewBox="-70 -40 480 420" role="group" aria-label="Diagramma Funzionale: un cerchio diviso in quattro parti, ognuna con le sue funzioni.">
+            {diagramma.map((q) => (
+              <g class={`df-quadrante p-${q.id}`} data-df-quadrante={q.id} role="button" tabindex="0" aria-label={`${q.nome}: ${q.frase}`}>
+                <path class="df-spicchio" d={spicchio(q.da)} />
+                {bolle(q).map((b) => <circle class="df-bolla" cx={b.x} cy={b.y} r={b.r} style={`--s:${b.stress}`} />)}
+                <text class="df-nome" x={etichetta(q)[0].toFixed(1)} y={etichetta(q)[1].toFixed(1)} text-anchor={q.da === 0 || q.da === 270 ? 'start' : 'end'} dominant-baseline="middle">{q.nome}</text>
+              </g>
+            ))}
+            <line class="df-croce" x1={C - R} y1={C} x2={C + R} y2={C} /><line class="df-croce" x1={C} y1={C - R} x2={C} y2={C + R} />
+            <circle class="df-bordo" cx={C} cy={C} r={R} />
+          </svg>
+          <div class="df-stato" role="group" aria-label="Come cambia il cerchio">
+            <button type="button" data-df-stato="bene" aria-pressed="true">Quando stai bene</button>
+            <button type="button" data-df-stato="stress" aria-pressed="false">Sotto stress</button>
+          </div>
+          <figcaption data-df-didascalia aria-live="polite">Ogni pallino è una funzione. Quando stai bene sono tutte presenti, in equilibrio.</figcaption>
+        </figure>
+        <div class="df-pannelli">
+          {diagramma.map((q, i) => (
+            <article class={`df-pannello scheda p-${q.id} ${i === 0 ? 'attivo' : ''}`} data-df-pannello={q.id}>
+              <span class="punto">{q.tecnico}</span>
+              <h3>{q.nome}</h3>
+              <p class="muted">{q.frase}</p>
+              <ul class="df-funzioni" role="list">
+                {q.funzioni.map(([nome]) => <li>{nome}</li>)}
+              </ul>
+            </article>
+          ))}
+          <p class="df-fonte mono">Dal Diagramma Funzionale della Psicologia Funzionale. L’esempio “sotto stress” è illustrativo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · Cosa succede quando stai male -->
+  <section class="sezione" data-theme="carta">
+    <div class="wrap">
+      <div class="sezione-head">
+        <p class="eyebrow" data-reveal>Quando stai male</p>
+        <h2 data-reveal>Il cerchio perde l’equilibrio.</h2>
+        <p class="lead" data-reveal>Non si rompe una cosa sola. Succede una di queste tre cose, spesso senza che tu te ne accorga.</p>
+      </div>
+      <ul class="srv-schede tre" role="list">
+        {alterazioni.map((a, i) => (
+          <li class="scheda srv-scheda alterazione" data-reveal style={`--d:${i * 0.07}s`}>
+            <h3>{a.t}</h3>
+            <p class="alterazione-es">{a.es}</p>
+            <p class="muted">{a.d}</p>
           </li>
         ))}
       </ul>
     </div>
   </section>
 
+  <!-- 3 · Stare bene è potersi muovere -->
   <section class="sezione" data-theme="carta">
     <div class="wrap">
       <div class="sezione-head">
-        <p class="eyebrow" data-reveal>Le fondamenta</p>
-        <h2 data-reveal>Prima le fondamenta, poi il grattacielo.</h2>
-        <p class="lead" data-reveal>Non insegno solo tecniche per il momento critico: alleno i funzionamenti di fondo da cui nascono pensieri, emozioni e gesti. Di ogni funzione contano tre qualità.</p>
+        <p class="eyebrow" data-reveal>Stare bene</p>
+        <h2 data-reveal>Stare bene è potersi muovere.</h2>
+        <p class="lead" data-reveal>Non vuol dire stare sempre “nel mezzo”. Vuol dire poter andare dall’allarme alla calma, dalla forza alla morbidezza, e tornare indietro. Di ogni funzione contano tre qualità.</p>
       </div>
       <ul class="qualita" role="list">
         {qualita.map((q, i) => (
@@ -68,7 +157,7 @@ const fonti = [
               <path class="onda-ridotta" d={q.ridotta} />
               <path class="onda-piena" d={q.piena} pathLength="1" />
             </svg>
-            <p class="onda-legenda mono"><span class="pieno">allenata</span><span class="ridotto">limitata</span></p>
+            <p class="onda-legenda mono"><span class="pieno">libera</span><span class="ridotto">limitata</span></p>
             <span class="mono piano-n">{q.n}</span>
             <h3>{q.t}</h3>
             <p class="muted">{q.d}</p>
@@ -82,9 +171,9 @@ const fonti = [
     <div class="wrap duo esempio">
       <div>
         <p class="eyebrow" data-reveal>Un esempio dalla pista</p>
-        <h2 data-reveal>Safety car: cambiare marcia in un attimo.</h2>
-        <p class="lead" style="margin-top:1.25rem" data-reveal>Primo, in fuga: basta un’attenzione morbida, che non spreca energia. Entra la safety car, il gruppo si ricompatta: serve subito la concentrazione massima.</p>
-        <p class="muted" style="margin-top:1rem;max-width:44ch" data-reveal>Non è una tecnica da ricordare sotto stress: è una funzione allenata, che risponde da sola. Lo stesso vale per un leader che passa dal guidare all’ascoltare.</p>
+        <h2 data-reveal>Cambiare marcia in un attimo.</h2>
+        <p class="lead" style="margin-top:1.25rem" data-reveal>Un pilota è primo, da solo: gli basta un’attenzione morbida, che non spreca energia. Entra la safety car, il gruppo si ricompatta: serve subito la concentrazione massima.</p>
+        <p class="muted" style="margin-top:1rem;max-width:44ch" data-reveal>Non è una tecnica da ricordare sotto stress: è una funzione allenata, che risponde da sola. Vale lo stesso per chi parla in pubblico, per un genitore, per chi guida un’azienda.</p>
       </div>
       <figure class="grafico" data-reveal>
         <svg viewBox="0 0 520 280" role="img" aria-label="Andamento della concentrazione di un pilota: rilassamento, attenzione morbida al primo posto in solitaria, poi concentrazione massimale con la safety car e dopo la ripartenza.">
@@ -103,11 +192,40 @@ const fonti = [
     </div>
   </section>
 
+  <!-- 4 · Le esperienze di base -->
+  <section class="sezione" data-theme="carta">
+    <div class="wrap srv-duo">
+      <div>
+        <p class="eyebrow" data-reveal>Su cosa lavoriamo</p>
+        <h2 data-reveal>Capacità che hai già, da ritrovare.</h2>
+        <p class="lead" data-reveal>Da piccoli impariamo alcune esperienze di base: ci servono per tutta la vita. Se una si è inceppata, si può ricostruire. A ogni età.</p>
+      </div>
+      <div>
+        <ul class="esperienze" role="list">
+          {esperienze.map((e, i) => <li data-reveal style={`--d:${i * 0.04}s`}>{e}</li>)}
+        </ul>
+        <p class="muted" style="margin-top:1.25rem;max-width:52ch" data-reveal>In Psicologia Funzionale si chiamano <strong>Esperienze di Base del Sé</strong>. In seduta non se ne parla soltanto: si rivivono, con il corpo, finché tornano tue.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · Perché funziona -->
+  <section class="sezione" id="perche" data-theme="carta">
+    <div class="wrap">
+      <div class="sezione-head">
+        <p class="eyebrow" data-reveal>Perché funziona</p>
+        <h2 data-reveal>Quattro ragioni, in parole semplici.</h2>
+      </div>
+      <PercheFunziona />
+    </div>
+  </section>
+
+  <!-- 6 · Le fasi -->
   <section class="sezione" data-theme="carta">
     <div class="wrap">
       <div class="sezione-head">
-        <p class="eyebrow" data-reveal>Le fasi</p>
-        <h2 data-reveal>Misurare, allenare, verificare.</h2>
+        <p class="eyebrow" data-reveal>Come si lavora</p>
+        <h2 data-reveal>Ascoltare, capire, lavorare, verificare.</h2>
       </div>
       <ol class="fasi" role="list">
         {fasi.map((f, i) => (
@@ -121,13 +239,34 @@ const fonti = [
     </div>
   </section>
 
+  <!-- 7 · Un metodo, quattro servizi -->
+  <section class="sezione" data-theme="carta">
+    <div class="wrap">
+      <div class="sezione-head">
+        <p class="eyebrow" data-reveal>In pratica</p>
+        <h2 data-reveal>Un metodo, quattro servizi.</h2>
+      </div>
+      <ul class="srv-schede" role="list">
+        {servizi.map((s, i) => (
+          <li data-reveal style={`--d:${i * 0.07}s`}>
+            <a class={`scheda srv-scheda p-${s.piano}`} href={s.href} style="height:100%">
+              <span class="punto">{s.breve}</span>
+              <h3>{s.nome}</h3>
+              <p class="muted">{applicazioni[s.id]}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
   <section class="sezione" data-theme="carta">
     <div class="wrap duo">
       <div>
         <p class="eyebrow" data-reveal>Da dove viene</p>
-        <h2 data-reveal>Dalla pista, al mondo.</h2>
-        <p class="lead" style="margin-top:1.5rem" data-reveal>Il protocollo nasce tra il 2013 e il 2016 in Formula Medicine, dalla tesi di specializzazione “Protocollo Funzionale per lo Sportivo”. Oggi lo sviluppo con il Gruppo Eljos e MindUP.</p>
-        <p class="muted" style="margin-top:1.25rem;max-width:44ch" data-reveal>Base teorica: la Psicologia Funzionale (Neo-Funzionalismo). Ideato da Lorenzo e messo a punto con i colleghi del Gruppo Eljos, dal 2014 è applicato con piloti, tennisti, velisti, calciatori e tiratori.</p>
+        <h2 data-reveal>Dallo studio alla pista, e ritorno.</h2>
+        <p class="lead" style="margin-top:1.5rem" data-reveal>Uso la Psicologia Funzionale in studio dal 2011. Tra il 2013 e il 2016, in Formula Medicine, l’ho portata nello sport di alto livello: da lì è nata la Psicologia del Potenziamento®.</p>
+        <p class="muted" style="margin-top:1.25rem;max-width:44ch" data-reveal>Oggi la sviluppo con i colleghi di Eljos, l’équipe di Psicologia Funzionale, e con MindUP.</p>
       </div>
       <ul class="fonti" role="list">
         {fonti.map((f) => (
@@ -143,6 +282,34 @@ const fonti = [
 
   <Banda />
 </Base>
+
+<script>
+  // Diagramma Funzionale: scegli una parte, e confronta "quando stai bene" con "sotto stress"
+  const df = document.querySelector('[data-df]');
+  if (df) {
+    const quadranti = [...df.querySelectorAll('[data-df-quadrante]')];
+    const pannelli = [...df.querySelectorAll('[data-df-pannello]')];
+    const didascalia = df.querySelector('[data-df-didascalia]');
+    const scegli = (id) => {
+      quadranti.forEach((q) => q.classList.toggle('attivo', q.dataset.dfQuadrante === id));
+      pannelli.forEach((p) => p.classList.toggle('attivo', p.dataset.dfPannello === id));
+    };
+    quadranti.forEach((q) => {
+      q.addEventListener('click', () => scegli(q.dataset.dfQuadrante));
+      q.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); scegli(q.dataset.dfQuadrante); } });
+    });
+    scegli(quadranti[0].dataset.dfQuadrante);
+    const testi = {
+      bene: 'Ogni pallino è una funzione. Quando stai bene sono tutte presenti, in equilibrio.',
+      stress: 'Sotto stress alcune funzioni si gonfiano (controllo, paura, tensione) e altre si spengono (gioia, respiro, sensazioni).',
+    };
+    df.querySelectorAll('[data-df-stato]').forEach((b) => b.addEventListener('click', () => {
+      df.dataset.stato = b.dataset.dfStato;
+      df.querySelectorAll('[data-df-stato]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      didascalia.textContent = testi[b.dataset.dfStato];
+    }));
+  }
+</script>
 
 <style>
   .firma-metodo { margin-top: 1rem; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--segnale); }
@@ -198,4 +365,40 @@ const fonti = [
   @media (max-width: 820px) { .piani, .fasi, .duo { grid-template-columns: 1fr; } }
   @media (min-width: 1024px) and (max-height: 960px) { .piani .muted { font-size: .9rem; } .sezione-head { margin-bottom: 1rem; gap: .5rem; } }
   @media (min-width: 1024px) { .piano { padding: clamp(1rem, 2.2vh, 1.5rem); gap: .5rem; } .piano svg { width: 48px; height: 48px; margin-bottom: 0; } }
+
+  /* Diagramma Funzionale */
+  .df { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
+  .df-figura { margin: 0; display: grid; gap: 1rem; justify-items: center; }
+  .df-svg { width: 100%; max-width: 36rem; height: auto; overflow: visible; }
+  .df-quadrante { cursor: pointer; outline: none; }
+  .df-spicchio { fill: color-mix(in srgb, var(--tocco) 9%, #fff); stroke: none; transition: fill .4s var(--respiro); }
+  .df-quadrante:hover .df-spicchio, .df-quadrante:focus-visible .df-spicchio { fill: color-mix(in srgb, var(--tocco) 18%, #fff); }
+  .df-quadrante.attivo .df-spicchio { fill: color-mix(in srgb, var(--tocco) 26%, #fff); }
+  .df-bolla { fill: #fff; stroke: var(--tocco); stroke-width: 2; transform-box: fill-box; transform-origin: center; transition: transform 1s var(--respiro), fill .6s var(--respiro); }
+  .df-quadrante.attivo .df-bolla { fill: color-mix(in srgb, var(--tocco) 30%, #fff); }
+  .df[data-stato="stress"] .df-bolla { transform: scale(var(--s)); }
+  .df-nome { font-family: var(--f-display); font-weight: 700; font-size: 17px; letter-spacing: -0.02em; fill: color-mix(in srgb, var(--tocco) 75%, var(--inchiostro)); }
+  .df-croce { stroke: var(--carta); stroke-width: 4; pointer-events: none; }
+  .df-bordo { fill: none; stroke: var(--inchiostro); stroke-width: 1.5; opacity: .5; pointer-events: none; }
+  .df-stato { display: inline-flex; padding: .25rem; border-radius: 999px; background: var(--carta-2); }
+  .df-stato button { border: 0; background: none; font: inherit; font-family: var(--f-display); font-weight: 600; font-size: .92rem; padding: .5rem 1rem; border-radius: 999px; cursor: pointer; color: var(--grafite); transition: background-color .3s, color .3s; }
+  .df-stato button[aria-pressed="true"] { background: var(--inchiostro); color: #fff; }
+  .df-figura figcaption { text-align: center; max-width: 40ch; color: var(--fg-2); font-size: .95rem; line-height: 1.45; min-height: 2.9em; }
+  .df-pannelli { display: grid; gap: .75rem; }
+  .df-pannello { display: grid; gap: .6rem; }
+  :global(.js) .df-pannello:not(.attivo) { display: none; }
+  .df-pannello h3 { font-size: clamp(1.8rem, 1.3rem + 2vw, 2.8rem); letter-spacing: -0.04em; line-height: 1; color: color-mix(in srgb, var(--tocco) 80%, var(--inchiostro)); }
+  .df-funzioni { display: flex; flex-wrap: wrap; gap: .45rem; margin: .5rem 0 0; padding: 0; list-style: none; }
+  .df-funzioni li { padding: .4rem .8rem; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--tocco) 40%, transparent); background: color-mix(in srgb, var(--tocco) 7%, #fff); font-family: var(--f-display); font-weight: 600; font-size: .92rem; letter-spacing: -0.01em; }
+  .df-fonte { font-size: .66rem; letter-spacing: .06em; color: var(--fg-2); }
+  .alterazione-es { font-family: var(--f-display); font-weight: 600; font-size: 1.05rem; letter-spacing: -0.01em; color: var(--terracotta); line-height: 1.3; }
+  .esperienze { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+  .esperienze li { padding: .6rem 1.05rem; border-radius: 999px; background: #fff; border: 1px solid var(--linea); font-family: var(--f-display); font-weight: 600; font-size: 1.02rem; letter-spacing: -0.01em; }
+  @media (max-width: 860px) {
+    .df { grid-template-columns: 1fr; gap: 1.25rem; }
+    .df-svg { max-width: 22rem; }
+    .df-nome { font-size: 19px; }
+    .esperienze li { font-size: .95rem; padding: .5rem .9rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .df-bolla { transition: none; } }
 </style>

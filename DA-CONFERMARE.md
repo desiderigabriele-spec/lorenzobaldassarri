@@ -2,10 +2,30 @@
 
 Tutti i valori tra `[ ]` nel sito, più le scelte che richiedono l'ok di Lorenzo.
 
+## Nuova struttura secondo le direttive di Lorenzo (sito vetrina, 4 servizi)
+
+Fatto: home in quattro capitoli (chi sono, cosa faccio, come funziona il metodo, perché funziona), una pagina per ogni servizio
+(`/psicoterapia`, `/antistress`, `/psicologo-dello-sport`, `/emdr`), pagina Metodo sul Diagramma Funzionale, équipe Eljos, contatti con modulo ed email.
+
+Da chiedere a Lorenzo:
+- [ ] **Telefono e WhatsApp**: Lorenzo è indeciso se pubblicare il 346 856 4025. Oggi sono visibili (footer, Contatti, chat). Per toglierli basta `mostraTelefono: false` in `src/data/sito.js`: restano modulo ed email
+- [ ] **Logo Eljos**: non ho il file. Oggi c'è il nome scritto in caratteri. Mettere il logo in `public/logo/` e scrivere il percorso in `eljos.logo` (`src/data/sito.js`)
+- [ ] **Colleghi**: una riga di presentazione e una foto per dr.ssa Erika Betti, dr.ssa Elena Sgherri e dr. Thomas Torre (oggi iniziali e ruolo generico "Équipe Eljos"). Confermare che Andrea Giammaria è il terzo collega dell'articolo su *Scienza & Sport*
+- [ ] **Antistress, numero di incontri**: nei documenti ci sono tre versioni (8–12, 10–12, 13–15). Ho pubblicato l'ultima: prima visita di 60 minuti, poi in media 13–15 incontri da 60–90 minuti. Confermare
+- [ ] **Antistress, dove si svolge**: ho scritto che si fa in studio, con alcuni esercizi di respiro a casa. Confermare
+- [ ] **Antistress, massaggio profondo**: la pagina lo cita come parte del lavoro sulle tensioni (dai documenti MFA). Confermare che Lorenzo vuole scriverlo così
+- [ ] **EMDR**: confermare la dicitura "terapeuta EMDR riconosciuto, nell'elenco nazionale dell'Associazione EMDR Italia" e il livello (es. Practitioner). I testi della pagina li ho scritti io: farli rileggere a Lorenzo
+- [ ] **Link a MindUP**: su richiesta di Lorenzo la pagina Sport rimanda al sito di MindUP (si apre in una nuova scheda). È l'unico link verso un altro sito
+- [ ] **Pagine Instagram e Facebook** per l'antistress: quando esistono, aggiungere i link nella pagina `/antistress` e nel footer
+- [ ] **Scuola riconosciuta dal Ministero**: in "Perché funziona" scrivo che la Psicologia Funzionale è insegnata in una scuola di specializzazione riconosciuta dal Ministero (SEF). Confermare
+- [ ] **Diagramma Funzionale, esempio "sotto stress"**: quali funzioni si gonfiano e quali si spengono è un mio esempio illustrativo. Farlo vedere a Lorenzo
+- [ ] **Testi dei documenti**: i materiali SEF/Rispoli sono serviti solo per capire il metodo. Tutti i testi del sito sono riscritti con parole nostre; il test MSP non è riprodotto
+- [ ] **Promesse**: dai volantini non ho ripreso "curare", "altamente efficace", "eliminare lo stress", i riferimenti a malattie gravi né il confronto con altri trattamenti (pubblicità sanitaria, art. 36)
+
 ## Dati legali e di contatto (`src/data/sito.js`)
-- [ ] Numero di iscrizione all'Albo OPT (oggi `6292 [da confermare]`) e annotazione come psicoterapeuta
-- [ ] P.IVA, PEC, email, telefono
-- [ ] Indirizzo dello studio (Via dei Colombi, numero civico) e sedi attive
+- [x] Albo: Ordine degli Psicologi della Toscana n. 6292 (dai documenti di Lorenzo)
+- [x] P.IVA 01773960479, email lorenzo.balda@gmail.com, PEC lorenzo.baldassarri.858@psypec.it (dai documenti di Lorenzo): confermare che la PEC può stare nelle Note legali
+- [x] Indirizzo dello studio: Via dei Colombi 2, Montecatini Terme
 - [ ] Colloqui online: sì/no
 - [ ] Onorari da indicare (pagina Psicoterapia)
 

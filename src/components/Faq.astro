@@ -1,0 +1,22 @@
+---
+// Domande e risposte a fisarmonica, uguali in tutte le pagine dei servizi
+interface Props { voci: { q: string; a: string }[]; titolo?: string; occhiello?: string; testo?: string }
+const { voci, titolo = 'Le domande più comuni.', occhiello = 'Domande', testo = '' } = Astro.props;
+---
+<section class="sezione" data-theme="carta">
+  <div class="wrap srv-faq-grid">
+    <div class="sezione-head">
+      <p class="eyebrow" data-reveal>{occhiello}</p>
+      <h2 data-reveal>{titolo}</h2>
+      {testo && <p class="lead" data-reveal>{testo}</p>}
+    </div>
+    <div class="srv-faq">
+      {voci.map((f) => (
+        <details data-reveal>
+          <summary><span>{f.q}</span><span class="segno" aria-hidden="true"></span></summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

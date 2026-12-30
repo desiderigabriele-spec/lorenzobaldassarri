@@ -3,7 +3,7 @@ import '@fontsource-variable/sora';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
-import { contatti, porte, identita } from '../data/sito.js';
+import { contatti, servizi, eljos } from '../data/sito.js';
 import logoMono from '../assets/logo/lb-monogramma.svg?raw';
 import logoNome from '../assets/logo/lb-nome.svg?raw';
 import logoIntero from '../assets/logo/lb-logo.svg?raw';
@@ -51,7 +51,7 @@ const isCurrent = (href: string) => (current === href ? 'page' : undefined);
       <div class="intro-logo">
         <span class="intro-mono" set:html={logoMono} />
         <span class="intro-nome" set:html={logoNome} />
-        <span class="intro-ruolo">Psicologo esperto di performance</span>
+        <span class="intro-ruolo">Psicologo · Psicoterapeuta · Esperto di performance</span>
         <span class="intro-barra"><span></span></span>
       </div>
     </div>
@@ -88,19 +88,19 @@ const isCurrent = (href: string) => (current === href ? 'page' : undefined);
           </span>
         </a>
         <nav class="nav" aria-label="Principale">
-          <a href="/metodo" aria-current={isCurrent('/metodo')}>Metodo</a>
+          <a href="/chi-sono" aria-current={isCurrent('/chi-sono')}>Chi sono</a>
           <div class="nav-gruppo">
-            <button type="button" class="nav-apri" aria-expanded="false" aria-controls="nav-percorsi">Percorsi <span aria-hidden="true">▾</span></button>
+            <button type="button" class="nav-apri" aria-expanded="false" aria-controls="nav-percorsi">Servizi <span aria-hidden="true">▾</span></button>
             <div class="nav-menu" id="nav-percorsi">
-              {porte.map((p) => (
+              {servizi.map((p) => (
                 <a href={p.href} aria-current={isCurrent(p.href)}>
-                  <strong>{p.menu}</strong>
+                  <strong>{p.nome}</strong>
                   <span>{p.riga}</span>
                 </a>
               ))}
             </div>
           </div>
-          <a href="/chi-sono" aria-current={isCurrent('/chi-sono')}>Chi sono</a>
+          <a href="/metodo" aria-current={isCurrent('/metodo')}>Metodo</a>
           <a href="/contatti" aria-current={isCurrent('/contatti')}>Contatti</a>
         </nav>
         <a class="btn btn-primario btn-piccolo header-cta" href="/contatti" data-cta>Prenota il primo colloquio</a>
@@ -112,9 +112,9 @@ const isCurrent = (href: string) => (current === href ? 'page' : undefined);
 
     <div class="menu-mobile" id="menu-mobile" aria-label="Menu" inert>
       <ul role="list">
-        <li><a href="/metodo">Metodo</a></li>
-        {porte.map((p) => <li><a href={p.href}>{p.menu}</a></li>)}
         <li><a href="/chi-sono">Chi sono</a></li>
+        {servizi.map((p) => <li><a href={p.href}>{p.breve}</a></li>)}
+        <li><a href="/metodo">Metodo</a></li>
         <li><a href="/contatti">Contatti</a></li>
       </ul>
       <div>
@@ -132,20 +132,22 @@ const isCurrent = (href: string) => (current === href ? 'page' : undefined);
         <div class="footer-grid">
           <div>
             <a class="footer-logo" href="/" aria-label="Dott. Lorenzo Baldassarri: home" set:html={logoIntero} />
-            <p class="footer-claim">Sotto pressione, la mente si allena.</p>
+            <p class="footer-claim">Mente e corpo, insieme.</p>
+            <p class="footer-eljos">Parte di <strong>{eljos.nome}</strong> · {eljos.sotto}</p>
             <a class="btn btn-primario" href="/contatti" data-cta style="margin-top:2rem;background:var(--segnale);color:var(--cruscotto)">Prenota il primo colloquio</a>
           </div>
           <div>
-            <h2>Per chi lavoro</h2>
+            <h2>Servizi</h2>
             <ul role="list">
-              {porte.map((p) => <li><a href={p.href}>{p.menu}</a></li>)}
+              {servizi.map((p) => <li><a href={p.href}>{p.nome}</a></li>)}
             </ul>
           </div>
           <div>
             <h2>Studio</h2>
             <ul role="list">
-              <li><a href={`tel:${contatti.telefono.replace(/\s/g, '')}`}>{contatti.telefono}</a></li>
-              <li><a href={`https://wa.me/${contatti.whatsapp}`} target="_blank" rel="noopener">WhatsApp</a></li>
+              <li><a href={`mailto:${contatti.email}`}>{contatti.email}</a></li>
+              {contatti.mostraTelefono && <li><a href={`tel:${contatti.telefono.replace(/\s/g, '')}`}>{contatti.telefono}</a></li>}
+              {contatti.mostraTelefono && <li><a href={`https://wa.me/${contatti.whatsapp}`} target="_blank" rel="noopener">WhatsApp</a></li>}
               <li>{contatti.indirizzo}</li>
               <li>{contatti.citta}</li>
               <li>In studio e online</li>
@@ -163,7 +165,7 @@ const isCurrent = (href: string) => (current === href ? 'page' : undefined);
       </div>
     </footer>
 
-    <Chat />
+    {contatti.mostraTelefono && <Chat />}
 
     <script>
       import '../scripts/site.js';

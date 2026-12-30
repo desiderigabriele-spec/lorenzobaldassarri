@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { porte, contatti } from '../data/sito.js';
+import { servizi, contatti } from '../data/sito.js';
 ---
 <Base title="Contatti — Lorenzo Baldassarri, psicologo e psicoterapeuta" description="Prenota il primo colloquio con il Dott. Lorenzo Baldassarri. Studio a Montecatini Terme e colloqui online." path="/contatti">
   <section class="sezione page-hero" data-theme="carta">
@@ -8,22 +8,24 @@ import { porte, contatti } from '../data/sito.js';
       <div>
         <p class="eyebrow" data-reveal>Contatti</p>
         <h1 data-reveal style="--d:.08s">Parliamone.</h1>
-        <p class="lead" data-reveal style="--d:.16s">Scrivimi due righe. Ti rispondo entro un giorno lavorativo.</p>
+        <p class="lead" data-reveal style="--d:.16s">Scrivimi due righe con il modulo o per email. Ti rispondo io, entro un giorno lavorativo.</p>
         <dl class="dati" data-reveal style="--d:.24s">
           <div><dt class="mono">Studio</dt><dd>{contatti.indirizzo}<br />{contatti.citta}</dd></div>
-          <div><dt class="mono">Telefono</dt><dd><a href={`tel:${contatti.telefono.replace(/\s/g, '')}`}>{contatti.telefono}</a></dd></div>
-          <div><dt class="mono">WhatsApp</dt><dd><a href={`https://wa.me/${contatti.whatsapp}`} target="_blank" rel="noopener">Scrivimi su WhatsApp</a></dd></div>
-          <div><dt class="mono">Modalità</dt><dd>In studio e online</dd></div>
+          <div><dt class="mono">Email</dt><dd><a href={`mailto:${contatti.email}`}>{contatti.email}</a></dd></div>
+          {contatti.mostraTelefono && <div><dt class="mono">Telefono</dt><dd><a href={`tel:${contatti.telefono.replace(/\s/g, '')}`}>{contatti.telefono}</a></dd></div>}
+          {contatti.mostraTelefono && <div><dt class="mono">WhatsApp</dt><dd><a href={`https://wa.me/${contatti.whatsapp}`} target="_blank" rel="noopener">Scrivimi su WhatsApp</a></dd></div>}
+          <div><dt class="mono">Modalità</dt><dd>In studio a Montecatini Terme. I colloqui anche online.</dd></div>
         </dl>
       </div>
 
       <form class="modulo scheda" data-nascondi-cta novalidate data-reveal>
         <fieldset class="chi">
-          <legend class="mono">Sono…</legend>
+          <legend class="mono">Mi interessa…</legend>
           <div class="chip">
-            {porte.map((p) => (
-              <label><input type="radio" name="per" value={p.id} required /> <span>{p.sotto}</span></label>
+            {servizi.map((p) => (
+              <label><input type="radio" name="per" value={p.id} required /> <span>{p.breve}</span></label>
             ))}
+            <label><input type="radio" name="per" value="altro" required /> <span>Altro</span></label>
           </div>
         </fieldset>
         <label class="campo"><span class="mono">Nome</span><input name="nome" autocomplete="name" required /></label>
@@ -42,13 +44,16 @@ import { porte, contatti } from '../data/sito.js';
   const form = document.querySelector('.modulo');
   const esito = form.querySelector('.esito');
   // Preselezione dal percorso scelto (?per=… o porta salvata)
-  const per = new URLSearchParams(location.search).get('per') || (() => { try { return sessionStorage.getItem('lb-porta'); } catch { return null; } })();
+  // le vecchie "porte" dello sport (atleti, squadre, motorsport, aziende) portano tutte al servizio Sport
+  const versoServizio = { atleti: 'sport', squadre: 'sport', motorsport: 'sport', aziende: 'sport' };
+  let per = new URLSearchParams(location.search).get('per') || (() => { try { return sessionStorage.getItem('lb-porta'); } catch { return null; } })();
+  per = versoServizio[per] || per;
   if (per) { const r = form.querySelector(`input[value="${per}"]`); if (r) r.checked = true; }
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const vuoti = [];
-    if (!form.per.value) vuoti.push('chi sei');
+    if (!form.per.value) vuoti.push('cosa ti interessa');
     if (!form.nome.value.trim()) vuoti.push('il nome');
     if (!form.email.validity.valid || !form.email.value) vuoti.push("un'email valida");
     if (!form.privacy.checked) vuoti.push("la conferma dell'informativa");

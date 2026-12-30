@@ -1,9 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
-import { porte, piani, contatti, identita } from '../data/sito.js';
+import { servizi, piani, contatti } from '../data/sito.js';
 import { recensioni } from '../data/recensioni.js';
 import FotoGuida from '../components/FotoGuida.astro';
 import Credenziali from '../components/Credenziali.astro';
+import PercheFunziona from '../components/PercheFunziona.astro';
+import Eljos from '../components/Eljos.astro';
+import Persone from '../components/Persone.astro';
+import '../styles/servizio.css';
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -14,7 +18,7 @@ const jsonLd = {
       name: 'Lorenzo Baldassarri',
       honorificPrefix: 'Dott.',
       image: 'https://www.lorenzobaldassarri.it/img/lorenzo-studio.jpg',
-      jobTitle: ['Psicologo esperto di performance', 'Psicologo-Psicoterapeuta', 'Psicologo dello sport', 'Co-founder di MindUP Enhancement Psychology®'],
+      jobTitle: ['Psicologo-Psicoterapeuta', 'Psicologo esperto di performance', 'Psicologo dello sport', 'Terapeuta EMDR', 'Co-founder di MindUP Enhancement Psychology®'],
       worksFor: { '@type': 'Organization', name: 'MindUP Enhancement Psychology®', url: 'https://www.mindup.live/' },
       disambiguatingDescription: 'Psicologo e psicoterapeuta di Montecatini Terme; non il pilota motociclistico omonimo.',
       alumniOf: [
@@ -23,7 +27,7 @@ const jsonLd = {
       ],
       memberOf: { '@type': 'Organization', name: 'Ordine degli Psicologi della Toscana' },
       affiliation: { '@type': 'CollegeOrUniversity', name: 'Università degli Studi di Parma' },
-      knowsAbout: ['Psicologia del Potenziamento', 'Psicologia della performance', 'Psicologia dello sport', 'Psicoterapia funzionale', 'Mental training', 'Gestione dello stress', 'Ansia da prestazione'],
+      knowsAbout: ['Psicoterapia Funzionale', 'Psicologia Funzionale', 'Stress cronico', 'Metodologia Funzionale Antistress', 'Biofeedback', 'EMDR', 'Psicologia dello sport', 'Psicologia del Potenziamento', 'Ansia da prestazione'],
       sameAs: [
         'https://www.linkedin.com/in/lorenzo-baldassarri-70b39343/',
         'https://www.mindup.live/',
@@ -138,6 +142,7 @@ const faq = [
   { q: 'E se non mi trovo bene?', a: 'Me lo dici, senza problemi. Il primo colloquio serve anche a questo: capire se possiamo lavorare bene insieme.' },
   { q: 'Psicologo dello sport o mental coach?', a: "Lo psicologo dello sport è un professionista sanitario iscritto all'Albo, con formazione clinica. Il mental coach no: è un titolo non regolamentato." },
   { q: 'Lavori con i ragazzi?', a: 'Sì, sempre con il consenso dei genitori, che coinvolgo nel percorso. Nessun dato o immagine dei ragazzi viene reso pubblico.' },
+  { q: 'Il trattamento antistress è una psicoterapia?', a: 'No. È un percorso breve e mirato su stress e stanchezza cronici: si lavora sul corpo e sul sistema nervoso, con misure prima e dopo. Se serve altro, te lo dico.' },
   { q: 'Sport o psicoterapia: che differenza c’è?', a: 'Nello sport alleniamo le tue risorse per un obiettivo. La psicoterapia aiuta quando c’è una sofferenza. Se non sai quale ti serve, lo capiamo insieme al primo colloquio.' },
 ];
 
@@ -151,12 +156,12 @@ const media = [
 ---
 <Base
   title="Dott. Lorenzo Baldassarri – Psicologo, Psicoterapeuta e Psicologo dello sport a Montecatini Terme"
-  description="Psicologo e psicoterapeuta a Montecatini Terme e online. Quando ansia, stress o pressione ti bloccano, lavoriamo insieme su testa, emozioni, corpo e respiro. Per stare meglio e dare il meglio."
+  description="Psicologo e psicoterapeuta a Montecatini Terme. Psicoterapia Funzionale, trattamento dello stress cronico, psicologia dello sport ed EMDR: un metodo che lavora su testa, emozioni, corpo e respiro insieme."
   jsonLd={jsonLd}
 >
   <canvas class="tela-3d" aria-hidden="true"></canvas>
 
-  <!-- 1 · HERO: la persona -->
+  <!-- 1 · HERO: chi è -->
   <section class="sezione hero" data-theme="carta" aria-labelledby="hero-titolo">
     <div class="wrap hero-grid">
       <div class="hero-testo">
@@ -165,11 +170,12 @@ const media = [
         <p class="lead" data-reveal style="--d:.16s">Quando ansia, stress o pressione ti bloccano, lavoriamo insieme su testa, emozioni, corpo e respiro. Per stare meglio e dare il meglio.</p>
         <nav class="hero-strade" aria-label="Da dove vuoi partire" data-reveal style="--d:.2s">
           <a href="/psicoterapia"><span class="mono">Psicoterapia</span> Voglio stare meglio <span aria-hidden="true">→</span></a>
+          <a href="/antistress"><span class="mono">Antistress</span> Sono sempre stanco <span aria-hidden="true">→</span></a>
           <a href="/psicologo-dello-sport"><span class="mono">Sport e lavoro</span> Voglio dare il meglio <span aria-hidden="true">→</span></a>
         </nav>
         <div class="hero-cta" data-reveal style="--d:.24s">
           <a class="btn btn-primario" href="/contatti" data-cta>Prenota il primo colloquio</a>
-          <a class="btn btn-secondario solo-desk-flex" href="#riconosci">Come funziona <span class="freccia" aria-hidden="true">↓</span></a>
+          <a class="btn btn-secondario solo-desk-flex" href="#perche">Come funziona <span class="freccia" aria-hidden="true">↓</span></a>
         </div>
         <p class="rassicura" data-reveal style="--d:.28s"><span>In studio o online</span><span>Risposta entro un giorno lavorativo</span><span>Segreto professionale</span></p>
         <Credenziali classe="hero-cred" />
@@ -185,12 +191,99 @@ const media = [
     </div>
   </section>
 
-  <!-- 2 · TI RICONOSCI? -->
+  <!-- 2 · CHI SONO: il percorso -->
+  <section class="sezione chi-sezione" id="chi" data-theme="carta" aria-labelledby="chi-titolo">
+    <div class="wrap">
+      <div class="sezione-head chi-head">
+        <p class="eyebrow" data-reveal>1 · Chi sono</p>
+        <h2 id="chi-titolo" data-reveal>Ho giocato, ho studiato, ho lavorato con i campioni. Ora sono qui per te.</h2>
+        <p class="lead" data-reveal>Mi chiamo Lorenzo, sono psicologo e psicoterapeuta. Dal 2011 aiuto ragazzi, adulti, atleti e manager a stare meglio e a dare il meglio.</p>
+      </div>
+      <ol class="percorso" role="list">
+        {percorso.map((t, i) => (
+          <li class="tappa-p" data-reveal style={`--d:${i * 0.07}s`}>
+            <span class="tappa-quando">{t.quando}</span>
+            <h3>{t.titolo}</h3>
+            <p class="muted">{t.testo}</p>
+          </li>
+        ))}
+      </ol>
+      <a class="link-freccia chi-link" href="/chi-sono" data-reveal>Studi, incarichi ed équipe <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <!-- ESPERIENZA: numeri, nomi e media -->
+  <section class="sezione autorita-sezione media-sezione" data-theme="carta" aria-labelledby="fiducia-titolo">
+    <div class="wrap">
+      <div class="sezione-head">
+        <p class="eyebrow" data-reveal>Esperienza</p>
+        <h2 id="fiducia-titolo" data-reveal>I numeri del mio lavoro.</h2>
+      </div>
+      <ul class="numeri" role="list">
+        {numeri.map((n, i) => (
+          <li class="numero" data-reveal style={`--d:${i * 0.08}s`}>
+            <span class="numero-val display">{n.valore}</span>
+            <span class="numero-lab">{n.label}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="nastro" aria-hidden="true">
+      <div class="nastro-scorre mono">
+        {[...autorita, ...autorita].map((a) => <span>{a}</span>)}
+      </div>
+    </div>
+    <ul class="sr-only" role="list">{autorita.map((a) => <li>{a}</li>)}</ul>
+    <div class="wrap">
+      <p class="fiducia-media h3" data-reveal>Ne ho parlato in TV, all’università e sui giornali.</p>
+      <p class="scorri mono" aria-hidden="true">Scorri <span>→</span></p>
+      <ul class="griglia-3" role="list">
+        {media.map((m, i) => (
+          <li data-reveal style={`--d:${i * 0.08}s`}>
+            <div class="scheda media-scheda">
+              <span class="mono muted media-tipo">{m.tipo}</span>
+              <span class="h3">{m.titolo}</span>
+              <span class="muted">{m.testo}</span>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3 · COSA FACCIO: i quattro servizi -->
+  <section class="sezione servizi-sezione" id="servizi" data-theme="carta" aria-labelledby="servizi-titolo">
+    <div class="wrap">
+      <div class="sezione-head">
+        <p class="eyebrow" data-reveal>2 · Cosa faccio</p>
+        <h2 id="servizi-titolo" data-reveal>Quattro servizi, un solo metodo.</h2>
+        <p class="lead" data-reveal>Scegli quello che ti somiglia. Ognuno ha la sua pagina, con tutto spiegato in modo semplice.</p>
+      </div>
+      <ul class="servizi" role="list">
+        {servizi.map((s, i) => (
+          <li data-reveal style={`--d:${i * 0.07}s`}>
+            <a class={`servizio p-${s.piano}`} href={s.href}>
+              <span class="servizio-testa">
+                <span class="servizio-icona" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={s.icona} /></svg></span>
+                {s.evidenza && <span class="servizio-evidenza">{s.evidenza}</span>}
+              </span>
+              <span class="servizio-domanda">{s.domanda}</span>
+              <span class="servizio-nome">{s.nome}</span>
+              <span class="servizio-riga">{s.riga}</span>
+              <span class="servizio-vai">Scopri di più <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- TI RICONOSCI? -->
   <section class="sezione riconosci-sezione" id="riconosci" data-theme="carta" aria-labelledby="riconosci-titolo">
     <div class="wrap">
       <div class="sezione-head">
-        <p class="eyebrow" data-reveal>Ti riconosci?</p>
-        <h2 id="riconosci-titolo" data-reveal>Tocca le frasi che ti somigliano.</h2>
+        <p class="eyebrow" data-reveal>Non sai da dove partire?</p>
+        <h2 id="riconosci-titolo" data-reveal>Ti riconosci? Tocca le frasi che ti somigliano.</h2>
         <p class="lead" data-reveal>Per ognuna ti spiego perché succede e cosa possiamo fare insieme.</p>
       </div>
       <div class="riconosci-corpo">
@@ -229,32 +322,11 @@ const media = [
     </div>
   </section>
 
-  <!-- 2 · CHI SONO: il percorso in una linea del tempo -->
-  <section class="sezione chi-sezione" id="chi" data-theme="carta" aria-labelledby="chi-titolo">
-    <div class="wrap">
-      <div class="sezione-head chi-head">
-        <p class="eyebrow" data-reveal>Chi sono</p>
-        <h2 id="chi-titolo" data-reveal>Ho giocato, ho studiato, ho lavorato con i campioni. Ora sono qui per te.</h2>
-        <p class="lead" data-reveal>Mi chiamo Lorenzo. Dal 2011 aiuto ragazzi, adulti, atleti e manager a stare meglio e a dare il meglio quando la pressione sale.</p>
-      </div>
-      <ol class="percorso" role="list">
-        {percorso.map((t, i) => (
-          <li class="tappa-p" data-reveal style={`--d:${i * 0.07}s`}>
-            <span class="tappa-quando">{t.quando}</span>
-            <h3>{t.titolo}</h3>
-            <p class="muted">{t.testo}</p>
-          </li>
-        ))}
-      </ol>
-      <a class="link-freccia chi-link" href="/chi-sono" data-reveal>Studi e incarichi completi <span aria-hidden="true">→</span></a>
-    </div>
-  </section>
-
-  <!-- 3 · PERCHÉ LA PSICOLOGIA FUNZIONALE: il palazzo resta fermo, le frasi scorrono e lo costruiscono -->
+  <!-- 4 · COME FUNZIONA: il palazzo -->
   <section class="sezione perche" id="perche" data-theme="carta" aria-labelledby="perche-titolo">
     <div class="wrap">
       <div class="sezione-head perche-head">
-        <p class="eyebrow" data-reveal>Il mio metodo</p>
+        <p class="eyebrow" data-reveal>3 · Come funziona il metodo</p>
         <h2 id="perche-titolo" data-reveal>Perché a volte capire non basta.</h2>
         <p class="lead" data-reveal>Puoi capire benissimo cosa ti succede e stare male lo stesso. Perché ansia e stress non stanno solo nella testa: stanno anche nelle emozioni, nel corpo e nel respiro.</p>
       </div>
@@ -327,7 +399,7 @@ const media = [
     </div>
   </section>
 
-  <!-- 2 · LA SFERA: la tua mente sotto pressione -->
+  <!-- LA SFERA: cosa succede sotto pressione -->
   <section class="sezione mente" id="mente" data-theme="carta" data-stato="mente" aria-labelledby="mente-titolo">
     <div class="wrap mente-grid">
       <div class="mente-testo">
@@ -383,8 +455,46 @@ const media = [
     </div>
   </section>
 
+  <!-- COME LAVORO: i passi -->
+  <section class="sezione giri-sezione" data-theme="carta" aria-labelledby="giri-titolo">
+    <div class="wrap">
+      <div class="sezione-head">
+        <p class="eyebrow" data-reveal>Come lavoro con te</p>
+        <h2 id="giri-titolo" data-reveal>Un percorso chiaro, passo dopo passo.</h2>
+      </div>
+      <ol class="giri" role="list">
+        {giri.map((g, i) => (
+          <li class="giro" data-reveal style={`--d:${i * 0.08}s`}>
+            <span class="giro-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <div class="giro-testo">
+              <h3>{g.titolo}</h3>
+              <p class="muted">{g.testo}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <aside class="prima-volta" data-reveal aria-labelledby="prima-volta-t">
+        <p id="prima-volta-t" class="etichetta etichetta-ok">La prima volta</p>
+        <p>Il primo colloquio si fa in studio a Montecatini Terme o online. <b>Parli tu, al tuo ritmo.</b> Alla fine sai se e come posso aiutarti. Non devi preparare niente.</p>
+        <a class="btn btn-primario" href="/contatti" data-cta>Prenota il primo colloquio</a>
+      </aside>
+    </div>
+  </section>
 
-  <!-- 4 · RESPIRA CON ME -->
+  <!-- 5 · PERCHÉ FUNZIONA: le ragioni -->
+  <section class="sezione funziona-sezione" id="funziona" data-theme="carta" aria-labelledby="funziona-titolo">
+    <div class="wrap">
+      <div class="sezione-head">
+        <p class="eyebrow" data-reveal>4 · Perché funziona</p>
+        <h2 id="funziona-titolo" data-reveal>Quattro ragioni, in parole semplici.</h2>
+        <p class="lead" data-reveal>Non ti chiedo di credermi sulla parola. Qui sotto puoi anche provare tu.</p>
+      </div>
+      <PercheFunziona />
+      <a class="link-freccia" href="/metodo" style="margin-top:1.75rem" data-reveal>Il metodo spiegato bene <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <!-- PROVA TU: il respiro -->
   <section class="sezione respiro" id="respiro" data-theme="carta" data-stato="respiro" aria-labelledby="respiro-titolo">
     <div class="wrap respiro-grid">
       <div class="respiro-testo">
@@ -414,7 +524,7 @@ const media = [
     </div>
   </section>
 
-  <!-- 5 · IL CRUSCOTTO -->
+  <!-- IL CRUSCOTTO: cosa cambia -->
   <section class="sezione cruscotto" id="cruscotto" data-theme="cruscotto" data-stato="cruscotto" aria-labelledby="cruscotto-titolo">
     <div class="wrap cruscotto-layout">
       <div class="sezione-head cruscotto-head">
@@ -466,33 +576,7 @@ const media = [
     </div>
   </section>
 
-  <!-- 7 · COME LAVORO -->
-  <section class="sezione giri-sezione" data-theme="carta" aria-labelledby="giri-titolo">
-    <div class="wrap">
-      <div class="sezione-head">
-        <p class="eyebrow" data-reveal>Come lavoro</p>
-        <h2 id="giri-titolo" data-reveal>Come funziona, passo dopo passo.</h2>
-      </div>
-      <ol class="giri" role="list">
-        {giri.map((g, i) => (
-          <li class="giro" data-reveal style={`--d:${i * 0.08}s`}>
-            <span class="giro-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-            <div class="giro-testo">
-              <h3>{g.titolo}</h3>
-              <p class="muted">{g.testo}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-      <aside class="prima-volta" data-reveal aria-labelledby="prima-volta-t">
-        <p id="prima-volta-t" class="etichetta etichetta-ok">La prima volta</p>
-        <p>Il primo colloquio si fa in studio a Montecatini Terme o online. <b>Parli tu, al tuo ritmo.</b> Alla fine sai se e come posso aiutarti. Non devi preparare niente.</p>
-        <a class="btn btn-primario" href="/contatti" data-cta>Prenota il primo colloquio</a>
-      </aside>
-    </div>
-  </section>
-
-  <!-- RECENSIONI: nastro che scorre all'infinito, si ferma e si trascina -->
+  <!-- RECENSIONI -->
   <section class="sezione recensioni-sezione" id="recensioni" data-theme="cruscotto" aria-labelledby="recensioni-titolo">
     <div class="wrap recensioni-head">
       <div class="sezione-head">
@@ -547,46 +631,20 @@ const media = [
     </dialog>
   </section>
 
-  <!-- 9 · FIDUCIA: numeri, nomi e media -->
-  <section class="sezione autorita-sezione media-sezione" data-theme="carta" aria-labelledby="fiducia-titolo">
-    <div class="wrap">
+  <!-- L'ÉQUIPE ELJOS -->
+  <section class="sezione equipe-sezione" id="equipe" data-theme="carta" aria-labelledby="equipe-titolo">
+    <div class="wrap equipe-grid">
       <div class="sezione-head">
-        <p class="eyebrow" data-reveal>Esperienza</p>
-        <h2 id="fiducia-titolo" data-reveal>I numeri del mio lavoro.</h2>
+        <p class="eyebrow" data-reveal>Non lavoro da solo</p>
+        <h2 id="equipe-titolo" data-reveal>Dietro di me c’è un’équipe.</h2>
+        <p class="lead" data-reveal>Faccio parte di Eljos, un gruppo di psicologi che lavora con la Psicologia Funzionale. Ci confrontiamo sui casi e sui metodi: per te vuol dire più competenze, non una sola testa.</p>
+        <div data-reveal><Eljos /></div>
       </div>
-      <ul class="numeri" role="list">
-        {numeri.map((n, i) => (
-          <li class="numero" data-reveal style={`--d:${i * 0.08}s`}>
-            <span class="numero-val display">{n.valore}</span>
-            <span class="numero-lab">{n.label}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-    <div class="nastro" aria-hidden="true">
-      <div class="nastro-scorre mono">
-        {[...autorita, ...autorita].map((a) => <span>{a}</span>)}
-      </div>
-    </div>
-    <ul class="sr-only" role="list">{autorita.map((a) => <li>{a}</li>)}</ul>
-    <div class="wrap">
-      <p class="fiducia-media h3" data-reveal>Ne ho parlato in TV, all’università e sui giornali.</p>
-      <p class="scorri mono" aria-hidden="true">Scorri <span>→</span></p>
-      <ul class="griglia-3" role="list">
-        {media.map((m, i) => (
-          <li data-reveal style={`--d:${i * 0.08}s`}>
-            <div class="scheda media-scheda">
-              <span class="mono muted media-tipo">{m.tipo}</span>
-              <span class="h3">{m.titolo}</span>
-              <span class="muted">{m.testo}</span>
-            </div>
-          </li>
-        ))}
-      </ul>
+      <Persone sigle={['EB', 'ES', 'TT']} />
     </div>
   </section>
 
-  <!-- 8 · AUTOVALUTAZIONE -->
+  <!-- AUTOVALUTAZIONE -->
   <section class="sezione quiz-sezione" data-theme="carta" id="autovalutazione" aria-labelledby="quiz-titolo">
     <div class="wrap quiz-grid">
       <div class="sezione-head">
@@ -624,9 +682,7 @@ const media = [
     </div>
   </section>
 
-  {/* SUL CAMPO: tornerà quando ci saranno le foto vere (vedi DA-CONFERMARE.md) */}
-
-  <!-- 10 · DOMANDE -->
+  <!-- DOMANDE -->
   <section class="sezione faq-sezione" data-theme="carta" aria-labelledby="faq-titolo">
     <div class="wrap faq-grid">
       <div class="sezione-head">
@@ -645,32 +701,7 @@ const media = [
     </div>
   </section>
 
-  <!-- CHI SEI: la scelta del percorso, a fine pagina -->
-  <section class="sezione porte-sezione" data-theme="carta" aria-labelledby="porte-titolo" id="porte">
-    <div class="wrap">
-      <div class="sezione-head">
-        <p class="eyebrow" data-reveal>Da dove partiamo?</p>
-        <h2 id="porte-titolo" data-reveal>Scegli quello che ti somiglia.</h2>
-        <p class="lead" data-reveal>Ti porto alle informazioni giuste per te.</p>
-      </div>
-      <div class="porte" role="group" aria-label="Scegli il tuo profilo">
-        {porte.map((p, i) => (
-          <button class="porta" type="button" data-porta={p.id} aria-pressed="false" data-reveal style={`--d:${i * 0.06}s`}>
-            <span class="porta-icona" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={icone[p.id]} /></svg></span>
-            <span class="porta-nome">{p.porta}</span>
-            <span class="porta-sotto mono">{p.sotto}</span>
-            <span class="porta-freccia" aria-hidden="true">→</span>
-          </button>
-        ))}
-      </div>
-      <div class="porta-esito" aria-live="polite" hidden>
-        <p class="porta-riga"></p>
-        <a class="link-freccia porta-link" href="#">Vai al percorso <span aria-hidden="true">→</span></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 11 · CHIUSURA -->
+  <!-- CHIUSURA -->
   <section class="sezione chiusura" data-theme="carta" data-stato="chiusura" aria-labelledby="chiusura-titolo">
     <div class="wrap chiusura-grid">
       <div class="chiusura-ancora" data-ancora aria-hidden="true"></div>
@@ -679,12 +710,15 @@ const media = [
         <p class="lead" data-reveal>20 minuti al telefono o in video: mi racconti cosa ti succede, io ti dico se e come posso aiutarti.</p>
         <div class="chiusura-azioni" data-reveal>
           <a class="btn btn-primario" href="/contatti" data-cta>Prenota il primo colloquio</a>
-          <a class="btn btn-secondario" href={`https://wa.me/${contatti.whatsapp}`} target="_blank" rel="noopener">Scrivimi su WhatsApp</a>
+          {contatti.mostraTelefono
+            ? <a class="btn btn-secondario" href={`https://wa.me/${contatti.whatsapp}`} target="_blank" rel="noopener">Scrivimi su WhatsApp</a>
+            : <a class="btn btn-secondario" href={`mailto:${contatti.email}`}>Scrivimi una email</a>}
         </div>
         <p class="rassicura" data-reveal><span>Risposta entro un giorno lavorativo</span><span>Montecatini Terme o online</span><span>Segreto professionale</span></p>
       </div>
     </div>
   </section>
+
 </Base>
 
 <script>
@@ -1260,7 +1294,8 @@ const media = [
   @media (min-width: 1024px) and (max-height: 960px) {
     .hero { padding-top: max(5.4rem, 11vh); padding-bottom: 3vh; }
     .hero .hero-strade { flex-wrap: nowrap; }
-    .hero .hero-strade a { display: grid; grid-template-columns: auto auto; justify-content: start; column-gap: .45rem; row-gap: 0; padding: .45rem .95rem; }
+    .hero .hero-strade { gap: .45rem; }
+    .hero .hero-strade a { display: grid; grid-template-columns: auto auto; justify-content: start; column-gap: .35rem; row-gap: 0; padding: .45rem .75rem; font-size: .88rem; white-space: nowrap; }
     .hero .hero-strade a .mono { grid-column: 1 / -1; }
     .faq-voce summary { padding-block: .8rem; font-size: 1.02rem; }
     .hero h1 { font-size: min(clamp(2.6rem, 1.4rem + 6vw, 6.2rem), 9.2vh); }
@@ -1284,8 +1319,10 @@ const media = [
   .hero-strade a:hover { border-color: var(--terracotta); transform: translateY(-2px); }
   .hero-strade .mono { font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; color: var(--terracotta); font-weight: 600; }
   @media (max-width: 860px) {
-    .hero-strade { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
-    .hero-strade a { flex-direction: column; align-items: flex-start; gap: .1rem; padding: .6rem .8rem; font-size: .92rem; }
+    .hero-strade { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; }
+    .hero-strade a { flex-direction: column; align-items: flex-start; gap: .15rem; padding: .55rem .6rem; font-size: .84rem; line-height: 1.2; border-radius: 12px; }
+    .hero-strade a > span[aria-hidden] { display: none; }
+    .hero-strade .mono { font-size: .54rem; letter-spacing: .1em; }
     .h1-sotto { font-size: .5em; }
   }
   /* ---------- PERCHÉ: palazzo fermo, frasi che scorrono ---------- */
@@ -1504,4 +1541,44 @@ const media = [
   }
   @media (min-width: 1024px) { .recensioni-sezione { min-height: 100svh; display: grid; align-content: center; } }
   @media (min-width: 1024px) and (max-height: 960px) { .rec-testo { -webkit-line-clamp: 2; } .rec-binario { margin-top: 1.25rem; } }
+
+  /* ---------- I quattro servizi ---------- */
+  .servizi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .servizi > li { display: grid; }
+  .servizio {
+    --c: var(--tocco); position: relative; display: grid; gap: .6rem; align-content: start; grid-template-rows: auto auto auto 1fr auto; padding: 1.35rem; border-radius: var(--radius);
+    border: 1px solid var(--linea); background: #fff; text-decoration: none; overflow: hidden;
+    transition: border-color .4s var(--respiro), transform .5s var(--respiro), box-shadow .5s var(--respiro);
+  }
+  .servizio::before { content: ''; position: absolute; inset: 0 0 auto; height: 4px; background: var(--c); transform: scaleX(.18); transform-origin: left; transition: transform .6s var(--respiro); }
+  .servizio:hover { border-color: var(--c); transform: translateY(-4px); box-shadow: 0 24px 50px -30px rgba(11, 18, 48, .5); }
+  .servizio:hover::before { transform: scaleX(1); }
+  .servizio-testa { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .4rem; }
+  .servizio-icona { width: 2.8rem; height: 2.8rem; border-radius: 14px; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 11%, #fff); }
+  .servizio-icona svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: var(--c); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .servizio-evidenza { padding: .3rem .65rem; border-radius: 999px; background: color-mix(in srgb, var(--c) 13%, #fff); color: var(--c); font-family: var(--f-display); font-weight: 700; font-size: .72rem; letter-spacing: -0.005em; }
+  .servizio-domanda { font-family: var(--f-mono); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--c); font-weight: 600; }
+  .servizio-nome { font-family: var(--f-display); font-weight: 700; font-size: clamp(1.2rem, 1rem + .7vw, 1.5rem); letter-spacing: -0.025em; line-height: 1.1; }
+  .servizio-riga { color: var(--grafite); font-size: .95rem; line-height: 1.45; }
+  .servizio-vai { margin-top: .5rem; font-family: var(--f-display); font-weight: 700; font-size: .95rem; color: var(--c); }
+  .servizio-vai span { display: inline-block; transition: transform .5s var(--respiro); }
+  .servizio:hover .servizio-vai span { transform: translateX(4px); }
+  @media (max-width: 1100px) { .servizi { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 860px) {
+    .servizi { grid-template-columns: 1fr; gap: .6rem; }
+    .servizio { grid-template-columns: auto 1fr; grid-template-rows: none; column-gap: .9rem; row-gap: .2rem; padding: 1rem 1.05rem; align-items: center; }
+    .servizio-testa { grid-row: span 2; margin: 0; flex-direction: column; align-items: flex-start; }
+    .servizio-evidenza { display: none; }
+    .servizio-domanda { font-size: .62rem; }
+    .servizio-nome { font-size: 1.12rem; }
+    .servizio-riga { grid-column: 1 / -1; font-size: .9rem; margin-top: .35rem; }
+    .servizio-vai { grid-column: 1 / -1; margin-top: .25rem; font-size: .9rem; }
+  }
+
+  /* ---------- L'équipe Eljos ---------- */
+  .equipe-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .equipe-grid .sezione-head { margin-bottom: 0; }
+  .equipe-grid .lead { max-width: 42ch; }
+  .equipe-grid :global(.srv-persone) { grid-template-columns: 1fr; }
+  @media (max-width: 860px) { .equipe-grid { grid-template-columns: 1fr; gap: 1.5rem; } }
 </style>

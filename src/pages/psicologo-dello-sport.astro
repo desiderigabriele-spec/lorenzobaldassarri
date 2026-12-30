@@ -1,0 +1,196 @@
+---
+import Base from '../layouts/Base.astro';
+import Banda from '../components/Banda.astro';
+import MindUp from '../components/MindUp.astro';
+import { identita, piani, porte } from '../data/sito.js';
+import { recensioni } from '../data/recensioni.js';
+import '../styles/servizio.css';
+
+const nomePiano = (id) => piani.find((p) => p.id === id).nome;
+const alleniamo = [
+  { piano: 'pensiero', titolo: 'Concentrazione', testo: 'Restare su quello che stai facendo, anche quando tutto spinge a distrarti.' },
+  { piano: 'emozione', titolo: 'Paura di sbagliare', testo: 'Usare l’errore come informazione, senza che diventi un freno.' },
+  { piano: 'corpo', titolo: 'Scioltezza', testo: 'Sciogliere la tensione che irrigidisce il gesto proprio quando conta.' },
+  { piano: 'fisiologia', titolo: 'Recupero', testo: 'Respiro e battito che lavorano per te, in gara e dopo.' },
+];
+const passi = [
+  { n: '1', t: 'Valutazione', d: 'Guardiamo testa, emozioni, corpo e respiro. Dove serve, con strumenti che misurano: biofeedback e neurofeedback.' },
+  { n: '2', t: 'Allenamento', d: 'Esercizi su misura per ogni parte. In studio, online o direttamente sul campo.' },
+  { n: '3', t: 'Verifica', d: 'Ripetiamo le misure e guardiamo cosa è cambiato in gara. Poi aggiustiamo il percorso.' },
+];
+const perChi = [
+  { nome: 'Atleti e famiglie', riga: 'Dal settore giovanile al professionismo. Con i minorenni lavoro sempre insieme ai genitori.', href: null },
+  ...porte.filter((p) => ['squadre', 'motorsport', 'aziende'].includes(p.id)).map((p) => ({ nome: p.menu, riga: p.riga, href: p.href })),
+];
+const prove = [
+  { dato: '20+', testo: 'anni nel calcio, da giocatore e da allenatore di Scuola Calcio' },
+  { dato: '2013–16', testo: 'responsabile area mental in Formula Medicine: piloti di Formula 1, atleti olimpici, calciatori di Serie A' },
+  { dato: 'F.I.R.', testo: 'psicologi referenti dell’academy toscana della Federazione Italiana Rugby' },
+];
+---
+<Base title="Psicologia dello Sport e Psicologia del Potenziamento® — Lorenzo Baldassarri" description="Psicologia dello sport per atleti, squadre, piloti e manager. Il Dott. Lorenzo Baldassarri è il creatore della Psicologia del Potenziamento® e co-fondatore di MindUP Enhancement Psychology®." path="/psicologo-dello-sport">
+  <section class="sezione page-hero srv-hero" data-theme="carta">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>Psicologia dello Sport</p>
+      <h1 data-reveal style="--d:.08s">La testa è parte del gesto.</h1>
+      <p class="lead" data-reveal style="--d:.16s">Per atleti, squadre, piloti e manager. Lavoro con la Psicologia del Potenziamento®: il metodo che ho creato per allenare mente e corpo insieme.</p>
+      <div class="srv-azioni" data-reveal style="--d:.24s">
+        <a class="btn btn-primario" href="/contatti?per=sport">Prenota il primo colloquio</a>
+        <a class="btn btn-secondario" href="#potenziamento">Il metodo <span class="freccia" aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Psicologia del Potenziamento®: chi l'ha creata, con chi, e il rimando a MindUP -->
+  <section class="sezione" id="potenziamento" data-theme="cruscotto">
+    <div class="wrap srv-duo pot">
+      <div>
+        <p class="eyebrow" data-reveal>Psicologia del Potenziamento®</p>
+        <h2 data-reveal>Un metodo che ho creato io.</h2>
+        <div class="srv-testo" data-reveal>
+          <p>È nato negli anni passati con piloti e atleti di alto livello. L’idea è semplice: sotto pressione non conta solo la testa. Contano insieme testa, emozioni, corpo e respiro. Quindi si allenano insieme.</p>
+          <p>L’ho ideato io e l’ho messo a punto con tre colleghi: <strong>Andrea Giammaria</strong>, <strong>Elena Sgherri</strong> ed <strong>Erika Betti</strong>. I fondamenti sono pubblicati sulla rivista <em>Scienza &amp; Sport</em> (2021).</p>
+        </div>
+      </div>
+      <aside class="mindup-box" data-reveal aria-labelledby="mindup-t">
+        <MindUp />
+        <h3 id="mindup-t">Oggi il metodo vive in MindUP.</h3>
+        <p>MindUP Enhancement Psychology® è la realtà che ho co-fondato nel 2021 per portare la Psicologia del Potenziamento® ad atleti, team e aziende.</p>
+        <a class="btn btn-primario mindup-btn" href={identita.mindup.sito} target="_blank" rel="noopener">Vai al sito di MindUP <span aria-hidden="true">↗</span></a>
+        <span class="mono mindup-nota">Si apre in una nuova scheda</span>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sezione" data-theme="carta">
+    <div class="wrap">
+      <div class="sezione-head">
+        <p class="eyebrow" data-reveal>Cosa alleniamo</p>
+        <h2 data-reveal>Quattro parti di te, un obiettivo.</h2>
+      </div>
+      <ul class="srv-schede" role="list">
+        {alleniamo.map((a, i) => (
+          <li class={`scheda srv-scheda p-${a.piano}`} data-reveal style={`--d:${i * 0.07}s`}>
+            <span class="punto">{nomePiano(a.piano)}</span>
+            <h3>{a.titolo}</h3>
+            <p class="muted">{a.testo}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sezione" data-theme="carta">
+    <div class="wrap">
+      <div class="sezione-head">
+        <p class="eyebrow" data-reveal>Come funziona</p>
+        <h2 data-reveal>Misurare, allenare, verificare.</h2>
+      </div>
+      <ol class="srv-passi" role="list">
+        {passi.map((p, i) => (
+          <li class="scheda srv-passo" data-reveal style={`--d:${i * 0.07}s`}>
+            <span class="srv-passo-n" aria-hidden="true">{p.n}</span>
+            <h3>{p.t}</h3>
+            <p class="muted">{p.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sezione" data-theme="carta">
+    <div class="wrap srv-duo">
+      <div>
+        <p class="eyebrow" data-reveal>Per chi</p>
+        <h2 data-reveal>Dal campo alla scrivania.</h2>
+        <ul class="perchi" role="list">
+          {perChi.map((p, i) => (
+            <li data-reveal style={`--d:${i * 0.05}s`}>
+              {p.href
+                ? <a href={p.href}><strong>{p.nome} <span aria-hidden="true">→</span></strong><span class="muted">{p.riga}</span></a>
+                : <div><strong>{p.nome}</strong><span class="muted">{p.riga}</span></div>}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <p class="eyebrow" data-reveal>Esperienza</p>
+        <h2 data-reveal>Da dove vengo.</h2>
+        <ul class="prove" role="list">
+          {prove.map((p, i) => (
+            <li data-reveal style={`--d:${i * 0.06}s`}>
+              <span class="prova-dato display">{p.dato}</span>
+              <span class="muted">{p.testo}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sezione" data-theme="cruscotto">
+    <div class="wrap">
+      <div class="sezione-head">
+        <p class="eyebrow" data-reveal>Recensioni verificate</p>
+        <h2 data-reveal>Lo dicono loro.</h2>
+        <p class="lead" data-reveal>Atleti, allenatori e manager che hanno fatto il percorso. Nomi veri, parole loro.</p>
+      </div>
+      <ul class="rec-griglia" role="list">
+        {recensioni.map((r, i) => (
+          <li class="scheda rec" data-reveal style={`--d:${(i % 4) * 0.06}s`}>
+            <span class="mono rec-ambito">{r.ambito}</span>
+            <p class="rec-frase">“{r.frase}”</p>
+            <details>
+              <summary>Leggi tutta</summary>
+              <p>{r.testo}</p>
+            </details>
+            <footer>
+              {r.foto && <img src={r.foto} alt="" width="48" height="48" loading="lazy" decoding="async" />}
+              <span><strong>{r.nome}</strong><span>{r.ruolo}</span></span>
+            </footer>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Banda tema="carta" />
+</Base>
+
+<script>
+  window.addEventListener('DOMContentLoaded', () => window.__applicaPorta?.('atleti'));
+</script>
+
+<style>
+  .pot { align-items: center; }
+  .mindup-box { display: grid; gap: 1rem; justify-items: start; padding: clamp(1.5rem, 3vw, 2.25rem); border-radius: var(--radius); border: 1px solid var(--linea-scura); background: var(--cruscotto-2); }
+  .mindup-box :global(.mindup-logo) { height: 3.4rem; }
+  .mindup-box p { color: var(--testo-scuro-2); max-width: 44ch; line-height: 1.55; }
+  .mindup-btn { background: var(--segnale); color: var(--cruscotto); }
+  .mindup-nota { font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--testo-scuro-2); }
+  .perchi { display: grid; border-top: 1px solid var(--line); margin: 1rem 0 0; padding: 0; list-style: none; }
+  .perchi li { border-bottom: 1px solid var(--line); }
+  .perchi a, .perchi div { display: grid; gap: .25rem; padding: 1rem 0; text-decoration: none; }
+  .perchi strong { font-family: var(--f-display); font-weight: 600; font-size: 1.2rem; letter-spacing: -0.015em; }
+  .perchi a:hover strong { color: var(--terracotta); }
+  .perchi .muted { font-size: .95rem; line-height: 1.45; }
+  .prove { display: grid; gap: 1.5rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+  .prove li { display: grid; gap: .35rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+  .prova-dato { font-size: clamp(1.8rem, 1.3rem + 2vw, 2.8rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: var(--accent); }
+  .rec-griglia { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .rec { display: grid; gap: .8rem; align-content: start; grid-template-rows: auto auto 1fr auto; }
+  .rec-ambito { font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: var(--segnale); }
+  .rec-frase { font-family: var(--f-display); font-weight: 600; font-size: 1.1rem; letter-spacing: -0.015em; line-height: 1.25; }
+  .rec details { font-size: .92rem; line-height: 1.55; color: var(--testo-scuro-2); }
+  .rec summary { cursor: pointer; color: var(--testo-scuro); font-weight: 600; width: fit-content; }
+  .rec details p { margin-top: .6rem; }
+  .rec footer { display: flex; gap: .75rem; align-items: center; padding-top: .8rem; border-top: 1px solid var(--linea-scura); }
+  .rec footer img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex: none; }
+  .rec footer strong { display: block; font-family: var(--f-display); font-size: .98rem; }
+  .rec footer span span { display: block; font-size: .78rem; line-height: 1.35; color: var(--testo-scuro-2); }
+  @media (max-width: 1100px) { .rec-griglia { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 860px) {
+    .rec-griglia { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: .75rem; margin-inline: calc(-1 * var(--gutter)); padding: .25rem var(--gutter) .5rem; scrollbar-width: none; }
+    .rec { flex: 0 0 82vw; scroll-snap-align: start; }
+  }
+</style>

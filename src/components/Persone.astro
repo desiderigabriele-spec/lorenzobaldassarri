@@ -1,0 +1,17 @@
+---
+// Schede delle persone dell'équipe: foto se c'è, altrimenti le iniziali
+import { eljos } from '../data/sito.js';
+interface Props { sigle?: string[] }
+const { sigle } = Astro.props;
+const persone = sigle ? eljos.persone.filter((p) => sigle.includes(p.sigla)) : eljos.persone;
+---
+<ul class="srv-persone" role="list">
+  {persone.map((p, i) => (
+    <li class="scheda srv-persona" data-reveal style={`--d:${i * 0.06}s`}>
+      {p.foto
+        ? <img class="srv-avatar" src={p.foto} alt="" width="64" height="64" loading="lazy" decoding="async" />
+        : <span class="srv-avatar" aria-hidden="true">{p.sigla}</span>}
+      <div><strong>{p.nome}</strong><span>{p.ruolo}</span><span>{p.nota}</span></div>
+    </li>
+  ))}
+</ul>

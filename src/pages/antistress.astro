@@ -1,0 +1,304 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import Persone from '../components/Persone.astro';
+import '../styles/servizio.css';
+
+// L'unica pagina pensata per attirare nuovi pazienti: chiara, concreta, senza promesse di risultato.
+const segnali = [
+  'Mi sveglio già stanco',
+  'Dormo male o mi sveglio di notte',
+  'Mi sento sempre in allarme',
+  'Spalle, collo o mascella sempre tesi',
+  'Mal di testa frequenti',
+  'Stomaco chiuso, digestione difficile',
+  'Cuore che corre, respiro corto',
+  'Scatto per poco, sono irritabile',
+  'Pensieri che girano in tondo',
+  'Faccio fatica a concentrarmi',
+  'Tutto mi costa uno sforzo',
+  'Anche in vacanza non stacco',
+];
+
+const passi = [
+  { n: '1', t: 'Misuriamo', quando: 'Prima visita · 60 minuti', d: 'Un colloquio, un questionario sullo stress e due misure sul corpo. Esci con una fotografia chiara di come stai e con un piano fatto su misura per te.' },
+  { n: '2', t: 'Lavoriamo', quando: 'Incontri di 60–90 minuti', d: 'Lavoriamo sul corpo: respiro, tensioni, postura e movimento. E con il biofeedback alleni il tuo sistema nervoso a rallentare.' },
+  { n: '3', t: 'Rimisuriamo', quando: 'Durante e alla fine', d: 'Ripetiamo le stesse misure. Così quello che è cambiato lo vedi nei numeri, non solo a sensazione.' },
+];
+
+const lavoro = [
+  { piano: 'fisiologia', nome: 'Respiro', t: 'Ritrovare il respiro profondo', d: 'Sotto stress si respira corto, di petto. Ritrovi il respiro di pancia: è il modo più diretto per dire al corpo che può calmarsi.' },
+  { piano: 'corpo', nome: 'Tensioni', t: 'Sciogliere le tensioni croniche', d: 'Con un massaggio profondo lavoriamo sui muscoli contratti da così tanto tempo che non li senti nemmeno più.' },
+  { piano: 'corpo', nome: 'Postura e movimento', t: 'Riaprire il corpo', d: 'Posizioni e sequenze di movimenti lenti per ritrovare apertura, morbidezza e fluidità.' },
+  { piano: 'fisiologia', nome: 'Sistema nervoso', t: 'Riaccendere il freno', d: 'Il nervo vago è il freno naturale del corpo. Lavoriamo perché torni a funzionare: meno allarme, più recupero.' },
+];
+
+const strumenti = [
+  { sigla: 'MSP', nome: 'Il questionario sullo stress', d: 'Misurazione dello Stress Psicologico: un test scientifico, validato in italiano, che dà un numero al tuo livello di stress.' },
+  { sigla: 'PPG', nome: 'La misura sul battito', d: 'PPG Stress Flow: dal battito del cuore si legge come lavora il sistema nervoso autonomo, cioè quanto sei in allarme e quanto riesci a recuperare.' },
+  { sigla: 'HEG', nome: 'La misura sulla fronte', d: 'Emato-encefalografo: una fascia sulla fronte misura in pochi minuti l’attività della parte del cervello che governa attenzione e concentrazione.' },
+];
+
+const faq = [
+  { q: 'È una psicoterapia?', a: 'No. È un trattamento breve e mirato sullo stress e sulla stanchezza cronici. Lavoriamo sul corpo e sul sistema nervoso, non sulla tua storia personale.' },
+  { q: 'Quanto dura?', a: 'Si parte con una prima visita di 60 minuti. Poi, in media, 13–15 incontri di 60–90 minuti, comprese le misure durante e alla fine. Il numero preciso dipende da cosa emerge alla prima visita, e te lo dico subito.' },
+  { q: 'Devo prima andare dal medico?', a: 'Sì, se non l’hai già fatto. Stanchezza e disturbi fisici possono avere cause mediche, che vanno escluse dal tuo medico. Io lavoro sullo stress, non sostituisco una visita medica.' },
+  { q: 'Le misure fanno male?', a: 'No. Sono piccoli sensori appoggiati sulla pelle e una fascia sulla fronte. Niente aghi, niente di fastidioso. Durano pochi minuti.' },
+  { q: 'Cos’è il biofeedback?', a: 'Uno strumento ti mostra su uno schermo, in tempo reale, cosa sta facendo il tuo corpo: per esempio il battito. Vedendolo, impari a regolarlo. Alcuni esercizi di respiro li continui anche a casa.' },
+  { q: 'Si usano farmaci?', a: 'No. Il trattamento non prevede farmaci. Se ne prendi già, continui a seguire quello che ti ha detto il tuo medico.' },
+  { q: 'E se viene fuori che mi serve altro?', a: 'Te lo dico con chiarezza. Se dopo la prima visita emerge che è più adatta una psicoterapia o un parere medico, ti indico lo specialista a cui rivolgerti.' },
+  { q: 'Quanto costa?', a: 'Te lo dico al primo contatto, prima di iniziare. Nessuna sorpresa.' },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<Base
+  title="Stress cronico e stanchezza cronica: trattamento antistress a Montecatini Terme — Lorenzo Baldassarri"
+  description="Sempre stanco o sempre in allarme? Un trattamento breve e mirato sullo stress cronico, con misure prima e dopo: Metodologia Funzionale Antistress® e biofeedback. Non è una psicoterapia."
+  path="/antistress"
+  jsonLd={jsonLd}
+>
+  <section class="sezione page-hero srv-hero" data-theme="carta">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>Stress cronico · Stanchezza cronica</p>
+      <h1 data-reveal style="--d:.08s">Sempre stanco? Il tuo corpo non riesce più a <span class="evidenza">spegnersi.</span></h1>
+      <p class="lead" data-reveal style="--d:.16s">Lo stress che fa male non è il troppo lavoro. È un corpo che resta acceso anche dopo lo sforzo: di giorno sei in allarme, la sera sei esausto, e non recuperi. Si può misurare. E ci si può lavorare.</p>
+      <div class="srv-azioni" data-reveal style="--d:.24s">
+        <a class="btn btn-primario" href="/contatti?per=antistress">Prenota la prima visita</a>
+        <a class="btn btn-secondario" href="#come">Come funziona <span class="freccia" aria-hidden="true">↓</span></a>
+      </div>
+      <ul class="srv-fatti" role="list" data-reveal style="--d:.3s">
+        <li><b>Breve e mirato</b><span>In media 13–15 incontri, dopo una prima visita di 60 minuti.</span></li>
+        <li><b>Si misura</b><span>Prima, durante e dopo: i cambiamenti si vedono nei numeri.</span></li>
+        <li><b>Non è una psicoterapia</b><span>È un lavoro sul corpo e sul sistema nervoso.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Ti riconosci? -->
+  <section class="sezione" data-theme="carta">
+    <div class="wrap">
+      <div class="sezione-head">
+        <p class="eyebrow" data-reveal>Ti riconosci?</p>
+        <h2 data-reveal>Tocca i segnali che senti.</h2>
+        <p class="lead" data-reveal>Presi uno alla volta sembrano poca cosa. Insieme, e da tanto tempo, raccontano un corpo che non stacca più.</p>
+      </div>
+      <div class="segnali" role="group" aria-label="Segnali di stress cronico">
+        {segnali.map((s, i) => (
+          <button type="button" class="segnale" aria-pressed="false" data-reveal style={`--d:${i * 0.03}s`}><span class="segnale-spunta" aria-hidden="true"></span>{s}</button>
+        ))}
+      </div>
+      <div class="segnali-esito" aria-live="polite">
+        <p class="segnali-conto"><b data-segnali-n>0</b> <span data-segnali-testo>segnali toccati. Toccane uno per iniziare.</span></p>
+        <a class="btn btn-primario" href="/contatti?per=antistress" data-segnali-cta hidden>Prenota la prima visita</a>
+      </div>
+      <p class="avviso" data-reveal>Questi segnali possono avere anche cause mediche. Per questo vanno prima valutati dal tuo medico: io lavoro sullo stress quando le altre cause sono state escluse. Questo elenco non è una diagnosi.</p>
+    </div>
+  </section>
+
+  <!-- Cos'è lo stress cronico -->
+  <section class="sezione" data-theme="cruscotto">
+    <div class="wrap srv-duo curve-duo">
+      <div>
+        <p class="eyebrow" data-reveal>Cosa succede davvero</p>
+        <h2 data-reveal>Lo stress non è il problema. Non riuscire a scendere, sì.</h2>
+        <div class="srv-testo" data-reveal>
+          <p>Lo stress ti serve. Prima di un esame, di una gara o di una scadenza il corpo si accende: cuore più veloce, muscoli pronti, testa sveglia. È lo <strong>stress buono</strong>.</p>
+          <p>Poi però il corpo deve tornare giù, a riposo. Quando non ci riesce più, resta acceso giorno e notte, anche senza motivo. È lo <strong>stress cronico</strong>.</p>
+          <p>Un corpo sempre acceso consuma energia anche da fermo. Ecco perché sei stanco senza aver fatto niente di strano.</p>
+        </div>
+      </div>
+      <figure class="curve" data-reveal>
+        <svg viewBox="0 0 520 300" role="img" aria-label="Due linee a confronto. Stress buono: l'attivazione sale durante l'impegno e poi torna a riposo. Stress cronico: l'attivazione sale e resta alta anche dopo.">
+          <line class="c-asse" x1="40" y1="20" x2="40" y2="250" /><line class="c-asse" x1="40" y1="250" x2="505" y2="250" />
+          <line class="c-guida" x1="40" y1="215" x2="505" y2="215" />
+          <text class="c-lab" x="48" y="208">Riposo</text>
+          <text class="c-lab" x="48" y="40">Allarme</text>
+          <rect class="c-zona" x="150" y="20" width="110" height="230" />
+          <text class="c-evento" x="205" y="270">L’impegno</text>
+          <text class="c-evento" x="390" y="270">Dopo</text>
+          <path class="c-linea c-buono" pathLength="1" d="M40 215 L 140 215 C 170 215, 175 70, 205 70 C 240 70, 250 215, 300 215 L 505 215" />
+          <path class="c-linea c-cronico" pathLength="1" d="M40 180 L 140 180 C 170 180, 175 60, 205 60 C 240 60, 250 95, 300 92 C 360 88, 420 100, 505 90" />
+        </svg>
+        <figcaption>
+          <span class="c-voce c-voce-buono">Stress buono: sale, poi scende</span>
+          <span class="c-voce c-voce-cronico">Stress cronico: sale e resta su</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Come funziona -->
+  <section class="sezione" id="come" data-theme="carta">
+    <div class="wrap">
+      <div class="sezione-head">
+        <p class="eyebrow" data-reveal>Come funziona</p>
+        <h2 data-reveal>Tre passi: misuriamo, lavoriamo, rimisuriamo.</h2>
+        <p class="lead" data-reveal>Niente giri di parole. Partiamo dai dati del tuo corpo e ci torniamo alla fine.</p>
+      </div>
+      <ol class="srv-passi" role="list">
+        {passi.map((p, i) => (
+          <li class="scheda srv-passo" data-reveal style={`--d:${i * 0.08}s`}>
+            <span class="srv-passo-n" aria-hidden="true">{p.n}</span>
+            <h3>{p.t}</h3>
+            <span class="mono">{p.quando}</span>
+            <p class="muted">{p.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Cosa facciamo negli incontri -->
+  <section class="sezione" data-theme="carta">
+    <div class="wrap">
+      <div class="sezione-head">
+        <p class="eyebrow" data-reveal>Negli incontri</p>
+        <h2 data-reveal>Lavoriamo dove lo stress si deposita: nel corpo.</h2>
+        <p class="lead" data-reveal>Non ti insegno a “pensare positivo”. Lavoriamo su quattro leve che parlano direttamente al sistema nervoso.</p>
+      </div>
+      <ul class="srv-schede" role="list">
+        {lavoro.map((l, i) => (
+          <li class={`scheda srv-scheda p-${l.piano}`} data-reveal style={`--d:${i * 0.07}s`}>
+            <span class="punto">{l.nome}</span>
+            <h3>{l.t}</h3>
+            <p class="muted">{l.d}</p>
+          </li>
+        ))}
+      </ul>
+      <div class="lab" data-reveal>
+        <p class="etichetta etichetta-metodo">Il laboratorio di psicofisiologia</p>
+        <p><strong>Biofeedback e neurofeedback.</strong> Uno schermo ti mostra in tempo reale cosa fa il tuo corpo, e tu impari a regolarlo: il respiro e il battito per calmare il sistema nervoso, l’attività della fronte per ritrovare attenzione e concentrazione. In studio e, per alcuni esercizi, anche a casa.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gli strumenti -->
+  <section class="sezione" data-theme="carta">
+    <div class="wrap">
+      <div class="sezione-head">
+        <p class="eyebrow" data-reveal>Gli strumenti</p>
+        <h2 data-reveal>Lo stress si può misurare.</h2>
+        <p class="lead" data-reveal>Uso un test scientifico e due strumenti biomedici non invasivi. Servono a capire da dove parti e a vedere cosa cambia.</p>
+      </div>
+      <ul class="srv-schede tre" role="list">
+        {strumenti.map((s, i) => (
+          <li class="scheda srv-scheda strumento-scheda" data-reveal style={`--d:${i * 0.07}s`}>
+            <span class="strumento-sigla display" aria-hidden="true">{s.sigla}</span>
+            <h3>{s.nome}</h3>
+            <p class="muted">{s.d}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Non è una psicoterapia + con chi -->
+  <section class="sezione" data-theme="carta">
+    <div class="wrap chi-grid">
+      <div class="srv-nota" data-reveal>
+        <p class="etichetta etichetta-ok">Per essere chiari</p>
+        <h2 class="h3">Non è una psicoterapia.</h2>
+        <p>È un trattamento breve perché è mirato a due problemi precisi: lo stress cronico e la stanchezza cronica. Non scaviamo nella tua storia: lavoriamo sul corpo e sul sistema nervoso.</p>
+        <p>Se dalla prima visita emerge che ti serve altro, una psicoterapia o un parere medico, te lo dico e ti indico lo specialista giusto.</p>
+      </div>
+      <div class="con-chi">
+        <p class="eyebrow" data-reveal>Con chi lavori</p>
+        <h2 class="h3" data-reveal>Due professionisti, un solo percorso.</h2>
+        <p class="muted" data-reveal>Il trattamento è svolto in collaborazione con il Dr. Thomas Torre, psicologo specializzando in Psicoterapia Funzionale ed esperto di biofeedback.</p>
+        <Persone sigle={['LB', 'TT']} />
+      </div>
+    </div>
+  </section>
+
+  <Faq voci={faq} titolo="Prima di scrivermi." testo="Le risposte alle domande che mi fanno più spesso su questo trattamento." />
+
+  <section class="sezione chiusa-srv" data-theme="cruscotto">
+    <div class="wrap">
+      <h2 data-reveal>Il primo passo è capire come stai, con i numeri.</h2>
+      <p class="lead" data-reveal>La prima visita dura 60 minuti, nello studio di Montecatini Terme. Alla fine sai da dove parti e cosa possiamo fare.</p>
+      <a class="btn btn-primario" href="/contatti?per=antistress" data-reveal>Prenota la prima visita</a>
+      <p class="srv-fonti" data-reveal>Il trattamento si basa sulla Metodologia Funzionale Antistress® (MFA) sviluppata dalla Psicologia Funzionale. Riferimenti: L. Rispoli, S. Di Nuovo, E. Genta, “Misurare lo stress”, FrancoAngeli, 2000 · L. Rispoli, “Esperienze di Base e sviluppo del Sé”, FrancoAngeli, 2015 · F. Bottaccioli, “Psiconeuroendocrinoimmunologia”, Red, 2015.</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  window.addEventListener('DOMContentLoaded', () => window.__applicaPorta?.('antistress'));
+  // "Ti riconosci?": conta i segnali toccati e risponde in modo diverso
+  const bottoni = [...document.querySelectorAll('.segnale')];
+  const n = document.querySelector('[data-segnali-n]');
+  const testo = document.querySelector('[data-segnali-testo]');
+  const cta = document.querySelector('[data-segnali-cta]');
+  function aggiorna() {
+    const c = bottoni.filter((b) => b.getAttribute('aria-pressed') === 'true').length;
+    n.textContent = String(c);
+    cta.hidden = c === 0;
+    if (c === 0) testo.textContent = 'segnali toccati. Toccane uno per iniziare.';
+    else if (c <= 2) testo.textContent = c === 1 ? 'segnale. Può capitare a tutti: conta se dura da tanto tempo.' : 'segnali. Possono capitare a tutti: contano se durano da tanto tempo.';
+    else if (c <= 5) testo.textContent = 'segnali. Se durano da settimane o mesi, vale la pena misurare il tuo livello di stress.';
+    else testo.textContent = 'segnali. Sono tanti: parlane con il tuo medico e, se vuoi, misuriamo insieme il tuo livello di stress.';
+  }
+  bottoni.forEach((b) => b.addEventListener('click', () => {
+    b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
+    aggiorna();
+  }));
+</script>
+
+<style>
+  .evidenza { color: var(--terracotta); }
+  .segnali { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .segnale {
+    display: inline-flex; align-items: center; gap: .6rem; padding: .7rem 1.05rem .7rem .8rem; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--linea); background: #fff; color: var(--inchiostro); font: inherit; font-family: var(--f-display); font-weight: 600; font-size: 1rem; letter-spacing: -0.01em; text-align: left;
+    transition: border-color .3s var(--respiro), background-color .3s var(--respiro), color .3s var(--respiro), transform .4s var(--respiro);
+  }
+  .segnale:hover { border-color: var(--fisiologia); transform: translateY(-2px); }
+  .segnale-spunta { width: 1.15rem; height: 1.15rem; border-radius: 50%; border: 1.5px solid var(--linea); flex: none; display: grid; place-items: center; transition: background-color .3s, border-color .3s; }
+  .segnale[aria-pressed="true"] { background: var(--fisiologia); border-color: var(--fisiologia); color: #fff; }
+  .segnale[aria-pressed="true"] .segnale-spunta { background: #fff; border-color: #fff; }
+  .segnale[aria-pressed="true"] .segnale-spunta::after { content: ''; width: .5rem; height: .28rem; border-left: 2px solid var(--fisiologia); border-bottom: 2px solid var(--fisiologia); transform: rotate(-45deg) translate(1px, -1px); }
+  .segnali-esito { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-top: 1.5rem; padding: 1.1rem 1.4rem; border-radius: var(--radius); background: var(--carta-2); }
+  .segnali-conto { font-size: 1.05rem; max-width: 60ch; }
+  .segnali-conto b { font-family: var(--f-display); font-size: 1.7rem; letter-spacing: -0.04em; color: var(--fisiologia); margin-right: .15rem; }
+  .segnali + .segnali-esito + .avviso { margin-top: 1.5rem; max-width: 62rem; }
+
+  .curve-duo { align-items: center; }
+  .curve { margin: 0; padding: 1.25rem; border-radius: var(--radius); border: 1px solid var(--line); background: color-mix(in srgb, var(--cruscotto-2) 70%, transparent); }
+  .curve svg { width: 100%; height: auto; overflow: visible; }
+  .c-asse { stroke: var(--testo-scuro-2); stroke-width: 1.2; }
+  .c-guida { stroke: var(--linea-scura); stroke-dasharray: 3 6; }
+  .c-zona { fill: rgba(241, 238, 230, .05); }
+  .c-lab { fill: var(--testo-scuro-2); font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+  .c-evento { fill: var(--testo-scuro); font-family: var(--f-display); font-weight: 600; font-size: 13px; text-anchor: middle; }
+  .c-linea { fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.4s var(--respiro) .3s; }
+  .c-buono { stroke: var(--telemetria); }
+  .c-cronico { stroke: var(--emozione-chiaro); transition-delay: 1.2s; }
+  .curve.visto .c-linea { stroke-dashoffset: 0; }
+  .curve figcaption { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: .9rem; font-family: var(--f-display); font-weight: 600; font-size: .92rem; color: var(--testo-scuro); }
+  .c-voce::before { content: ''; display: inline-block; width: 18px; height: 4px; border-radius: 2px; margin-right: .5rem; vertical-align: middle; }
+  .c-voce-buono::before { background: var(--telemetria); }
+  .c-voce-cronico::before { background: var(--emozione-chiaro); }
+
+  .lab { display: grid; gap: .8rem; margin-top: 1rem; padding: clamp(1.25rem, 3vw, 1.75rem); border-radius: var(--radius); background: var(--nebbia); }
+  .lab p:last-child { max-width: 78ch; font-size: 1.05rem; line-height: 1.55; }
+  .strumento-sigla { font-size: clamp(2.2rem, 1.6rem + 2vw, 3.2rem); font-weight: 700; letter-spacing: -0.05em; line-height: 1; color: var(--terracotta); }
+  .chi-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+  .con-chi { display: grid; gap: 1rem; align-content: start; }
+  .con-chi :global(.srv-persone) { grid-template-columns: 1fr; }
+  .chiusa-srv .wrap { display: grid; gap: 1.5rem; justify-items: start; }
+  .chiusa-srv h2 { max-width: 18ch; }
+  .chiusa-srv .lead { max-width: 48ch; }
+  .chiusa-srv .btn-primario { background: var(--segnale); color: var(--cruscotto); }
+  .chiusa-srv :global(.srv-fonti) { margin-top: 1rem; color: var(--testo-scuro-2); }
+  @media (max-width: 860px) {
+    .segnale { font-size: .95rem; padding: .6rem .9rem .6rem .7rem; }
+    .chi-grid { grid-template-columns: 1fr; }
+    .curve { padding: .75rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .c-linea { stroke-dashoffset: 0; transition: none; } }
+</style>

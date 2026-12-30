@@ -1,0 +1,110 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import '../styles/servizio.css';
+
+// Pagina informativa e sobria: cos'è l'EMDR, quando si usa, come si svolge.
+const quando = [
+  { t: 'Un evento improvviso', d: 'Un incidente, un’aggressione, una calamità, una brutta notizia.' },
+  { t: 'Un lutto o una malattia', d: 'Una perdita o una diagnosi che ha cambiato tutto.' },
+  { t: 'Esperienze difficili ripetute', d: 'Situazioni pesanti vissute a lungo, anche da piccoli.' },
+  { t: 'Una paura nata da un episodio', d: 'Un blocco comparso dopo un fatto preciso: anche un infortunio o un incidente nello sport.' },
+];
+const fasi = [
+  { n: '1', t: 'La tua storia', d: 'Raccogliamo con calma quello che è successo e come stai oggi. Decidiamo insieme da dove partire.' },
+  { n: '2', t: 'La preparazione', d: 'Prima impari alcuni strumenti per restare stabile e sentirti al sicuro durante il lavoro.' },
+  { n: '3', t: 'La rielaborazione', d: 'Tieni in mente il ricordo mentre segui con gli occhi le mie dita, a brevi serie. Poi mi dici cosa noti.' },
+  { n: '4', t: 'La chiusura', d: 'Ogni seduta finisce in modo che tu esca tranquillo. Nella seduta dopo verifichiamo cosa è cambiato.' },
+];
+const faq = [
+  { q: 'Devo raccontare tutto nei dettagli?', a: 'No. Non serve descrivere ogni particolare di quello che è successo: basta che tu tenga il ricordo in mente durante il lavoro.' },
+  { q: 'È una forma di ipnosi?', a: 'No. Resti sveglio, presente e padrone di te per tutto il tempo. Puoi fermarti quando vuoi.' },
+  { q: 'Quante sedute servono?', a: 'Dipende dalla persona e da quello che è successo. Dopo i primi colloqui ti dico cosa mi aspetto, e lo verifichiamo insieme.' },
+  { q: 'Si fa da solo o dentro una psicoterapia?', a: 'L’EMDR è uno strumento della psicoterapia. A volte è il centro del percorso, altre volte una sua parte. Lo decidiamo insieme.' },
+  { q: 'È adatto a tutti?', a: 'Non sempre, e non in ogni momento. Per questo si parte da un colloquio: serve a capire se è lo strumento giusto per te, adesso.' },
+];
+---
+<Base title="EMDR a Montecatini Terme: rielaborare ricordi traumatici — Lorenzo Baldassarri" description="EMDR per rielaborare esperienze difficili o traumatiche. Il Dott. Lorenzo Baldassarri, psicologo-psicoterapeuta, è terapeuta EMDR riconosciuto dall'Associazione EMDR Italia. Studio a Montecatini Terme." path="/emdr">
+  <section class="sezione page-hero srv-hero" data-theme="carta">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>EMDR</p>
+      <h1 data-reveal style="--d:.08s">Quando un ricordo fa ancora male.</h1>
+      <p class="lead" data-reveal style="--d:.16s">L’EMDR è un metodo di psicoterapia per rielaborare esperienze difficili o traumatiche, perché smettano di pesare sul presente.</p>
+      <div class="srv-azioni" data-reveal style="--d:.24s">
+        <a class="btn btn-primario" href="/contatti?per=emdr">Prenota il primo colloquio</a>
+      </div>
+      <ul class="srv-fatti" role="list" data-reveal style="--d:.3s">
+        <li><b>Terapeuta riconosciuto</b><span>Sono nell’elenco nazionale dei terapeuti dell’Associazione EMDR Italia.</span></li>
+        <li><b>Un metodo strutturato</b><span>Segue un protocollo preciso e standardizzato.</span></li>
+        <li><b>Indicato dall’OMS</b><span>Dal 2013 tra i trattamenti per i disturbi legati a eventi traumatici.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sezione" data-theme="carta">
+    <div class="wrap srv-duo">
+      <div>
+        <p class="eyebrow" data-reveal>Cos’è</p>
+        <h2 data-reveal>Rimettere il ricordo al suo posto.</h2>
+      </div>
+      <div class="srv-testo" data-reveal>
+        <p>Di solito il cervello “digerisce” da solo quello che ci succede: dopo un po’ un fatto diventa un ricordo, e basta.</p>
+        <p>Alcune esperienze però restano <strong>bloccate</strong>. Basta un rumore, un odore o un pensiero e ti ritrovi lì, con le stesse emozioni e le stesse sensazioni nel corpo di allora.</p>
+        <p>L’EMDR aiuta il cervello a riprendere quel lavoro interrotto. Il nome viene dall’inglese <em>Eye Movement Desensitization and Reprocessing</em>: rielaborazione attraverso i movimenti degli occhi.</p>
+        <p>L’obiettivo è che quel fatto resti un ricordo: qualcosa che è successo, e che non ti riporta ogni volta lì.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sezione" data-theme="carta">
+    <div class="wrap srv-duo">
+      <div>
+        <p class="eyebrow" data-reveal>Quando si usa</p>
+        <h2 data-reveal>Non solo per i grandi traumi.</h2>
+        <p class="lead" data-reveal>Conta quanto un’esperienza pesa ancora oggi, non quanto è stata grande.</p>
+      </div>
+      <ul class="srv-lista" role="list">
+        {quando.map((q, i) => <li data-reveal style={`--d:${i * 0.05}s`}><span>{q.t}<small>{q.d}</small></span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sezione" data-theme="carta">
+    <div class="wrap">
+      <div class="sezione-head">
+        <p class="eyebrow" data-reveal>Come si svolge</p>
+        <h2 data-reveal>Quattro momenti, con calma.</h2>
+        <p class="lead" data-reveal>Non si parte mai subito dal ricordo. Prima ci si prepara.</p>
+      </div>
+      <ol class="srv-passi" role="list">
+        {fasi.map((p, i) => (
+          <li class="scheda srv-passo" data-reveal style={`--d:${i * 0.07}s`}>
+            <span class="srv-passo-n" aria-hidden="true">{p.n}</span>
+            <h3>{p.t}</h3>
+            <p class="muted">{p.d}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="avviso" style="margin-top:1.5rem;max-width:62rem" data-reveal>Al posto dei movimenti degli occhi si possono usare altri stimoli alternati, destra e sinistra: piccoli tocchi sulle mani o suoni. Scegliamo insieme quello con cui ti trovi meglio.</p>
+    </div>
+  </section>
+
+  <Faq voci={faq} />
+
+  <section class="sezione chiusa" data-theme="carta">
+    <div class="wrap">
+      <h2 data-reveal>Si parte da un colloquio.</h2>
+      <p class="lead" data-reveal>Serve a capire insieme se l’EMDR è lo strumento giusto per te.</p>
+      <a class="btn btn-primario" href="/contatti?per=emdr" data-reveal>Prenota il primo colloquio</a>
+      <p class="srv-fonti" data-reveal>Riferimenti: Organizzazione Mondiale della Sanità, “Guidelines for the management of conditions specifically related to stress”, 2013 · Associazione EMDR Italia.</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  window.addEventListener('DOMContentLoaded', () => window.__applicaPorta?.('emdr'));
+</script>
+
+<style>
+  .chiusa .wrap { display: grid; gap: 1.5rem; justify-items: start; }
+</style>

@@ -1,0 +1,9 @@
+---
+// Marchio Eljos: il file ufficiale se presente (eljos.logo), altrimenti il nome scritto in caratteri.
+import { eljos } from '../data/sito.js';
+---
+<span class="eljos-marchio">
+  {eljos.logo
+    ? <img src={eljos.logo} alt={`${eljos.nome} – ${eljos.sotto}`} />
+    : <span class="eljos-scritta"><b>{eljos.nome}</b><span>{eljos.sotto}</span></span>}
+</span>

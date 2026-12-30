@@ -1,28 +1,52 @@
 ---
 import Base from '../layouts/Base.astro';
-import { contatti } from '../data/sito.js';
+import Faq from '../components/Faq.astro';
+import { contatti, piani } from '../data/sito.js';
+import '../styles/servizio.css';
 
-// Pagina clinica: solo "Carta". Nessun linguaggio da prestazione, ritmo lento.
+// Pagina clinica: tono calmo, informativo. Nessuna promessa di risultato.
 const quando = [
-  'Ansia che anticipa ogni impegno',
-  'Stress che non si spegne a fine giornata',
-  'Tensione nel corpo, sonno disturbato',
-  'Un momento difficile da attraversare',
+  { t: 'Ansia e attacchi di panico', d: 'Agitazione, paura che arriva all’improvviso, preoccupazioni continue.' },
+  { t: 'Umore basso', d: 'Tristezza che dura, poca energia, niente che dia più piacere.' },
+  { t: 'Stress e sonno', d: 'Tensione nel corpo, notti difficili, sensazione di non staccare mai.' },
+  { t: 'Un momento difficile', d: 'Un lutto, una separazione, una malattia, un cambiamento.' },
+  { t: 'Relazioni', d: 'Fatica a stare con gli altri, in coppia, in famiglia o al lavoro.' },
+  { t: 'Il corpo che parla', d: 'Disturbi fisici legati allo stress, dopo il parere del tuo medico.' },
 ];
-const passi = [
-  { t: 'Il primo incontro', d: 'Mi racconti cosa ti porta qui. Senza fretta, senza giudizio.' },
-  { t: 'Un percorso chiaro', d: 'Insieme definiamo obiettivi, tempi e frequenza degli incontri.' },
-  { t: 'Mente e corpo', d: 'L’approccio funzionale lavora su pensieri, emozioni, corpo e respiro.' },
+const dettagli = {
+  pensiero: 'Pensieri che girano, fatica a concentrarsi, ricordi che tornano.',
+  emozione: 'Paura, rabbia o tristezza che prendono troppo spazio. Oppure non sentire più niente.',
+  corpo: 'Spalle contratte, mascella serrata, un corpo sempre rigido o sempre spento.',
+  fisiologia: 'Respiro corto, cuore che corre, stomaco chiuso, sonno leggero.',
+};
+const seduta = [
+  { n: '1', t: 'Le parole', d: 'Mi racconti cosa succede. Insieme diamo un senso a quello che provi, senza giudizio.' },
+  { n: '2', t: 'Il corpo', d: 'Lavoriamo anche su respiro, tensioni, postura e movimento. Perché il malessere sta anche lì.' },
+  { n: '3', t: 'Le esperienze', d: 'In seduta ritrovi sensazioni che si erano perse: calma, forza, sentirti sostenuto, lasciar andare.' },
+];
+const percorso = [
+  { t: 'Il primo colloquio', d: 'Ci conosciamo. Tu capisci come lavoro, io capisco cosa ti porta qui. Senza impegno.' },
+  { t: 'Un progetto chiaro', d: 'Ti propongo obiettivi, tempi e frequenza degli incontri. Di solito una volta a settimana.' },
+  { t: 'Verifiche lungo la strada', d: 'Ogni tanto ci fermiamo a guardare cosa è cambiato e aggiustiamo il percorso.' },
+];
+const faq = [
+  { q: 'Devo stare molto male per iniziare?', a: 'No. Si viene anche per capire cosa succede, per attraversare un periodo difficile o per conoscersi meglio.' },
+  { q: 'Che differenza c’è tra psicologo e psicoterapeuta?', a: 'Lo psicoterapeuta è uno psicologo (o un medico) che dopo la laurea ha fatto altri quattro anni di specializzazione, ed è abilitato alla psicoterapia. Io sono psicologo e psicoterapeuta.' },
+  { q: 'Si lavora davvero anche sul corpo?', a: 'Sì, sempre con rispetto e spiegandoti prima ogni cosa: respiro, postura, movimento, tocco. Sei tu a decidere cosa ti va di fare.' },
+  { q: 'Quanto dura un percorso?', a: 'Dipende da te e da cosa ti porta qui. Dopo i primi incontri ti dico cosa mi aspetto, e lo verifichiamo insieme lungo la strada.' },
+  { q: 'Quello che dico resta tra noi?', a: 'Sì. Lo psicologo è tenuto per legge al segreto professionale.' },
+  { q: 'Posso fare i colloqui online?', a: 'Sì, i colloqui si possono fare anche online. Lo decidiamo insieme al primo contatto.' },
 ];
 ---
-<Base title="Psicologo e psicoterapeuta a Montecatini Terme — Lorenzo Baldassarri" description="Psicoterapia ad indirizzo funzionale per ansia e stress cronico. Studio a Montecatini Terme e colloqui online. Dott. Lorenzo Baldassarri, psicologo-psicoterapeuta." path="/psicoterapia">
-  <section class="sezione page-hero" data-theme="carta">
+<Base title="Psicologia clinica e Psicoterapia Funzionale a Montecatini Terme — Lorenzo Baldassarri" description="Psicoterapia Funzionale per ansia, umore, stress e momenti difficili: un percorso che lavora su mente e corpo insieme. Studio a Montecatini Terme. Dott. Lorenzo Baldassarri, psicologo-psicoterapeuta." path="/psicoterapia">
+  <section class="sezione page-hero srv-hero" data-theme="carta">
     <div class="wrap">
-      <p class="eyebrow" data-reveal>Psicoterapia · Montecatini Terme</p>
-      <h1 data-reveal style="--d:.08s">Un passo alla volta.</h1>
-      <p class="lead" data-reveal style="--d:.16s">Quando ansia e stress pesano ogni giorno, si può tornare a respirare. Ti accompagno con calma e metodo.</p>
-      <div class="azioni" data-reveal style="--d:.24s">
-        <a class="btn btn-primario" href="/contatti?per=psicoterapia">Prenota una prima visita</a>
+      <p class="eyebrow" data-reveal>Psicologia clinica · Psicoterapia Funzionale</p>
+      <h1 data-reveal style="--d:.08s">Stare meglio, un passo alla volta.</h1>
+      <p class="lead" data-reveal style="--d:.16s">Quando ansia, tristezza o un periodo difficile pesano ogni giorno, non devi farcela da solo. La Psicoterapia Funzionale lavora su mente e corpo insieme.</p>
+      <div class="srv-azioni" data-reveal style="--d:.24s">
+        <a class="btn btn-primario" href="/contatti?per=psicoterapia">Prenota il primo colloquio</a>
+        <a class="btn btn-secondario" href="/metodo">Il metodo</a>
       </div>
       <div class="onda" aria-hidden="true">
         <svg viewBox="0 0 1000 80" preserveAspectRatio="none"><path d="M0 40 C 125 10, 250 70, 375 40 S 625 10, 750 40 S 925 60, 1000 40" /></svg>
@@ -31,13 +55,14 @@ const passi = [
   </section>
 
   <section class="sezione" data-theme="carta">
-    <div class="wrap duo">
+    <div class="wrap srv-duo">
       <div>
         <p class="eyebrow" data-reveal>Quando può servire</p>
-        <h2 data-reveal>Non serve un'emergenza per chiedere aiuto.</h2>
+        <h2 data-reveal>Non serve un’emergenza per chiedere aiuto.</h2>
+        <p class="lead" data-reveal>Queste sono le situazioni per cui più spesso le persone arrivano in studio.</p>
       </div>
-      <ul class="lista" role="list">
-        {quando.map((q, i) => <li data-reveal style={`--d:${i * 0.06}s`}>{q}</li>)}
+      <ul class="srv-lista" role="list">
+        {quando.map((q, i) => <li data-reveal style={`--d:${i * 0.05}s`}><span>{q.t}<small>{q.d}</small></span></li>)}
       </ul>
     </div>
   </section>
@@ -45,13 +70,34 @@ const passi = [
   <section class="sezione" data-theme="carta">
     <div class="wrap">
       <div class="sezione-head">
-        <p class="eyebrow" data-reveal>Come lavoro</p>
-        <h2 data-reveal>Con calma, e con metodo.</h2>
+        <p class="eyebrow" data-reveal>Cos’è la Psicoterapia Funzionale</p>
+        <h2 data-reveal>Non siamo fatti a pezzi.</h2>
+        <p class="lead" data-reveal>Pensieri, emozioni, corpo e respiro funzionano insieme. Quando stai male, il malessere si vede su tutti e quattro. Per questo non lavoriamo solo con le parole.</p>
       </div>
-      <ol class="griglia-3" role="list">
-        {passi.map((p, i) => (
-          <li class="scheda passo" data-reveal style={`--d:${i * 0.07}s`}>
-            <span class="mono passo-n">0{i + 1}</span>
+      <ul class="srv-schede" role="list">
+        {piani.map((p, i) => (
+          <li class={`scheda srv-scheda p-${p.id}`} data-reveal style={`--d:${i * 0.07}s`}>
+            <span class="punto">{p.piano}</span>
+            <h3>{p.nome}</h3>
+            <p class="muted">{dettagli[p.id]}</p>
+          </li>
+        ))}
+      </ul>
+      <a class="link-freccia" href="/metodo" style="margin-top:1.5rem" data-reveal>Come funziona il metodo <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="sezione" data-theme="carta">
+    <div class="wrap">
+      <div class="sezione-head">
+        <p class="eyebrow" data-reveal>In seduta</p>
+        <h2 data-reveal>Parole, corpo, esperienze.</h2>
+        <p class="lead" data-reveal>Capire è importante, ma spesso non basta. Per cambiare davvero serve anche sentire in modo diverso.</p>
+      </div>
+      <ol class="srv-passi" role="list">
+        {seduta.map((p, i) => (
+          <li class="scheda srv-passo" data-reveal style={`--d:${i * 0.07}s`}>
+            <span class="srv-passo-n" aria-hidden="true">{p.n}</span>
             <h3>{p.t}</h3>
             <p class="muted">{p.d}</p>
           </li>
@@ -61,28 +107,54 @@ const passi = [
   </section>
 
   <section class="sezione" data-theme="carta">
-    <div class="wrap duo">
+    <div class="wrap srv-duo">
       <div>
-        <p class="eyebrow" data-reveal>Dove</p>
-        <h2 data-reveal>In studio o online.</h2>
-        <p class="lead" style="margin-top:1.5rem" data-reveal>{contatti.indirizzo}, {contatti.citta}.</p>
+        <p class="eyebrow" data-reveal>Il percorso</p>
+        <h2 data-reveal>Sai sempre a che punto sei.</h2>
+        <ul class="srv-lista" role="list" style="margin-top:1rem">
+          {percorso.map((q, i) => <li data-reveal style={`--d:${i * 0.05}s`}><span>{q.t}<small>{q.d}</small></span></li>)}
+        </ul>
       </div>
-      <div class="info" data-reveal>
+      <div class="srv-info" data-reveal>
         <dl>
-          <div><dt class="mono">Titolo</dt><dd>Psicologo-Psicoterapeuta ad indirizzo Funzionale</dd></div>
-          <div><dt class="mono">Iscrizione</dt><dd>Ordine degli Psicologi della Toscana n. {contatti.albo}</dd></div>
-          <div><dt class="mono">In studio dal</dt><dd>2011</dd></div>
-          <div><dt class="mono">Onorari</dt><dd>Indicati al primo contatto [da confermare]</dd></div>
+          <div><dt>Titolo</dt><dd>Psicologo-Psicoterapeuta ad indirizzo Funzionale</dd></div>
+          <div><dt>Iscrizione</dt><dd>Ordine degli Psicologi della Toscana n. {contatti.albo}</dd></div>
+          <div><dt>Studio</dt><dd>{contatti.indirizzo}, {contatti.citta}</dd></div>
+          <div><dt>In studio dal</dt><dd>2011</dd></div>
+          <div><dt>Onorari</dt><dd>Te li comunico al primo contatto, prima di iniziare</dd></div>
         </dl>
-        <p class="avviso">In caso di emergenza chiama il 112. Il modulo di contatto non è adatto a situazioni urgenti.</p>
+        <p class="avviso" style="margin-top:1.5rem">In caso di emergenza chiama il 112. Il modulo di contatto non è adatto a situazioni urgenti.</p>
       </div>
     </div>
   </section>
 
+  <section class="sezione" data-theme="carta">
+    <div class="wrap">
+      <div class="sezione-head">
+        <p class="eyebrow" data-reveal>Se serve qualcosa di più specifico</p>
+        <h2 data-reveal>Altri due percorsi.</h2>
+      </div>
+      <div class="griglia-2">
+        <a class="scheda srv-scheda p-fisiologia" href="/antistress" data-reveal>
+          <span class="punto">Percorso breve</span>
+          <h3>Stress cronico e stanchezza cronica</h3>
+          <p class="muted">Un trattamento mirato sul corpo e sul sistema nervoso, con misure prima e dopo. Non è una psicoterapia.</p>
+        </a>
+        <a class="scheda srv-scheda p-pensiero" href="/emdr" data-reveal style="--d:.07s">
+          <span class="punto">Dentro la psicoterapia</span>
+          <h3>EMDR</h3>
+          <p class="muted">Un metodo strutturato per rielaborare ricordi difficili o traumatici.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <Faq voci={faq} />
+
   <section class="sezione chiusa" data-theme="carta">
     <div class="wrap">
       <h2 data-reveal>Quando vuoi, sono qui.</h2>
-      <a class="btn btn-primario" href="/contatti?per=psicoterapia" data-reveal>Prenota una prima visita</a>
+      <a class="btn btn-primario" href="/contatti?per=psicoterapia" data-reveal>Prenota il primo colloquio</a>
     </div>
   </section>
 </Base>
@@ -92,23 +164,9 @@ const passi = [
 </script>
 
 <style>
-  .page-hero h1 { max-width: 12ch; margin-top: 1.5rem; }
-  .azioni { margin-top: 2rem; }
   .onda svg { width: 100%; height: 70px; margin-top: 3rem; overflow: visible; }
   .onda path { fill: none; stroke: var(--terracotta); stroke-width: 1.5; vector-effect: non-scaling-stroke; animation: onda 9s ease-in-out infinite alternate; transform-origin: center; }
   @keyframes onda { from { transform: scaleY(1); } to { transform: scaleY(.35); } }
-  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
-  .duo h2 { margin-top: 1rem; }
-  .lista { display: grid; border-top: 1px solid var(--line); }
-  .lista li { padding: 1.15rem 0; border-bottom: 1px solid var(--line); font-family: var(--f-display); font-size: 1.2rem; font-weight: 600; letter-spacing: -0.015em; }
-  .passo { display: grid; gap: .75rem; }
-  .passo-n { font-size: .72rem; color: var(--fg-2); }
-  .info { display: grid; gap: 1.5rem; }
-  .info dl { display: grid; border-top: 1px solid var(--line); }
-  .info dl div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
-  .info dt { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--fg-2); padding-top: .2rem; }
-  .info dd { margin: 0; }
   .chiusa .wrap { display: grid; gap: 2rem; justify-items: start; }
-  @media (max-width: 820px) { .duo { grid-template-columns: 1fr; } .info dl div { grid-template-columns: 1fr; gap: .25rem; } }
   @media (prefers-reduced-motion: reduce) { .onda path { animation: none; } }
 </style>
