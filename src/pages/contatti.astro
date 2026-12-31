@@ -75,7 +75,8 @@ import { servizi, contatti } from '../data/sito.js';
   .dati div { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
   .dati dt { display: flex; align-items: flex-start; gap: .5rem; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--fg-2); padding-top: .2rem; }
   .dati dt :global(.ico) { width: 1.15rem; height: 1.15rem; color: var(--terracotta); margin-top: -.1rem; }
-  .dati dd { margin: 0; }
+  .dati dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+  @media (max-width: 420px) { .dati div { grid-template-columns: 1fr; gap: .25rem; } }
   .modulo { display: grid; gap: 1.1rem; }
   .chi { border: 0; padding: 0; margin: 0; }
   .chi legend, .campo .mono { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--fg-2); margin-bottom: .6rem; }

@@ -1,8 +1,7 @@
-// Interazioni della Home: scena 3D, respiro guidato, cruscotto, palazzo e recensioni.
+// Interazioni della Home: scena 3D, respiro guidato, quadro delle quattro parti, palazzo e recensioni.
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { piani } from '../data/sito.js';
-import { guida, giaVista, quandoVisibile } from './coach.js';
 
 gsap.registerPlugin(ScrollTrigger);
 const ridotto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -40,18 +39,6 @@ function tick(ora) {
   requestAnimationFrame(tick);
 }
 requestAnimationFrame(tick);
-
-// osserva una condizione a ogni fotogramma, finché diventa vera
-function osserva(cond, poi) {
-  let id = 0;
-  let da = 0;
-  const giro = (t) => {
-    if (cond()) { if (!da) da = t; if (t - da > 350) { poi(); return; } } else da = 0;
-    id = requestAnimationFrame(giro);
-  };
-  id = requestAnimationFrame(giro);
-  return () => cancelAnimationFrame(id);
-}
 
 /* ======================================================================
    3 · SCENA 3D (caricata dopo il primo disegno, solo se c'è WebGL)
@@ -119,163 +106,97 @@ btnStart?.addEventListener('click', () => {
 btnStop?.addEventListener('click', () => { fermaRespiro(false); btnStart.focus(); });
 
 /* ======================================================================
-   7 · IL CRUSCOTTO: una pressione, quattro lancette
+   IL QUADRO: tocchi una parte, va in tilt, e si vede cosa fanno le altre.
+   Poi si confronta "Oggi" con "Dopo il percorso".
    ====================================================================== */
-const slider = document.getElementById('pressione');
-const out = document.querySelector('.pressione-out');
-const dettaglio = document.getElementById('cruscotto-dettaglio');
-const pianoScelto = document.querySelector('[data-piano-scelto]');
-// Ogni piano ha un punto di equilibrio al centro (50). Troppo poco o troppo: fuori asse.
-const LETTURE = {
-  pensiero: { basso: 'Distratto', giusto: 'Lucido', alto: 'Agitato' },
-  emozione: { basso: 'Piatto', giusto: 'Carico', alto: 'In ansia' },
-  corpo: { basso: 'Molle', giusto: 'Sciolto', alto: 'Rigido' },
-  fisiologia: { basso: 'Spento', giusto: 'Regolare', alto: 'Battito alto' },
-};
-const strumenti = [...document.querySelectorAll('[data-strumento]')];
-const base = { pensiero: 50, emozione: 50, corpo: 50, fisiologia: 50 };
-let scelto = 'pensiero';
-let allenato = false;
-const bottoniAllenamento = [...document.querySelectorAll('[data-allenato]')];
-function impostaAllenamento(si) {
-  allenato = si;
-  bottoniAllenamento.forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.allenato === 'si') === si)));
-  aggiornaCruscotto();
-}
-bottoniAllenamento.forEach((b) => b.addEventListener('click', () => impostaAllenamento(b.dataset.allenato === 'si')));
-// verde → ambra → rosso in base alla distanza dal centro
-// sfumatura continua: azzurro al centro, poi verdolino, giallo, arancione, rosso
-const SCALA = [[0, 178], [0.12, 140], [0.3, 58], [0.5, 30], [0.72, 0]];
-function coloreStato(d) {
-  let h = 0;
-  for (let k = 1; k < SCALA.length; k++) {
-    const [d0, h0] = SCALA[k - 1];
-    const [d1, h1] = SCALA[k];
-    if (d <= d1) { h = h0 + (h1 - h0) * ((d - d0) / (d1 - d0)); break; }
+const quadro = document.querySelector('[data-tilt]');
+if (quadro) {
+  const parti = [...quadro.querySelectorAll('[data-parte]')];
+  const bottoni = [...quadro.querySelectorAll('[data-allenato]')];
+  const esito = quadro.querySelector('[data-esito]');
+  const passi = [...quadro.querySelectorAll('.tilt-passo')];
+  const ids = parti.map((el) => el.dataset.parte);
+  // parole per lo stato di ogni parte: in equilibrio / quando si sposta
+  const LETTURE = {
+    pensiero: ['Lucida', 'Agitata'],
+    emozione: ['Serene', 'In ansia'],
+    corpo: ['Sciolto', 'Rigido'],
+    fisiologia: ['Regolare', 'Affannato'],
+  };
+  // pezzi di frase: soggetto, "va in tilt e si porta dietro", cosa fa dopo il percorso
+  const FRASI = {
+    pensiero: ['la testa', 'va in tilt e si porta dietro', 'la testa può agitarsi'],
+    emozione: ['le emozioni', 'vanno in tilt e si portano dietro', 'le emozioni possono salire'],
+    corpo: ['il corpo', 'va in tilt e si porta dietro', 'il corpo può irrigidirsi'],
+    fisiologia: ['il respiro', 'va in tilt e si porta dietro', 'il respiro può accorciarsi'],
+  };
+  const nomeBreve = { pensiero: 'testa', emozione: 'emozioni', corpo: 'corpo', fisiologia: 'respiro' };
+  const elenco = (a) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} e ${a[a.length - 1]}` : a[0]);
+  // sfumatura continua: azzurro in equilibrio, poi verde, giallo, arancione, rosso
+  const SCALA = [[0, 178], [0.12, 140], [0.3, 58], [0.5, 30], [0.72, 0]];
+  const colore = (d) => {
+    let h = 0;
+    for (let k = 1; k < SCALA.length; k++) {
+      const [d0, h0] = SCALA[k - 1];
+      const [d1, h1] = SCALA[k];
+      if (d <= d1) { h = h0 + (h1 - h0) * ((d - d0) / (d1 - d0)); break; }
+    }
+    return `hsl(${Math.max(0, h).toFixed(0)} 90% 58%)`;
+  };
+  let inTilt = null;
+  let allenato = false;
+  let confrontato = false;
+  const attese = [];
+
+  // quanto è fuori equilibrio una parte (0 = in equilibrio, 1 = in fondo al rosso)
+  const distanza = (id) => {
+    if (!inTilt) return 0;
+    if (id === inTilt) return allenato ? 0.36 : 0.9;
+    return allenato ? 0.05 : 0.52;
+  };
+  function mostra(el) {
+    const id = el.dataset.parte;
+    const d = distanza(id);
+    el.style.setProperty('--stato', colore(d));
+    el.style.setProperty('--bagliore', d.toFixed(2));
+    el.querySelector('.lancetta').style.transform = `rotate(${(-58 + d * 132).toFixed(1)}deg)`;
+    el.querySelector('[data-val]').textContent = LETTURE[id][d < 0.18 ? 0 : 1];
   }
-  return `hsl(${Math.max(0, h).toFixed(0)} 90% 58%)`;
-}
-function aggiornaCruscotto() {
-  const valori = {};
-  let somma = 0;
-  const nomiFuori = [];
-  for (const id of Object.keys(base)) {
-    // senza allenamento: il piano mosso va fino in fondo e trascina molto gli altri
-    // con allenamento: il piano regge di più e gli altri quasi non si muovono
-    let v = 50 + (base[id] - 50) * (allenato ? 0.55 : 1);
-    for (const altro of Object.keys(base)) if (altro !== id) v += (base[altro] - 50) * (allenato ? 0.1 : 0.6);
-    valori[id] = clamp(v / 100) * 100;
+  function aggiorna(aCascata) {
+    attese.splice(0).forEach(clearTimeout);
+    parti.forEach((el) => {
+      const mio = el.dataset.parte === inTilt;
+      el.setAttribute('aria-pressed', String(mio));
+      // prima si muove la parte toccata, un attimo dopo le altre: si vede chi trascina chi
+      if (aCascata && !mio && !ridotto) attese.push(setTimeout(() => mostra(el), 420));
+      else mostra(el);
+    });
+    bottoni.forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.allenato === 'si') === allenato)));
+    segnali.cruscotto = clamp(ids.reduce((a, id) => a + distanza(id), 0) / 4);
+    quadro.classList.toggle('ha-tilt', !!inTilt);
+    quadro.classList.toggle('allenato', allenato);
+    quadro.classList.toggle('invita', !!inTilt && !confrontato);
+    passi[0]?.classList.toggle('fatto', !!inTilt);
+    passi[1]?.classList.toggle('fatto', confrontato);
+    const altri = elenco(ids.filter((x) => x !== inTilt).map((x) => nomeBreve[x]));
+    let testo;
+    if (!inTilt) testo = allenato ? 'Ora tocca una parte: guarda quanto reggono le altre.' : 'Tutto in equilibrio: le quattro parti lavorano insieme.';
+    else if (allenato) testo = `Con il percorso alleniamo proprio questo: ${FRASI[inTilt][2]}, ma ${altri} reggono.`;
+    else testo = `Oggi ${FRASI[inTilt][0]} ${FRASI[inTilt][1]} ${altri}.`;
+    esito.textContent = testo;
   }
-  strumenti.forEach((s) => {
-    const id = s.dataset.strumento;
-    const v = valori[id];
-    const d = Math.abs(v - 50) / 50;
-    somma += d;
-    const l = LETTURE[id];
-    const stato = d < 0.18 ? l.giusto : (v > 50 ? l.alto : l.basso);
-    s.style.setProperty('--stato', coloreStato(d));
-    s.style.setProperty('--bagliore', d.toFixed(2));
-    s.querySelector('.lancetta').style.transform = `rotate(${-90 + (v / 100) * 180}deg)`;
-    s.querySelector('[data-val]').textContent = stato;
-    s.classList.toggle('fuori', d >= 0.4);
-    if (d >= 0.4) nomiFuori.push(piani.find((x) => x.id === id).nome);
-  });
-  const dSel = Math.abs(valori[scelto] - 50) / 50;
-  const lSel = LETTURE[scelto];
-  const statoSel = dSel < 0.18 ? 'In equilibrio' : (valori[scelto] > 50 ? lSel.alto : lSel.basso);
-  out.textContent = statoSel;
-  out.style.setProperty('--stato-sel', coloreStato(dSel));
-  slider.setAttribute('aria-valuetext', `${piani.find((x) => x.id === scelto).nome}: ${statoSel}`);
-  segnali.cruscotto = clamp(somma / 4);
-  const tuttiVerdi = Object.values(valori).every((v) => Math.abs(v - 50) / 50 < 0.18);
-  dettaglio.classList.toggle('equilibrio', tuttiVerdi);
-  dettaglio.classList.toggle('allarme', nomiFuori.length > 1);
-  const spinto = Object.values(base).some((v) => Math.abs(v - 50) > 30);
-  if (allenato && spinto) dettaglio.textContent = 'Dopo il percorso la parte regge e le altre restano tranquille. Per questo le alleno insieme.';
-  else if (nomiFuori.length === 0) dettaglio.textContent = tuttiVerdi ? 'Tutto in equilibrio: le tue parti lavorano insieme.' : 'Quasi in equilibrio: riportala verso il centro.';
-  else if (nomiFuori.length === 1) dettaglio.textContent = `${nomiFuori[0]} in tilt: guarda, si spostano anche le altre.`;
-  else dettaglio.textContent = 'Oggi una parte in tilt si trascina dietro tutte le altre.';
-}
-// riporta al centro le parti indicate, con una breve animazione
-let tweenCentro = null;
-function riportaAlCentro(ids, durata = 0.8) {
-  tweenCentro?.kill();
-  const da = { ...base };
-  const o = { t: 0 };
-  tweenCentro = gsap.to(o, { t: 1, duration: ridotto ? 0 : durata, ease: 'power2.inOut', onUpdate: () => {
-    ids.forEach((k) => { base[k] = da[k] + (50 - da[k]) * o.t; });
-    slider.value = String(Math.round(base[scelto]));
-    aggiornaCruscotto();
-  } });
-}
-function scegli(id) {
-  // si muove una parte alla volta: cambiando parte, le altre tornano al centro
-  if (id !== scelto) {
-    demoTween?.kill();
-    const spostate = Object.keys(base).filter((k) => k !== id && Math.abs(base[k] - 50) > 0.5);
-    if (spostate.length) riportaAlCentro(spostate, 0.6);
-  }
-  scelto = id;
-  strumenti.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.strumento === id)));
-  if (pianoScelto) pianoScelto.textContent = piani.find((x) => x.id === id).nome;
-  slider.value = String(base[id]);
-  aggiornaCruscotto();
-}
-let toccato = false;
-slider?.addEventListener('input', () => { toccato = true; base[scelto] = Number(slider.value); aggiornaCruscotto(); });
-strumenti.forEach((s) => s.addEventListener('click', () => { toccato = true; scegli(s.dataset.strumento); }));
-document.querySelector('[data-equilibrio]')?.addEventListener('click', () => {
-  toccato = true;
-  riportaAlCentro(Object.keys(base));
-});
-let demoTween = null;
-function animaPiano(id, a, durata = 1.8) {
-  demoTween?.kill();
-  const o = { v: base[id] };
-  demoTween = gsap.to(o, { v: a, duration: ridotto ? 0 : durata, ease: 'power2.inOut', onUpdate: () => {
-    base[id] = o.v;
-    if (scelto === id) slider.value = String(Math.round(o.v));
-    aggiornaCruscotto();
-  } });
-}
-function guidaCruscotto() {
-  demoTween?.kill();
-  for (const id of Object.keys(base)) base[id] = 50;
-  impostaAllenamento(false);
-  scegli('pensiero');
-  const sez = document.getElementById('cruscotto');
-  const ascolta = (el, tipo, fn) => { el.addEventListener(tipo, fn); return () => el.removeEventListener(tipo, fn); };
-  const conAllenamento = document.querySelector('[data-allenato="si"]');
-  guida({
-    chiave: 'cruscotto',
-    zona: sez,
-    passi: [
-      {
-        bersaglio: '[data-strumento="emozione"]', testo: 'Tocca una parte, per esempio Emozioni', gesto: 'tocca',
-        attendi: (avanti) => { const via = strumenti.map((x) => ascolta(x, 'click', avanti)); return () => via.forEach((f) => f()); },
-        demo: () => { strumenti.find((x) => x.dataset.strumento === 'emozione')?.click(); }, demoDopo: 4500,
-      },
-      {
-        bersaglio: '.pressione input', testo: 'Trascina la barra verso destra, fino al rosso', gesto: 'trascina',
-        attendi: (avanti) => osserva(() => base[scelto] >= 84, avanti),
-        demo: () => animaPiano(scelto, 94, 2), demoDopo: 5000,
-      },
-      { bersaglio: '.cruscotto-grid', testo: 'Guarda: la parte in rosso si trascina dietro anche le altre', durata: 3200 },
-      {
-        bersaglio: '[data-allenato="si"]', testo: 'Ora tocca “Dopo il percorso”', gesto: 'tocca',
-        attendi: (avanti) => ascolta(conAllenamento, 'click', avanti),
-        demo: () => conAllenamento.click(), demoDopo: 4500,
-      },
-      { bersaglio: '.cruscotto-grid', testo: 'Stessa spinta: la parte regge e le altre restano tranquille. Per questo le alleno insieme.', durata: 4000 },
-    ],
-    onFine: () => { demoTween?.kill(); },
-  });
-}
-if (slider) {
-  scegli('pensiero');
-  const sez = document.getElementById('cruscotto');
-  if (!giaVista('cruscotto') && !ridotto) quandoVisibile(sez, () => setTimeout(guidaCruscotto, 600), 0.5);
-  sez?.querySelector('[data-guida="cruscotto"]')?.addEventListener('click', (e) => { e.stopPropagation(); setTimeout(guidaCruscotto, 50); });
+  parti.forEach((el) => el.addEventListener('click', () => {
+    quadro.classList.add('toccato');
+    inTilt = inTilt === el.dataset.parte ? null : el.dataset.parte;
+    aggiorna(true);
+  }));
+  bottoni.forEach((b) => b.addEventListener('click', () => {
+    allenato = b.dataset.allenato === 'si';
+    if (allenato && inTilt) confrontato = true;
+    aggiorna(false);
+  }));
+  quadro.querySelector('[data-equilibrio]')?.addEventListener('click', () => { inTilt = null; aggiorna(false); });
+  aggiorna(false);
 }
 
 /* ======================================================================

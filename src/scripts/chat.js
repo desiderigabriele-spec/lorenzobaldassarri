@@ -41,11 +41,31 @@ function avvia(radice) {
   invito?.addEventListener('click', apri);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pannello.hidden) chiudiChat(); });
 
+  // Il pallino si fa da parte quando finirebbe sopra qualcosa che si sta usando o leggendo
+  // (elementi marcati con data-nascondi-cta): torna appena c'è posto.
+  const daLasciareLiberi = [...document.querySelectorAll('[data-nascondi-cta]')];
+  if (daLasciareLiberi.length) {
+    let inAttesa = false;
+    const controlla = () => {
+      inAttesa = false;
+      const b = bolla.getBoundingClientRect();
+      const sopra = daLasciareLiberi.some((el) => {
+        const r = el.getBoundingClientRect();
+        return r.width > 0 && r.left < b.right + 8 && r.right > b.left - 8 && r.top < b.bottom + 8 && r.bottom > b.top - 8;
+      });
+      radice.classList.toggle('chat-da-parte', sopra);
+    };
+    const chiedi = () => { if (!inAttesa) { inAttesa = true; requestAnimationFrame(controlla); } };
+    window.addEventListener('scroll', chiedi, { passive: true });
+    window.addEventListener('resize', chiedi);
+    chiedi();
+  }
+
   // Invito discreto dopo qualche secondo, una sola volta per visita
   let vista = false;
   try { vista = sessionStorage.getItem('lb-chat-vista') === '1'; } catch (_) {}
   if (!vista && invito) setTimeout(() => {
-    if (!pannello.hidden) return;
+    if (!pannello.hidden || radice.classList.contains('chat-da-parte')) return;
     invito.hidden = false;
     setTimeout(() => { invito.hidden = true; }, 8000);
   }, 6000);

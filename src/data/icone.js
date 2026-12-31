@@ -45,8 +45,6 @@ export const icone = {
   play: '<path d="M8.5 5.8l10 6.2-10 6.2z"/>',
   // bollino pieno con la spunta: recensione verificata
   verificata: '<circle class="pt" cx="12" cy="12" r="10.6"/><path d="M7.4 12.4l3.1 3.1 6.1-6.3"/>',
-  // la mano del tutorial: un dito che tocca, con il punto sotto il polpastrello
-  mano: '<path d="M9.6 14.2V6.3a1.7 1.7 0 0 1 3.4 0v5l4.2.9a2.5 2.5 0 0 1 2 2.7l-.4 3.3a3.7 3.7 0 0 1-3.7 3.3h-2.7a3.7 3.7 0 0 1-3-1.6l-3.3-4.7a1.6 1.6 0 0 1 2.4-2.1z"/><circle class="pt" cx="11.3" cy="2.3" r="1.3"/>',
 };
 
 // Per gli script che costruiscono pezzi di pagina (la chat): restituisce l'SVG come testo.

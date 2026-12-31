@@ -49,7 +49,10 @@ const voltoWebp = volto.replace(/\.jpe?g$/, '.webp');
     box-shadow: 0 14px 34px -12px rgba(11, 18, 48, .55); cursor: pointer; display: block; margin-left: auto;
     transition: transform .4s var(--respiro);
   }
+  .chat-bolla { transition: transform .4s var(--respiro), opacity .3s; }
   .chat-bolla:hover { transform: scale(1.06); }
+  .chat-da-parte:not(.chat-aperta) .chat-bolla { transform: scale(.5) translateY(1.5rem); opacity: 0; pointer-events: none; }
+  .chat-da-parte:not(.chat-aperta) .chat-invito { display: none; }
   .chat-bolla img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
   .chat-bolla::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid var(--terracotta); opacity: 0; animation: chat-onda 3.2s var(--respiro) 2s 3; }
   @keyframes chat-onda { 0% { opacity: .7; transform: scale(.92); } 100% { opacity: 0; transform: scale(1.25); } }
